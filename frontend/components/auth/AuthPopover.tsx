@@ -11,6 +11,8 @@ type Tab = "signin" | "register";
 interface Props {
   open: boolean;
   onClose: () => void;
+  /** Which edge of the trigger the card lines up with (default: right). */
+  align?: "left" | "right";
 }
 
 /**
@@ -18,7 +20,7 @@ interface Props {
  * Render inside a `position: relative` container — the card positions itself
  * at top-right with an arrow pointing up at the trigger.
  */
-export default function AuthPopover({ open, onClose }: Props) {
+export default function AuthPopover({ open, onClose, align = "right" }: Props) {
   const [tab, setTab] = useState<Tab>("signin");
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -36,15 +38,16 @@ export default function AuthPopover({ open, onClose }: Props) {
       {/* Click-outside catcher */}
       <div style={P.backdrop} onClick={onClose} />
 
-      <div className="wco-auth-pop" style={P.card} role="dialog" aria-label="Sign in or create an account">
+      <div className="wco-auth-pop" style={align === "left" ? { ...P.card, right: "auto", left: 0, maxWidth: "calc(100vw - 24px)" } : P.card} role="dialog" aria-label="Sign in or create an account">
         <style>{`
           @keyframes wco-pop-in {
-            from { opacity: 0; transform: translateY(-10px) scale(0.96); }
-            to   { opacity: 1; transform: translateY(0) scale(1); }
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: none; }
           }
-          .wco-auth-pop { animation: wco-pop-in 0.24s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: top right; }
+          .wco-auth-pop { animation: wco-pop-in 0.16s ease-out; transform-origin: top right; }
+          @media (prefers-reduced-motion: reduce) { .wco-auth-pop { animation: none; } }
         `}</style>
-        <div style={P.arrow} />
+        <div style={align === "left" ? { ...P.arrow, right: "auto", left: 28 } : P.arrow} />
 
         {/* Tab switcher */}
         <div style={P.tabs}>
@@ -191,9 +194,9 @@ const P: Record<string, React.CSSProperties> = {
   backdrop: { position: "fixed", inset: 0, zIndex: 900, background: "transparent" },
   card: {
     position: "absolute", top: "calc(100% + 14px)", right: 0, zIndex: 901,
-    width: 340, background: "white", borderRadius: 16, padding: "18px 20px 20px",
-    boxShadow: "0 8px 20px rgba(0,0,0,0.18), 0 24px 60px rgba(0,0,0,0.28)",
-    color: "#1a202c", textAlign: "left",
+    width: 340, background: "white", borderRadius: 10, padding: "16px 18px 18px", border: "1px solid #E5ECE7",
+    boxShadow: "0 6px 20px rgba(18,61,50,0.16)", fontFamily: "var(--atlas-font-sans), system-ui, sans-serif",
+    color: "#202A25", textAlign: "left",
   },
   arrow: {
     position: "absolute", top: -7, right: 28, width: 14, height: 14,
@@ -201,37 +204,37 @@ const P: Record<string, React.CSSProperties> = {
     borderRadius: 2, boxShadow: "-2px -2px 4px rgba(0,0,0,0.05)",
   },
   tabs: {
-    display: "flex", background: "#f1f5f9",
-    borderRadius: 10, padding: 3, marginBottom: 16, gap: 3,
+    display: "flex", background: "#F9FBFA", border: "1px solid #E5ECE7",
+    borderRadius: 6, padding: 3, marginBottom: 14, gap: 3,
   },
   tabBtn: {
-    flex: 1, padding: "8px 0", borderRadius: 8, border: "none",
-    fontSize: 12.5, fontWeight: 700, cursor: "pointer",
-    transition: "all 0.18s ease", fontFamily: "inherit",
+    flex: 1, padding: "8px 0", minHeight: 36, borderRadius: 5, border: "none",
+    fontSize: 13, fontWeight: 600, cursor: "pointer",
+    fontFamily: "inherit",
   },
-  tabActive:   { background: "white", color: "#0f6e56", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" },
-  tabInactive: { background: "transparent", color: "#94a3b8" },
+  tabActive:   { background: "#DDF3E5", color: "#123D32" },
+  tabInactive: { background: "transparent", color: "#4F5D55" },
   noticeBox: {
     marginBottom: 12, padding: "9px 12px",
-    background: "#f0fdf4", border: "1px solid #bbf7d0",
-    borderRadius: 10, fontSize: 12.5, color: "#166534",
+    background: "#DDF3E5", border: "1px solid #B9D9C6",
+    borderRadius: 6, fontSize: 12.5, color: "#123D32",
   },
-  label: { display: "block", fontSize: 11.5, fontWeight: 700, color: "#374151", marginBottom: 4, letterSpacing: "0.02em" },
+  label: { display: "block", fontSize: 12, fontWeight: 600, color: "#4F5D55", marginBottom: 4, letterSpacing: "0.06em", textTransform: "uppercase" },
   input: {
-    width: "100%", padding: "9px 12px", borderRadius: 9,
-    border: "1.5px solid #e2e8f0", fontSize: 13.5, outline: "none",
-    boxSizing: "border-box", color: "#1a202c", fontFamily: "inherit",
+    width: "100%", padding: "9px 12px", borderRadius: 6, minHeight: 40,
+    border: "1px solid #CBD6CF", fontSize: 14, outline: "none",
+    boxSizing: "border-box", color: "#202A25", fontFamily: "inherit",
   },
   errorBox: {
     marginTop: 10, padding: "9px 12px",
-    background: "#fef2f2", border: "1px solid #fca5a5",
-    borderRadius: 10, fontSize: 12.5, color: "#dc2626",
+    background: "#FCEEEB", border: "1px solid #EFC2B8",
+    borderRadius: 6, fontSize: 12.5, color: "#8A2F25",
   },
   primaryBtn: {
     marginTop: 14, width: "100%", padding: 11,
-    borderRadius: 10, border: "none",
-    background: "linear-gradient(135deg,#0f6e56,#0a5240)",
-    color: "white", fontWeight: 700, fontSize: 13.5, cursor: "pointer",
-    boxShadow: "0 4px 12px rgba(15,110,86,0.3)", fontFamily: "inherit",
+    borderRadius: 6, border: "none", minHeight: 42,
+    background: "#18794E",
+    color: "white", fontWeight: 600, fontSize: 14, cursor: "pointer",
+    fontFamily: "inherit",
   },
 };

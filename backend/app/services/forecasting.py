@@ -14,6 +14,12 @@ before the window) for the forecast INPUT only, and reported in `warnings`.
 A legacy record dated on another weekday counts toward its nearest Monday-start
 week unless that week already has a Monday record. Training never uses
 interpolated values.
+
+Models trained with calendar inputs also read each input week's position in the
+year (week-of-year sin/cos); every call passes the window's origin week so the
+inputs, and each recursively forecast week, carry the right dates. Models trained
+with seasonal adjustment carry a week-of-year index in their hyperparams: inputs are
+divided by it and forecasts multiplied by it (training.forecast_liters).
 """
 from __future__ import annotations
 
@@ -30,7 +36,7 @@ from app.models.wco import WCOGenerationRecord
 from app.schemas.schemas import ForecastPoint, ForecastResponse
 from app.services.model_store import LoadedModel, get_active_model
 from app.services.retraining import get_training_status  # noqa: F401  (re-export)
-from app.services.training import FORECAST_HORIZON, SEQUENCE_LENGTH, recursive_forecast
+from app.services.training import FORECAST_HORIZON, SEQUENCE_LENGTH, forecast_liters
 
 # Backward-compatible names (the old module exposed these).
 MIN_HISTORY_WEEKS = max(SEQUENCE_LENGTH, settings.ml_min_history_weeks)
@@ -123,8 +129,18 @@ def _staleness_warning(origin: date) -> list[str]:
     return []
 
 
-def _points(lm: LoadedModel, origin: date, scaled_preds: np.ndarray) -> list[ForecastPoint]:
-    liters = np.maximum(scaled_preds * lm.span + lm.scaler_min, 0.0)
+def _seasonal_index(lm: LoadedModel) -> list[float] | None:
+    return (lm.hyperparams or {}).get("seasonal_index") or None
+
+
+def _forecast(lm: LoadedModel, windows: list[np.ndarray], origins: list[date], horizon: int) -> np.ndarray:
+    """(n, horizon) litres from raw 12-week windows, exactly as the backtest evaluated."""
+    return forecast_liters(lm.model, np.asarray(windows), origins, horizon,
+                           lm.scaler_min, lm.scaler_max, _seasonal_index(lm),
+                           bool((lm.hyperparams or {}).get("window_normalization")))
+
+
+def _points(origin: date, liters: np.ndarray) -> list[ForecastPoint]:
     return [ForecastPoint(week_date=origin + timedelta(weeks=i), predicted_liters=round(float(v), 2))
             for i, v in enumerate(liters, start=1)]
 
@@ -140,17 +156,45 @@ def generate_forecast(
     ).all()]
     warnings: list[str] = []
     values, origin = trailing_window(rows, warnings=warnings)
-    window = ((values - lm.scaler_min) / lm.span)[None, :]
-    preds = recursive_forecast(lm.model, window, horizon_weeks)[0]
+    preds = _forecast(lm, [values], [origin], horizon_weeks)[0]
     return ForecastResponse(
         establishment_id=establishment_id,
         model_version=lm.version,
-        points=_points(lm, origin, preds),
+        points=_points(origin, preds),
         forecast_origin=origin,
         horizon_weeks=horizon_weeks,
         trained_at=lm.trained_at,
         warnings=warnings + _staleness_warning(origin),
     )
+
+
+def next_week_forecasts(
+    db: Session, series: dict[int, list[tuple[date, float]]],
+) -> tuple[dict[int, tuple[date, float]], str]:
+    """One-week-ahead forecast for several establishments (one batched forward pass).
+
+    ``series`` maps establishment id → its (week_date, liters) records.
+    Returns ({id: (forecast week, liters)}, model version). Establishments
+    whose history is too short or sparse (see ``trailing_window``) are simply
+    absent from the result. Raises FileNotFoundError when no model exists and
+    ModelIntegrityError when the stored model is unusable.
+    """
+    lm = get_active_model(db)
+    ids, windows, origins = [], [], []
+    for eid, rows in series.items():
+        try:
+            values, origin = trailing_window(rows)
+        except InsufficientHistoryError:
+            continue
+        ids.append(eid)
+        windows.append(values)
+        origins.append(origin)
+    out: dict[int, tuple[date, float]] = {}
+    if windows:
+        preds = _forecast(lm, windows, origins, 1)[:, 0]
+        for eid, origin, p in zip(ids, origins, preds):
+            out[eid] = (origin + timedelta(weeks=1), round(float(p), 2))
+    return out, lm.version
 
 
 def aggregate_forecast(db: Session, horizon_weeks: int = FORECAST_HORIZON) -> dict:
@@ -178,15 +222,15 @@ def aggregate_forecast(db: Session, horizon_weeks: int = FORECAST_HORIZON) -> di
             skipped[eid] = str(e)
             continue
         ids.append(eid)
-        windows.append((values - lm.scaler_min) / lm.span)
+        windows.append(values)
         origins.append(origin)
 
     totals: dict[date, float] = defaultdict(float)
     counts: dict[date, int] = defaultdict(int)
     if windows:
-        preds = recursive_forecast(lm.model, np.asarray(windows), horizon_weeks)
+        preds = _forecast(lm, windows, origins, horizon_weeks)
         for origin, row in zip(origins, preds):
-            for p in _points(lm, origin, row):
+            for p in _points(origin, row):
                 totals[p.week_date] += p.predicted_liters
                 counts[p.week_date] += 1
     return {

@@ -1,81 +1,94 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+
+/**
+ * App-wide toasts: `toast(message, type, action?)` from anywhere, and one
+ * <Toaster/> per page. Restyled to the ATLAS system: white card tinted by kind, a lucide icon, polite live
+ * region, dismiss button. Errors stay longer (6 s) than other messages (3.5 s); a toast with an action stays
+ * 3 s more. While the pointer or keyboard focus is on the stack the clocks stop, so a message being read (or
+ * an action being reached) never disappears under the reader. A toast fades out instead of vanishing.
+ */
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AlertTriangle, CheckCircle2, Info, X, XCircle } from "lucide-react";
+import { ICON } from "@/components/ui/icon";
 
 export type ToastType = "success" | "error" | "info" | "warning";
 
 const EVENT = "wco:toast";
+const EXIT_MS = 160;
 
-export function toast(message: string, type: ToastType = "success") {
+/** Optional action button inside the toast (e.g. "View on map"). */
+export interface ToastAction { label: string; onClick: () => void }
+
+export function toast(message: string, type: ToastType = "success", action?: ToastAction) {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent(EVENT, { detail: { message, type } }));
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: { message, type, action } }));
 }
 
-const BG: Record<ToastType, string> = {
-  success: "#0f6e56",
-  error:   "#dc2626",
-  info:    "#0369a1",
-  warning: "#d97706",
-};
+const ICONS = { success: CheckCircle2, error: XCircle, info: Info, warning: AlertTriangle } as const;
+const LIFETIME: Record<ToastType, number> = { success: 3500, info: 3500, warning: 5000, error: 6000 };
 
-const ICON: Record<ToastType, string> = {
-  success: "✓",
-  error:   "✕",
-  info:    "ℹ",
-  warning: "⚠",
-};
+interface ToastItem { id: number; message: string; type: ToastType; action?: ToastAction; leaving?: boolean }
 
-interface ToastItem { id: number; message: string; type: ToastType; }
+/** One toast's clock: counts down only while the stack is not paused. */
+function useCountdown(ms: number, paused: boolean, onDone: () => void) {
+  const left = useRef(ms);
+  useEffect(() => {
+    if (paused) return;
+    const started = Date.now();
+    const t = window.setTimeout(onDone, Math.max(0, left.current));
+    return () => { window.clearTimeout(t); left.current -= Date.now() - started; };
+  }, [paused, onDone]);
+}
+
+function ToastCard({ t, paused, dismiss }: { t: ToastItem; paused: boolean; dismiss: (id: number) => void }) {
+  const Icon = ICONS[t.type];
+  const done = useCallback(() => dismiss(t.id), [dismiss, t.id]);
+  useCountdown((LIFETIME[t.type] ?? 3500) + (t.action ? 3000 : 0), paused || !!t.leaving, done);
+  return (
+    <div className="atlas-toast" data-type={t.type} data-leaving={t.leaving ? "" : undefined} role={t.type === "error" ? "alert" : undefined}>
+      <Icon size={ICON.md} strokeWidth={ICON.stroke} aria-hidden />
+      <span>{t.message}</span>
+      {t.action && (
+        <button type="button" className="atlas-btn atlas-btn--sm atlas-toast__action"
+          onClick={() => { t.action!.onClick(); dismiss(t.id); }}>{t.action.label}</button>
+      )}
+      <button type="button" className="atlas-toast__close" aria-label="Dismiss notification" onClick={done}>
+        <X size={ICON.sm} strokeWidth={ICON.stroke} aria-hidden />
+      </button>
+    </div>
+  );
+}
 
 export function Toaster() {
   const [items, setItems] = useState<ToastItem[]>([]);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
   const counter = useRef(0);
+
+  // Mark as leaving (fade), then remove.
+  const dismiss = useCallback((id: number) => {
+    setItems(prev => prev.map(t => (t.id === id ? { ...t, leaving: true } : t)));
+    window.setTimeout(() => setItems(prev => prev.filter(t => t.id !== id)), EXIT_MS);
+  }, []);
 
   useEffect(() => {
     function handler(e: Event) {
-      const { message, type } = (e as CustomEvent).detail as { message: string; type: ToastType };
+      const { message, type, action } = (e as CustomEvent).detail as { message: string; type: ToastType; action?: ToastAction };
       const id = ++counter.current;
-      setItems(prev => [...prev, { id, message, type }]);
-      setTimeout(() => setItems(prev => prev.filter(t => t.id !== id)), 3200);
+      setItems(prev => [...prev.filter(t => !t.leaving).slice(-3), { id, message, type, action }]);      // at most 4 visible
     }
     window.addEventListener(EVENT, handler);
     return () => window.removeEventListener(EVENT, handler);
   }, []);
 
-  if (items.length === 0) return null;
+  // The stack empties: nothing can hold focus or the pointer any more.
+  useEffect(() => { if (!items.length) { setHover(false); setFocus(false); } }, [items.length]);
 
   return (
-    <>
-      <style>{`
-        @keyframes wco-toast-in {
-          from { transform: translateX(16px); opacity: 0; }
-          to   { transform: translateX(0);    opacity: 1; }
-        }
-      `}</style>
-      <div style={{
-        position: "fixed", bottom: 24, right: 24,
-        display: "flex", flexDirection: "column", gap: 8,
-        zIndex: 999999, pointerEvents: "none",
-      }}>
-        {items.map(t => (
-          <div key={t.id} style={{
-            display: "flex", alignItems: "center", gap: 10,
-            padding: "11px 16px",
-            borderRadius: 11,
-            fontSize: 13, fontWeight: 600,
-            color: "white",
-            background: BG[t.type],
-            boxShadow: "0 4px 20px rgba(0,0,0,0.22)",
-            animation: "wco-toast-in 0.18s ease",
-            maxWidth: 320,
-            fontFamily: "system-ui, sans-serif",
-            lineHeight: 1.4,
-            minWidth: 200,
-          }}>
-            <span style={{ fontSize: 14, opacity: 0.9, flexShrink: 0 }}>{ICON[t.type]}</span>
-            <span>{t.message}</span>
-          </div>
-        ))}
-      </div>
-    </>
+    <div className="atlas atlas-toasts" role="status" aria-live="polite" aria-relevant="additions"
+      onPointerEnter={e => { if (e.pointerType === "mouse") setHover(true); }} onPointerLeave={() => setHover(false)}
+      onFocus={() => setFocus(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocus(false); }}>
+      {items.map(t => <ToastCard key={t.id} t={t} paused={hover || focus} dismiss={dismiss} />)}
+    </div>
   );
 }

@@ -24,7 +24,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--email", required=True)
     ap.add_argument("--name", default="Administrator")
-    ap.add_argument("--role", default="admin", choices=["admin", "researcher", "viewer"])
+    ap.add_argument("--role", default="admin", choices=["admin", "researcher", "viewer", "collector"])
     args = ap.parse_args(argv)
 
     password = os.environ.get("ADMIN_PASSWORD")

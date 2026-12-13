@@ -1,0 +1,978 @@
+/*
+ * ATLAS UI primitives (components/ui/*). Values come from lib/ui/tokens.ts via
+ * CSS custom properties rendered in app/layout.tsx; never hard-code colours here.
+ * Everything is scoped to `.atlas` so pages not yet migrated keep their look.
+ */
+
+.atlas {
+  font-family: var(--atlas-font-sans), system-ui, sans-serif;
+  font-size: var(--atlas-t-body-size);
+  font-weight: var(--atlas-t-body-weight);
+  line-height: var(--atlas-t-body-lh);
+  color: var(--atlas-ink);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.atlas *, .atlas *::before, .atlas *::after { box-sizing: border-box; }
+
+/* Visible focus for keyboard users only: a 2 px emerald ring with offset on every control. */
+.atlas :focus { outline: none; }
+.atlas :focus-visible, .lp :focus-visible {
+  outline: 2px solid var(--atlas-emerald);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ── Selection and highlighting ───────────────────────────────────────────── */
+::selection { background: var(--atlas-mint); color: var(--atlas-forest); }
+.ws-dock ::selection, .ws-cmd ::selection, .atlas-tip ::selection { background: rgba(57,169,107,0.45); color: #FFFFFF; }
+/* Data is selectable, chrome is not. */
+.atlas button, .atlas [role="button"], .atlas [role="tab"], .atlas-chip, .atlas-tab, .atlas-prov,
+.ws-dock, .ws-tool, .atlas-panel__head, .ws-doc__head .atlas-tabs, .atlas-kbd { user-select: none; -webkit-user-select: none; }
+.atlas td, .atlas dd, .atlas-mono, .atlas-panel__body, .ws-doc__body, .t-display, .t-item, .t-mono-sm, .t-stat,
+.atlas [data-selectable] { user-select: text; -webkit-user-select: text; }
+/* Matched characters in search results and filtered lists. */
+.atlas mark, mark.atlas-mark {
+  background: var(--atlas-mint); color: var(--atlas-emerald); font-weight: 650; border-radius: 2px; padding: 0 1px;
+}
+
+/* ── Type scale (lib/ui/tokens.ts typeScale): use only these ────────────────── */
+.t-display { font-size: var(--atlas-t-display-size); font-weight: var(--atlas-t-display-weight); letter-spacing: var(--atlas-t-display-tracking); line-height: var(--atlas-t-display-lh); margin: 0; }
+.t-title   { font-size: var(--atlas-t-title-size);   font-weight: var(--atlas-t-title-weight);   letter-spacing: var(--atlas-t-title-tracking);   line-height: var(--atlas-t-title-lh); margin: 0; }
+.t-item    { font-size: var(--atlas-t-item-size);    font-weight: var(--atlas-t-item-weight);    line-height: var(--atlas-t-item-lh); }
+.t-body    { font-size: var(--atlas-t-body-size);    font-weight: var(--atlas-t-body-weight);    line-height: var(--atlas-t-body-lh); }
+.t-meta    { font-size: var(--atlas-t-meta-size);    font-weight: var(--atlas-t-meta-weight);    line-height: var(--atlas-t-meta-lh); color: var(--atlas-ink-soft); }
+.t-label, .atlas-label {
+  font-size: var(--atlas-t-label-size); font-weight: var(--atlas-t-label-weight); letter-spacing: var(--atlas-t-label-tracking);
+  line-height: var(--atlas-t-label-lh); text-transform: uppercase; color: var(--atlas-ink-soft);
+}
+.t-stat    { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-size: var(--atlas-t-stat-size); font-weight: var(--atlas-t-stat-weight); letter-spacing: var(--atlas-t-stat-tracking); line-height: var(--atlas-t-stat-lh); font-variant-numeric: tabular-nums; }
+.t-mono-sm { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-size: var(--atlas-t-mono-sm-size); font-weight: var(--atlas-t-mono-sm-weight); font-variant-numeric: tabular-nums; }
+/* A unit after a number: smaller and muted ("412.6 L/week"). */
+.t-unit    { font-family: var(--atlas-font-sans), system-ui, sans-serif; font-size: var(--atlas-t-meta-size); font-weight: 450; color: var(--atlas-ink-soft); margin-left: 3px; letter-spacing: 0; }
+.atlas-mono { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.atlas-num  { font-variant-numeric: tabular-nums; }
+.atlas-h1 { font-size: var(--atlas-t-display-size); font-weight: var(--atlas-t-display-weight); letter-spacing: var(--atlas-t-display-tracking); line-height: var(--atlas-t-display-lh); margin: 0; }
+.atlas-h2 { font-size: var(--atlas-t-title-size); font-weight: var(--atlas-t-title-weight); letter-spacing: var(--atlas-t-title-tracking); line-height: var(--atlas-t-title-lh); margin: 0; }
+.atlas-h3 { font-size: var(--atlas-t-item-size); font-weight: var(--atlas-t-item-weight); margin: 0; }
+.atlas-soft { color: var(--atlas-ink-soft); }
+.atlas-hairline { border: 0; border-top: 1px solid var(--atlas-line); margin: 0; }
+
+/* ── The six surfaces (Design Update 5, lib/ui/tokens.ts `surfaces`): use only these ── */
+.s-raised { background: var(--atlas-s-raised); border: 1px solid rgba(18,61,50,0.08); }
+.s-tint   { background: var(--atlas-s-tint); border: 1px solid rgba(18,61,50,0.07); }
+.s-float  { background: var(--atlas-s-float); -webkit-backdrop-filter: var(--atlas-s-float-blur); backdrop-filter: var(--atlas-s-float-blur);
+            border: 1px solid var(--atlas-surface-panel-border); box-shadow: var(--atlas-surface-panel-shadow); }
+.s-dock   { background: var(--atlas-s-dock); color: #FFFFFF; }
+.s-flat   { background: var(--atlas-s-flat); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .s-float { background: #FFFFFF; } }
+@media (prefers-reduced-transparency: reduce) { .s-float { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media print { .s-raised, .s-tint, .s-float { background: #FFFFFF !important; backdrop-filter: none !important; } }
+/* ── Surfaces (depth) ─────────────────────────────────────────────────────── */
+.surface-panel {
+  background: var(--atlas-surface-panel-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--atlas-surface-panel-border);
+  box-shadow: var(--atlas-surface-panel-shadow);
+}
+.surface-dock {
+  background: var(--atlas-surface-dock-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--atlas-surface-dock-border);
+  color: #FFFFFF;
+}
+.surface-inset { background: var(--atlas-surface-inset-light); border-radius: var(--atlas-r-panel); }
+.surface-dock .surface-inset { background: var(--atlas-surface-inset-dark); }
+/* Panel header band: subtle top-down gradient, hairline below. */
+.surface-head { background: var(--atlas-surface-head-band); border-bottom: 1px solid rgba(18,61,50,0.08); }
+
+/* ── Groups (Design Update 2) ─────────────────────────────────────────────
+ * panel → group (uppercase label 6 px above a rounded box) → rows. Never deeper.
+ *   <div class="grps">                       16 px between groups
+ *     <section class="grp">
+ *       <h3 class="t-label grp__label">Generation</h3>
+ *       <dl class="box kv">…rows…</dl>        or <div class="box">…</div>
+ */
+.grps { display: grid; gap: 16px; align-content: start; }
+.grp { display: grid; gap: 6px; min-width: 0; }
+.grp__label { display: flex; align-items: center; gap: 6px; margin: 0; }
+.box {
+  border-radius: var(--atlas-box-r); padding: var(--atlas-box-pad); min-width: 0;
+  background: var(--atlas-box-bg); border: 1px solid var(--atlas-box-border); box-shadow: none;
+}
+.surface-dock .box, .box--dark { background: var(--atlas-box-bg-dark); border-color: rgba(255,255,255,0.10); }
+
+/* Key–value rows in a box: 32 px rows, hairline dividers, label muted left, value bold right. */
+.kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 0; margin: 0; }
+.kv > dd { padding-left: 12px; }
+.kv.box { padding-top: 0; padding-bottom: 0; }
+.kv > dt, .kv > dd { min-height: var(--atlas-box-row-h); display: flex; align-items: center; margin: 0; }
+.kv > dt { color: var(--atlas-ink-soft); gap: 6px; min-width: 0; }
+.kv > dd { justify-content: flex-end; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; gap: 6px; white-space: nowrap; }
+.kv > dt:not(:first-of-type), .kv > dt:not(:first-of-type) + dd { border-top: 1px solid var(--atlas-box-divider); }
+/* Truncated values: block layout so the ellipsis cuts the end, not the start. */
+.kv > dd.trunc { display: block; line-height: var(--atlas-box-row-h); text-align: right; min-width: 0; }
+
+/* Form rows inside a box (Settings): controls sit on the right and may wrap on narrow panels. */
+.settings-kv > dd { padding-top: 4px; padding-bottom: 4px; white-space: normal; flex-wrap: wrap; }
+
+/* "More details": collapsed by default; holds rows beyond the first five. */
+.more { margin: 0; }
+.more > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px;
+  font-size: var(--atlas-t-meta-size); font-weight: 600; color: var(--atlas-emerald);
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::before { content: "▸"; font-size: 10px; transition: transform var(--atlas-dur) var(--atlas-ease); }
+.more[open] > summary::before { transform: rotate(90deg); }
+.more[open] > summary { margin-bottom: 6px; }
+
+/* Stat tiles: separate small boxes, 3 columns (then 2, then 1 as the container narrows). */
+.stat-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stat-tile {
+  display: grid; gap: 4px; min-width: 0; align-content: start; padding: 10px 12px;
+  border-radius: var(--atlas-box-r); background: var(--atlas-box-bg); border: 1px solid var(--atlas-box-border);
+}
+/* Narrow tiles: the unit wraps under the number instead of truncating it. */
+.stat-tile .t-stat { white-space: normal; overflow-wrap: normal; }
+.stat-tile .t-stat .t-unit { white-space: nowrap; display: inline-block; }
+.cq { container-type: inline-size; }
+@container (max-width: 250px) { .stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 220px) {
+  .stat-tiles { grid-template-columns: minmax(0, 1fr); }
+  .kv { grid-template-columns: minmax(0, 1fr); }
+  .kv > dd { justify-content: flex-start; min-height: 0; padding: 0 0 6px; border-top: 0 !important; }
+}
+
+/* ── Flat halo markers (lib/map/flat-marker.ts, Design Update 4 final) ──────────
+ * Every establishment point, in both "Color by" modes. Two elements per marker in two panes:
+ * .fm-ring (halo, ring pane below) and .fm-disc (flat disc, disc pane above).
+ * No border/outline, no gradient, no highlight, no shadow, no blur.
+ * Sizes come from variables set on the map container per zoom (lib/map/markerScale.ts):
+ *   --marker-size, --ring-1, --ring-2, --cluster-1/2/3, --fm-pl / --fm-cn1..3 (number
+ *   visibility), --fm-pulse-display. Specimens carry the same variables inline. */
+.fm-wrap { background: none; border: 0; }
+.fm-disc, .fm-ring {
+  --fm-d: calc(var(--marker-size, 14px) * var(--fm-k, 1));
+  --fm-dd: var(--fm-d);
+}
+.fm-disc[data-kind="cluster"][data-b="1"], .fm-ring[data-kind="cluster"][data-b="1"] { --fm-d: var(--cluster-1, 22px); }
+.fm-disc[data-kind="cluster"][data-b="2"], .fm-ring[data-kind="cluster"][data-b="2"] { --fm-d: var(--cluster-2, 26px); }
+.fm-disc[data-kind="cluster"][data-b="3"], .fm-ring[data-kind="cluster"][data-b="3"] { --fm-d: var(--cluster-3, 30px); }
+/* Selected: ×1.25, never below 10 px. */
+.fm-disc[data-state="selected"], .fm-ring[data-state="selected"] { --fm-dd: max(10px, calc(var(--fm-d) * 1.25)); }
+/* Centred in the fixed hit-area wrapper (Leaflet sets display:block on icons, so no flex):
+   margins, not translate, because transform carries the hover scale. */
+.fm-wrap > .fm-disc, .fm-wrap > .fm-ring, .fm-swatch > .fm-disc, .fm-swatch > .fm-ring {
+  position: absolute; left: 50%; top: 50%; margin: calc(var(--fm-dd) / -2) 0 0 calc(var(--fm-dd) / -2);
+}
+.fm-disc {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--fm-dd); height: var(--fm-dd); border-radius: 50%; border: 0;
+  background: var(--fm-c); color: var(--fm-ink); overflow: hidden;
+  font: 600 10.5px/1 var(--atlas-font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+  transition: width 150ms ease-out, height 150ms ease-out, margin 150ms ease-out, transform 120ms ease-out, opacity 120ms ease-out;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+/* Numbers: individual discs only from zoom 16 ("Marker label"); clusters only when the disc is ≥ 16 px. */
+.fm-disc[data-kind="point"] { color: var(--fm-pl, var(--fm-ink)); }
+.fm-disc[data-kind="cluster"][data-b="1"] { color: var(--fm-cn1, var(--fm-ink)); }
+.fm-disc[data-kind="cluster"][data-b="2"] { color: var(--fm-cn2, var(--fm-ink)); }
+.fm-disc[data-kind="cluster"][data-b="3"] { color: var(--fm-cn3, var(--fm-ink)); }
+/* 3–4 character labels (e.g. "150", "1.5k") still fit a 14–15 px disc. */
+.fm-disc[data-long="3"] { font-size: 8px; letter-spacing: -0.06em; }
+.fm-disc[data-long="4"] { font-size: 7px; letter-spacing: -0.08em; }
+.fm-ring {
+  display: block; width: var(--fm-dd); height: var(--fm-dd); border-radius: 50%; background: transparent;
+  box-shadow: 0 0 0 var(--ring-1, 4px) var(--fm-a1), 0 0 0 var(--ring-2, 8px) var(--fm-a2);
+  transition: width 150ms ease-out, height 150ms ease-out, margin 150ms ease-out, box-shadow 150ms ease-out, transform 120ms ease-out;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+/* Hover (and keyboard focus): disc ×1.15, ring-1 0.38 (120 ms). */
+.leaflet-interactive.fm-wrap:hover .fm-disc:not([data-state="selected"]),
+.leaflet-interactive.fm-wrap:focus-visible .fm-disc:not([data-state="selected"]) { transform: scale(1.15); }
+.leaflet-interactive.fm-wrap:focus-visible { outline: none; }
+.fm-ring[data-hover="true"]:not([data-state="selected"]) {
+  transform: scale(1.15); box-shadow: 0 0 0 var(--ring-1, 4px) var(--fm-a1h), 0 0 0 var(--ring-2, 8px) var(--fm-a2);
+}
+/* Selected: rings 0.38 / 0.16, raised (z-index offset). No white or emerald rings. */
+.fm-ring[data-state="selected"] { box-shadow: 0 0 0 var(--ring-1, 4px) var(--fm-a1s), 0 0 0 var(--ring-2, 8px) var(--fm-a2s); }
+/* Dimmed (filtered out / not in the selection): 35 % opacity, no rings. */
+.fm-disc[data-state="dimmed"] { opacity: 0.35; }
+.fm-ring[data-state="dimmed"] { display: none; }
+/* Hot 99 % pulse (hotspot layer): one flat ring fading out every 2.4 s, zoom ≥ 14 only. */
+.fm-ring[data-pulse="true"]::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  display: var(--fm-pulse-display, block);
+  box-shadow: 0 0 0 2px var(--fm-pulse); opacity: 0.55;
+  animation: fm-pulse 2.4s ease-out infinite;
+}
+@keyframes fm-pulse { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.1); opacity: 0; } }
+.hs-layer-nopulse .fm-ring::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fm-disc, .fm-ring { transition: none; }
+  .fm-ring[data-pulse="true"]::after { animation: none; display: none; }
+}
+@media print {
+  .fm-disc, .fm-ring { transition: none; }
+  .fm-ring::after { display: none !important; animation: none !important; }
+  .hs-card { display: none !important; }
+}
+/* Static specimens (legends, /design): ring and disc stacked in one cell. */
+.fm-swatch { position: relative; display: inline-block; flex-shrink: 0; }
+
+/* Always-visible map legend (bottom-left, above the layer tile). */
+.ws-legend {
+  position: absolute; left: 0; bottom: calc(100% + 8px); width: 236px; padding: 10px 12px; border-radius: var(--atlas-r-panel);
+  display: grid; gap: 6px;
+}
+.ws-legend__title { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ws-legend__row { display: flex; align-items: center; gap: 8px; min-height: 22px; font-size: var(--atlas-t-meta-size); }
+.ws-legend__row > span:nth-child(2) { flex: 1; }
+.ws-legend__seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+/* The GIS Explorer Layers panel shows the same legend and Colour-by switch: no duplicate under it. */
+body:has(#atlas-panel-explorer-layers) .ws-legend { display: none; }
+@media print { .ws-legend { display: none !important; } }
+
+/* Cluster hover: two short lines only. */
+.leaflet-tooltip.hs-cluster-tip {
+  font: 500 12px/1.4 var(--atlas-font-sans), system-ui, sans-serif; color: var(--atlas-ink);
+  border-radius: 8px; border: 1px solid rgba(18, 61, 50, 0.12); box-shadow: 0 4px 14px rgba(18, 61, 50, 0.18); padding: 6px 9px;
+}
+.leaflet-tooltip.hs-cluster-tip strong { font-weight: 650; }
+
+/* Name labels (zoom ≥ 17): no box, 2 px white text halo. */
+/* Also under .ws-map: the workspace tooltip rule (.ws-map .leaflet-tooltip) loads later with equal specificity. */
+.leaflet-tooltip.hs-label, .ws-map .leaflet-tooltip.hs-label {
+  background: none; border: 0; box-shadow: none; padding: 0; margin-left: 4px;
+  font: 600 12.5px/1.2 var(--atlas-font-sans), system-ui, sans-serif; color: var(--atlas-forest);
+  text-shadow: -2px 0 #fff, 2px 0 #fff, 0 -2px #fff, 0 2px #fff, -1.4px -1.4px #fff, 1.4px -1.4px #fff, -1.4px 1.4px #fff, 1.4px 1.4px #fff;
+  white-space: nowrap;
+}
+.leaflet-tooltip.hs-label::before, .ws-map .leaflet-tooltip.hs-label::before { display: none; }
+
+/* Info card (one instance per map; hover preview or pinned). */
+.hs-card {
+  position: absolute; z-index: var(--atlas-z-menu); width: 260px; padding: 12px; border-radius: 10px; overflow: hidden;
+  background: var(--atlas-surface-panel-bg); border: 1px solid var(--atlas-surface-panel-border);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: var(--atlas-surface-panel-shadow); color: var(--atlas-ink);
+  font-family: var(--atlas-font-sans), system-ui, sans-serif;
+}
+.hs-card[data-mode="preview"] { pointer-events: none; }
+.hs-card__accent { position: absolute; left: 0; right: 0; top: 0; height: 3px; }
+.hs-card__close { position: absolute; top: 6px; right: 6px; }
+.hs-card .kv { grid-template-columns: 86px minmax(0, 1fr); padding: 0 10px; }
+.hs-card .kv > dt, .hs-card .kv > dd { min-height: 28px; padding-top: 4px; padding-bottom: 4px; }
+.hs-card .kv > dt { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; line-height: 1.2; text-transform: uppercase; color: var(--atlas-ink-soft); }
+.hs-card .kv > dd { font-size: 13px; font-weight: 600; white-space: normal; text-align: right; flex-wrap: wrap; justify-content: flex-end; overflow-wrap: anywhere; }
+.hs-card__name { overflow-wrap: anywhere; }
+.hs-chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 999px;
+  font: 600 11px/1 var(--atlas-font-sans), system-ui, sans-serif; background: var(--hs-c); color: var(--hs-ink);
+}
+.hs-card__foot { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(18, 61, 50, 0.08); }
+.hs-card__foot > * { flex: 1; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .hs-card { background: #FFFFFF; } }
+@media (prefers-reduced-transparency: reduce) { .hs-card { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+/* Visually hidden, still read by screen readers. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* One-line truncation with the full text in a title tooltip. */
+.trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.measure { max-width: 60ch; }
+
+/* ── Mini visuals (components/ui/MiniViz.tsx) ──────────────────────────── */
+.mv { display: inline-flex; align-items: center; vertical-align: middle; }
+.mv-bar { display: block; height: 4px; border-radius: 2px; background: rgba(32,42,37,0.08); overflow: hidden; width: 100%; }
+.mv-bar > span { display: block; height: 100%; border-radius: 2px; }
+.mv-meter { gap: 2px; }
+.mv-meter > span { width: 9px; height: 6px; border-radius: 1.5px; background: rgba(32,42,37,0.12); }
+.mv-pct { position: relative; width: 64px; height: 10px; margin: 0 6px 0 4px; }
+.mv-pct::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 2px; border-radius: 1px; background: rgba(32,42,37,0.12); }
+.mv-pct > span { position: absolute; top: 1px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--atlas-emerald); box-shadow: 0 0 0 2px #fff; }
+.mv-class { gap: 4px; }
+.mv-class__dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.mv-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; width: 100%; gap: 1px; background: rgba(32,42,37,0.06); }
+.mv-stack > span { display: block; height: 100%; }
+.mv-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--atlas-t-meta-size); color: var(--atlas-ink-soft); }
+.mv-legend > span { display: inline-flex; align-items: center; gap: 4px; }
+.mv-tl { position: relative; display: block; width: 100%; height: 38px; }
+.mv-tl__line { position: absolute; left: 7px; right: 7px; top: 8px; border-top: 2px solid var(--atlas-emerald); }
+.mv-tl__line[data-kind="straight"] { border-top-style: dashed; }
+.mv-tl__stop, .mv-tl__end { position: absolute; top: 0; transform: translateX(-50%); border-radius: 50%; }
+.mv-tl__stop {
+  width: 18px; height: 18px; background: var(--atlas-emerald); color: #fff;
+  font: 700 11px/18px var(--atlas-font-sans), sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff;
+}
+.mv-tl__end { top: 3px; width: 12px; height: 12px; background: #fff; border: 2px solid var(--atlas-emerald); }
+.mv-tl__leg {
+  position: absolute; top: 22px; transform: translateX(-50%); white-space: nowrap;
+  font: 500 11px/1 var(--atlas-font-mono), monospace; color: var(--atlas-ink-soft); font-variant-numeric: tabular-nums;
+}
+
+/* Readability guards: solid surfaces where blur is unavailable or unwanted, and in print. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .surface-panel { background: var(--atlas-surface-panel-solid); }
+  .surface-dock { background: var(--atlas-surface-dock-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .surface-panel { background: var(--atlas-surface-panel-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .surface-dock { background: var(--atlas-surface-dock-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media print {
+  .surface-panel, .surface-dock, .surface-inset, .surface-head, .atlas-panel, .ws-doc, .ws-summary, .ws-strip,
+  .ws-cmd, .ws-dock, .ws-pop, .ws-palette, .ws-dialog, .ws-mapbar, .ws-tooldock, .ws-compare, .ws-north,
+  .ws-mapdock__pill, .ws-mapdock__tile, .ws-chiprow, .ws-status, .infotip__pop {
+    background: #FFFFFF !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    box-shadow: none !important; color: #202A25 !important;
+  }
+}
+
+/* ── Button ───────────────────────────────────────────────────────────────── */
+.atlas-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; padding: 0 12px; border-radius: var(--atlas-r-control);
+  font: inherit; font-weight: 550; font-size: var(--atlas-t-meta-size); line-height: 1;
+  border: 1px solid rgba(24,121,78,0.20); background: var(--atlas-surface-secondary-bg); color: var(--atlas-forest);
+  cursor: pointer; white-space: nowrap; user-select: none;
+  transition: background var(--atlas-dur) var(--atlas-ease), border-color var(--atlas-dur) var(--atlas-ease);
+}
+.atlas-btn:hover:not(:disabled) { background: var(--atlas-mint); border-color: rgba(24,121,78,0.38); }
+.atlas-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.atlas-btn--primary { background: var(--atlas-surface-primary-bg); border-color: #146B44; color: var(--atlas-white);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 1px 2px rgba(18,61,50,0.18); }
+.atlas-btn--primary:hover:not(:disabled) { background: var(--atlas-emerald-hover); border-color: var(--atlas-emerald-hover); }
+.atlas-btn--ghost { background: transparent; border-color: transparent; color: var(--atlas-ink-soft); }
+.atlas-btn--ghost:hover:not(:disabled) { background: var(--atlas-surface-alt); border-color: transparent; color: var(--atlas-ink); }
+.atlas-btn--danger { background: rgba(255,255,255,0.7); border-color: var(--atlas-danger); color: var(--atlas-danger); }
+.atlas-btn--danger:hover:not(:disabled) { background: var(--atlas-danger-bg); border-color: var(--atlas-danger); }
+.atlas-btn--sm { height: 28px; padding: 0 9px; font-size: var(--atlas-t-meta-size); }
+.atlas-btn--icon { width: 32px; padding: 0; }
+.atlas-btn--icon.atlas-btn--sm { width: 28px; }
+.atlas-btn[aria-pressed="true"],
+.atlas-btn[role="radio"][aria-checked="true"] { background: var(--atlas-mint); border-color: var(--atlas-emerald); color: var(--atlas-emerald); font-weight: 700; }
+.atlas-btn svg { flex-shrink: 0; }
+.atlas-spin { animation: atlas-spin 0.8s linear infinite; }
+@keyframes atlas-spin { to { transform: rotate(360deg); } }
+@media (pointer: coarse) {
+  .atlas-btn { min-height: 44px; }
+  .atlas-btn--icon { min-width: 44px; }
+}
+
+/* ── Chips ────────────────────────────────────────────────────────────────── */
+.atlas-chip {
+  display: inline-flex; align-items: center; gap: 4px; height: var(--atlas-size-chip); padding: 0 9px;
+  border-radius: var(--atlas-r-pill); border: 1px solid rgba(18,61,50,0.14);
+  background: rgba(255,255,255,0.72); color: var(--atlas-ink); font-size: var(--atlas-t-meta-size); font-weight: 500;
+  white-space: nowrap;
+}
+button.atlas-chip { cursor: pointer; font-family: inherit; }
+button.atlas-chip:hover { border-color: var(--atlas-muted); }
+.atlas-chip[aria-pressed="true"], .atlas-chip--selected { background: var(--atlas-mint); border-color: var(--atlas-emerald); color: var(--atlas-emerald); font-weight: 700; }
+.atlas-chip__count { font-family: var(--atlas-font-mono), monospace; font-size: var(--atlas-t-mono-sm-size); font-weight: 500; color: var(--atlas-ink-soft); margin-left: 2px; }
+.atlas-chip[aria-pressed="true"] .atlas-chip__count { color: var(--atlas-emerald); }
+.atlas-chip__swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.atlas-chip__remove {
+  display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-right: -4px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--atlas-ink-soft); cursor: pointer; padding: 0;
+}
+.atlas-chip__remove:hover { background: var(--atlas-line); color: var(--atlas-ink); }
+
+/* Provenance chips: one shape, five meanings. */
+.atlas-prov {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: var(--atlas-r-pill);
+  font-family: var(--atlas-font-mono), ui-monospace, monospace; font-size: var(--atlas-fs-xs); font-weight: 500;
+  letter-spacing: 0.04em; line-height: 1; border: 1px solid; white-space: nowrap; cursor: help;
+}
+.atlas-prov[data-kind="modeled"]  { color: var(--atlas-amber-ink); background: var(--atlas-amber-bg); border-color: #EBD3A8; }
+.atlas-prov[data-kind="forecast"] { color: var(--atlas-emerald); background: var(--atlas-white); border-color: var(--atlas-emerald); border-style: dashed; }
+.atlas-prov[data-kind="road"]     { color: var(--atlas-emerald); background: var(--atlas-mint); border-color: #B9E2C7; }
+.atlas-prov[data-kind="straight"] { color: var(--atlas-ink-soft); background: var(--atlas-surface-alt); border-color: var(--atlas-line-strong); }
+.atlas-prov[data-kind="estimate"] { color: var(--atlas-amber-ink); background: var(--atlas-white); border-color: var(--atlas-amber); border-style: dashed; }
+
+/* ── Readout (value + unit) ───────────────────────────────────────────────── */
+.atlas-readout { display: inline-flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
+.atlas-readout__value { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-weight: 500; color: var(--atlas-ink); }
+.atlas-readout__unit { font-size: var(--atlas-fs-xs); color: var(--atlas-ink-soft); }
+.atlas-readout--lg .atlas-readout__value { font-size: var(--atlas-fs-lg); }
+.atlas-readout--xl .atlas-readout__value { font-size: var(--atlas-fs-xl); font-weight: 500; letter-spacing: -0.01em; }
+
+.atlas-kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px;
+  border: 1px solid var(--atlas-line-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--atlas-white);
+  font-family: var(--atlas-font-mono), ui-monospace, monospace; font-size: 12px; color: var(--atlas-ink-soft);
+}
+
+/* ── Tooltip ──────────────────────────────────────────────────────────────── */
+.atlas-tip {
+  position: fixed; z-index: var(--atlas-z-menu); max-width: 260px; padding: 5px 8px; border-radius: var(--atlas-r-control);
+  background: var(--atlas-ink); color: var(--atlas-white); font-size: var(--atlas-fs-xs); line-height: 1.4;
+  pointer-events: none; box-shadow: var(--atlas-shadow-pop);
+  animation: atlas-fade var(--atlas-dur) var(--atlas-ease);
+}
+@keyframes atlas-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Tabs ─────────────────────────────────────────────────────────────────── */
+.atlas-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--atlas-line); overflow-x: auto; scrollbar-width: none; }
+/* More tabs off the edge (set by Tabs.tsx): that edge fades, so the list reads as scrollable. */
+.atlas-tabs[data-more="right"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.atlas-tabs[data-more="left"]  { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.atlas-tabs[data-more="both"]  { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+.atlas-tab {
+  position: relative; height: 34px; padding: 0 12px; border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-weight: 500; color: var(--atlas-ink-soft); white-space: nowrap;
+}
+.atlas-tab:hover { color: var(--atlas-ink); }
+.atlas-tab[aria-selected="true"] { color: var(--atlas-emerald); font-weight: 700; }
+.atlas-tab[aria-selected="true"]::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--atlas-emerald);
+}
+.atlas-tab__count { margin-left: 6px; font-family: var(--atlas-font-mono), monospace; font-size: var(--atlas-fs-xs); color: var(--atlas-ink-soft); }
+
+/* ── Table ────────────────────────────────────────────────────────────────── */
+.atlas-table-wrap { overflow: auto; border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-panel); background: var(--atlas-white); }
+.atlas-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--atlas-fs-sm); font-variant-numeric: tabular-nums; }
+.atlas-table th {
+  position: sticky; top: 0; z-index: 1; height: 36px; padding: 4px 12px; text-align: left; white-space: nowrap;
+  background: var(--atlas-surface-alt); border-bottom: 1px solid var(--atlas-line);
+  font-size: var(--atlas-fs-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--atlas-ink-soft);
+}
+.atlas-table th button {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
+}
+.atlas-table th[aria-sort="ascending"], .atlas-table th[aria-sort="descending"] { color: var(--atlas-ink); }
+.atlas-table td { height: var(--atlas-size-table-row); padding: 0 12px; border-bottom: 1px solid var(--atlas-line); white-space: nowrap; }
+.atlas-table tr:last-child td { border-bottom: 0; }
+.atlas-table tbody tr:hover td { background: var(--atlas-surface-alt); }
+.atlas-table tbody tr[aria-selected="true"] td { background: var(--atlas-mint); }
+.atlas-table tbody tr.atlas-row--click { cursor: pointer; }
+.atlas-table tbody tr:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: -2px; }
+.atlas-table .atlas-cell--num { text-align: right; font-family: var(--atlas-font-mono), monospace; }
+.atlas-table .atlas-cell--check { width: 34px; padding-right: 0; }
+.atlas-check-hit { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; vertical-align: middle; }
+.atlas-table input[type="checkbox"] { accent-color: var(--atlas-emerald); width: 14px; height: 14px; }
+
+/* ── Skeleton ─────────────────────────────────────────────────────────────── */
+.atlas-skel {
+  display: block; border-radius: 4px;
+  background: linear-gradient(90deg, var(--atlas-line) 25%, var(--atlas-surface-alt) 50%, var(--atlas-line) 75%);
+  background-size: 200% 100%; animation: atlas-shimmer 1.4s linear infinite;
+}
+@keyframes atlas-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .atlas-skel { animation: none; background: var(--atlas-line); }
+  .atlas-spin, .atlas-tip, .atlas-panel, .atlas-toast { animation: none !important; }
+}
+
+/* ── Empty / error states ─────────────────────────────────────────────────── */
+.atlas-state { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+.atlas-state__title { font-weight: 600; font-size: var(--atlas-fs-md); }
+.atlas-state__body { color: var(--atlas-ink-soft); max-width: 46ch; }
+.atlas-state--error { border-left: 3px solid var(--atlas-danger); background: var(--atlas-danger-bg); border-radius: 0 var(--atlas-r-control) var(--atlas-r-control) 0; }
+.atlas-state--error .atlas-state__title { color: var(--atlas-danger); }
+
+/* ── Floating panel ───────────────────────────────────────────────────────── */
+.atlas-panel {
+  position: fixed; display: flex; flex-direction: column; min-width: 220px; min-height: 40px;
+  background: var(--atlas-surface-panel-bg); border: 1px solid var(--atlas-surface-panel-border); border-radius: var(--atlas-r-panel);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: var(--atlas-surface-panel-shadow); overflow: hidden; container-type: inline-size;
+  animation: atlas-panel-in var(--atlas-dur) var(--atlas-ease);
+}
+@keyframes atlas-panel-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.atlas-panel__head {
+  display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 12px; flex-shrink: 0;
+  border-bottom: 1px solid rgba(18,61,50,0.08); background: var(--atlas-surface-head-band); user-select: none;
+}
+.atlas-panel[data-draggable="true"] .atlas-panel__head { cursor: grab; }
+.atlas-panel[data-dragging="true"] .atlas-panel__head { cursor: grabbing; }
+.atlas-panel__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; font-size: 15px; letter-spacing: -0.01em; }
+.atlas-panel__sub { font-weight: 400; color: var(--atlas-ink-soft); margin-left: 6px; }
+.atlas-panel__body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.atlas-panel[data-collapsed="true"] .atlas-panel__head { border-bottom: 0; }
+.atlas-panel__resize {
+  position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; touch-action: none;
+  background: linear-gradient(135deg, transparent 50%, var(--atlas-line-strong) 50%, var(--atlas-line-strong) 60%, transparent 60%, transparent 72%, var(--atlas-line-strong) 72%, var(--atlas-line-strong) 82%, transparent 82%);
+}
+/* Phones: every floating panel becomes a bottom sheet. */
+@media (max-width: 767px) {
+  .atlas-panel {
+    left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important;
+    width: auto !important; height: auto !important; max-height: 72vh;
+    border-radius: var(--atlas-r-panel) var(--atlas-r-panel) 0 0; border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .atlas-panel[data-collapsed="true"] { max-height: none; }
+  .atlas-panel__head { height: 48px; cursor: default !important; }
+  .atlas-panel__resize { display: none; }
+}
+
+/* ── Toast ────────────────────────────────────────────────────────────────── */
+.atlas-toasts {
+  position: fixed; right: 16px; bottom: calc(var(--atlas-safe-bottom) - 40px); z-index: var(--atlas-z-toast);
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: min(360px, calc(100vw - 32px));
+}
+.atlas-toast {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px 9px 10px; pointer-events: auto;
+  background: var(--atlas-white); color: var(--atlas-ink); border: 1px solid var(--atlas-line);
+  border-left: 3px solid var(--atlas-emerald); border-radius: var(--atlas-r-control); box-shadow: var(--atlas-shadow-pop);
+  font-family: var(--atlas-font-sans), system-ui, sans-serif; font-size: var(--atlas-fs-sm); line-height: 1.4;
+  animation: atlas-panel-in var(--atlas-dur) var(--atlas-ease);
+}
+.atlas-toast svg { flex-shrink: 0; margin-top: 1px; }
+.atlas-toast[data-type="success"] { border-left-color: var(--atlas-emerald); }
+.atlas-toast[data-type="success"] svg { color: var(--atlas-emerald); }
+.atlas-toast[data-type="error"] { border-left-color: var(--atlas-danger); }
+.atlas-toast[data-type="error"] svg { color: var(--atlas-danger); }
+.atlas-toast[data-type="warning"] { border-left-color: var(--atlas-amber); }
+.atlas-toast[data-type="warning"] svg { color: var(--atlas-amber-ink); }
+.atlas-toast[data-type="info"] { border-left-color: var(--atlas-info); }
+.atlas-toast[data-type="info"] svg { color: var(--atlas-info); }
+.atlas-toast__close {
+  margin-left: auto; border: 0; background: none; padding: 0 0 0 4px; cursor: pointer; color: var(--atlas-ink-soft);
+  display: inline-flex;
+}
+@media (max-width: 767px) {
+  .atlas-toasts { left: 12px; right: 12px; max-width: none; bottom: 84px; }
+}
+
+/* ── Shared page components (Design Update 5): one implementation each ─────────────
+ * 4 px grid; panels pad ≥ 16 px, group boxes ≥ 12 px; text never touches an edge. */
+
+/* PageHeader: [title + mono context] .......... [secondary ⋯] [PRIMARY] */
+.pg-head { display: grid; gap: 12px; }
+.pg-head__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pg-head__title { display: flex; align-items: baseline; gap: 12px; min-width: 0; flex-wrap: wrap; }
+.pg-head__ctx { font-size: 12px; color: var(--atlas-ink-soft); white-space: nowrap; }
+.pg-head__actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pg-head__sub { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.act-group { display: flex; align-items: center; gap: 4px; padding-right: 12px; border-right: 1px solid var(--atlas-line); }
+.act-group:last-child { padding-right: 0; border-right: 0; }
+.ovf { position: relative; display: inline-flex; }
+.ovf__menu { position: absolute; top: calc(100% + 4px); right: 0; min-width: 200px; padding: 4px 0; z-index: var(--atlas-z-menu); }
+.ovf__menu[data-align="left"] { right: auto; left: 0; }
+.ovf__menu .ws-menu__item { gap: 8px; }
+.ovf__menu .ws-menu__item[data-danger] { color: var(--atlas-danger); }
+.ovf__menu .ws-menu__item:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* FilterContainer (surface-tint), FilterField, AdvancedFilters, active-filter summary */
+.fc { border-radius: var(--atlas-r-panel); padding: 12px 16px; display: grid; gap: 12px; }
+.fc__row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.fc__active { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid rgba(18,61,50,0.08); }
+.fc__chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--atlas-r-pill);
+  border: 1px solid var(--atlas-line-strong); background: #FFFFFF; font: inherit; font-size: 12px; color: var(--atlas-ink); cursor: pointer;
+}
+.fc__chip:hover { border-color: var(--atlas-emerald); }
+.ff { display: grid; gap: 4px; min-width: 0; }
+.ff__label { display: flex; align-items: center; gap: 4px; }
+.adv { flex-basis: 100%; }
+.adv__toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 4px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 550; color: var(--atlas-forest);
+}
+.adv__chev { transition: transform var(--atlas-dur) var(--atlas-ease); transform: rotate(-90deg); }
+.adv[data-open] .adv__chev { transform: none; }
+.adv__count { font-size: 12px; padding: 0 6px; border-radius: var(--atlas-r-pill); background: var(--atlas-mint); color: var(--atlas-forest); }
+.adv__body { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; padding: 8px 0 0 4px; }
+/* FilterContainer foldOnPhone: the toggle exists only on phones (responsive.css). */
+.fc__toggle { display: none; justify-self: start; }
+.fc[data-fold="open"] .fc__toggle .adv__chev { transform: none; }
+
+/* GroupBox head with actions; StatTile */
+.grp__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; }
+.grp__actions { display: flex; align-items: center; gap: 4px; }
+.gbox.s-raised, .gbox.s-tint, .gbox.s-flat { border-color: rgba(18,61,50,0.08); }
+.stat { border-radius: var(--atlas-box-r); padding: 12px 16px; display: grid; gap: 4px; min-width: 0; }
+.stat__label { display: flex; align-items: center; gap: 6px; }
+.stat__chip { margin-left: auto; }
+.stat__value { display: flex; align-items: baseline; gap: 2px; font-size: 22px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--atlas-ink); }
+.stat__value .t-unit { font-size: 12px; }
+.stat__ctx { line-height: 1.4; }
+
+/* Drawer (right side, non-modal) and Stepper */
+.drawer {
+  position: fixed; z-index: var(--atlas-z-panel); top: var(--atlas-safe-top); right: var(--atlas-safe-right);
+  bottom: calc(26px + 12px + var(--atlas-tray-h, 0px)); display: flex; flex-direction: column;
+  border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-panel); box-shadow: var(--atlas-shadow-pop); overflow: hidden;
+  animation: atlas-fade var(--atlas-dur) var(--atlas-ease);
+}
+.drawer__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px; border-bottom: 1px solid var(--atlas-line); }
+.drawer__body { flex: 1; overflow: auto; padding: 16px; display: grid; gap: 16px; align-content: start; }
+.drawer__foot { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--atlas-line); background: var(--atlas-surface-alt); }
+.drawer__foot > .drawer__foot-start { margin-right: auto; }
+@media (max-width: 767px) { .drawer { left: 8px; right: 8px; top: auto; max-height: 85vh; } }
+.stepper { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.stepper__item { flex: 1; min-width: 0; }
+.stepper__btn {
+  width: 100%; display: flex; align-items: center; gap: 6px; padding: 6px 4px 8px; border: 0; background: none; font: inherit;
+  font-size: 12px; color: var(--atlas-ink-soft); cursor: pointer; border-bottom: 2px solid var(--atlas-line); text-align: left;
+}
+.stepper__btn:disabled { cursor: default; }
+.stepper__dot {
+  flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; background: var(--atlas-surface-alt); border: 1px solid var(--atlas-line-strong); color: var(--atlas-ink-soft);
+}
+.stepper__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stepper__item[data-state="current"] .stepper__btn { color: var(--atlas-ink); font-weight: 600; border-bottom-color: var(--atlas-emerald); }
+.stepper__item[data-state="current"] .stepper__dot { background: var(--atlas-emerald); border-color: var(--atlas-emerald); color: #FFFFFF; }
+.stepper__item[data-state="done"] .stepper__dot, .stepper__item[data-state="reached"] .stepper__dot { background: var(--atlas-mint); border-color: var(--atlas-emerald); color: var(--atlas-forest); }
+.stepper__item[data-state="done"] .stepper__btn { border-bottom-color: var(--atlas-emerald); }
+.stepper__item[data-state="error"] .stepper__btn { color: var(--atlas-danger); border-bottom-color: var(--atlas-danger); }
+.stepper__item[data-state="error"] .stepper__dot { background: var(--atlas-danger-bg); border-color: var(--atlas-danger); color: var(--atlas-danger); }
+
+/* SegmentedControl */
+.seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--atlas-r-control); background: var(--atlas-surface-alt); border: 1px solid var(--atlas-line); }
+.seg__btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border: 0; border-radius: calc(var(--atlas-r-control) - 2px);
+  background: transparent; font: inherit; font-size: 13px; font-weight: 500; color: var(--atlas-ink-soft); cursor: pointer;
+}
+.seg[data-size="sm"] .seg__btn { height: 24px; padding: 0 8px; font-size: 12px; }
+.seg__btn:hover { color: var(--atlas-ink); }
+.seg__btn[aria-checked="true"] { background: #FFFFFF; color: var(--atlas-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(18,61,50,0.12); }
+.seg__count { font-size: 12px; color: var(--atlas-ink-soft); }
+
+/* ConfirmDialog */
+.confirm__body { line-height: 1.5; }
+.confirm__foot { display: flex; justify-content: flex-end; gap: 8px; }
+/* DataTable additions (Update 5): header secondary line (unit), the one emphasised column, muted rows. */
+.atlas-table th .th-text { display: inline-flex; flex-direction: column; align-items: inherit; line-height: 1.2; }
+.atlas-table th[style*="right"] .th-text { align-items: flex-end; }
+.atlas-table .th-sub { font-size: 12px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--atlas-ink-soft); }
+/* The emphasised column keeps a bold value; the tint marks the column the table is sorted by. */
+.atlas-table th[data-emph] { color: var(--atlas-forest); }
+.atlas-table td[data-emph] { font-weight: 650; color: var(--atlas-ink); }
+.atlas-table th[data-sorted] { background: #E6F2EA; color: var(--atlas-forest); }
+.atlas-table td[data-sorted] { background: rgba(221,243,229,0.45); }
+.atlas-table tbody tr:hover td[data-sorted] { background: rgba(221,243,229,0.7); }
+.atlas-table tbody tr[aria-selected="true"] td[data-sorted] { background: var(--atlas-mint); }
+.atlas-table tbody tr[data-muted] td { color: var(--atlas-ink-soft); }
+.atlas-table tbody tr[data-muted] td:not([data-sorted]) { background: #FBFCFB; }
+/* Thin comparison bar under an emphasised value (always quieter than the number). */
+.cmp-cell { display: inline-grid; justify-items: end; gap: 3px; }
+.cmp-bar { display: block; width: 64px; height: 2px; border-radius: 1px; background: rgba(18,61,50,0.10); overflow: hidden; }
+.cmp-bar > span { display: block; height: 100%; background: rgba(18,61,50,0.35); }
+/* Type filter chips (toggle) and inputs with a unit suffix */
+.atlas-chip--filter { cursor: pointer; gap: 6px; background: #FFFFFF; border: 1px solid var(--atlas-line-strong); }
+.atlas-chip--filter:hover { border-color: var(--atlas-emerald); }
+.atlas-chip--filter[aria-pressed="true"] { background: var(--atlas-mint); border-color: var(--atlas-emerald); color: var(--atlas-forest); font-weight: 600; }
+.input-suffix { display: inline-flex; align-items: center; border: 1px solid var(--atlas-line-strong); border-radius: var(--atlas-r-control); background: #FFFFFF; overflow: hidden; }
+.input-suffix > input { border: 0 !important; box-shadow: none !important; outline: none; }
+.input-suffix:focus-within { outline: 2px solid var(--atlas-emerald); outline-offset: 1px; }
+.input-suffix > span { padding: 0 8px; font-size: 12px; color: var(--atlas-ink-soft); border-left: 1px solid var(--atlas-line); align-self: stretch; display: flex; align-items: center; background: var(--atlas-surface-alt); }
+
+/* Provenance chips are QUIET (Update 5): muted, small, only where two kinds of value could be
+   confused on one screen (estimate vs forecast, road vs straight-line). */
+.atlas-prov[data-kind] { color: var(--atlas-ink-soft); background: var(--atlas-surface-alt); border-color: var(--atlas-line-strong); font-weight: 500; }
+.atlas-prov[data-kind="forecast"], .atlas-prov[data-kind="estimate"], .atlas-prov[data-kind="mixed"] { border-style: dashed; }
+.atlas-table th .th-info { display: inline-flex; vertical-align: middle; margin-left: 2px; text-transform: none; letter-spacing: 0; }
+
+/* Over the satellite basemap, floating panels use the dense float so secondary text and emerald
+   stay WCAG AA (set by WorkspaceMap: body[data-basemap="dark"]). */
+body[data-basemap="dark"] { --atlas-s-float: var(--atlas-s-float-dense); --atlas-surface-panel-bg: var(--atlas-s-float-dense); }
+/* ── Forms in drawers (Update 5): labelled fields, inline errors and warnings ── */
+.fld-grid { display: grid; gap: 12px; }
+.fld-grid--2 { grid-template-columns: 1fr 1fr; }
+.fld { display: grid; gap: 4px; min-width: 0; }
+.fld__label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--atlas-ink); }
+.fld .ws-input, .fld .ws-select { width: 100%; background: #FFFFFF; }
+.fld [aria-invalid="true"] { border-color: var(--atlas-danger) !important; }
+.fld__err { font-size: 12px; color: var(--atlas-danger); line-height: 1.4; }
+.fld__err--box { padding: 8px 12px; border-left: 3px solid var(--atlas-danger); background: var(--atlas-danger-bg); border-radius: 0 var(--atlas-r-control) var(--atlas-r-control) 0; }
+.fld__warn { display: flex; align-items: flex-start; gap: 6px; padding: 8px 12px; font-size: 12px; line-height: 1.4; color: var(--atlas-amber-ink);
+  background: var(--atlas-amber-bg); border-left: 3px solid var(--atlas-amber); border-radius: 0 var(--atlas-r-control) var(--atlas-r-control) 0; }
+.fld__warn svg { flex-shrink: 0; margin-top: 1px; }
+.link-btn { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--atlas-emerald); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.link-btn:hover { color: var(--atlas-forest); }
+.type-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.type-card {
+  display: grid; justify-items: start; gap: 6px; padding: 12px; border-radius: var(--atlas-r-panel); text-align: left; cursor: pointer;
+  background: #FFFFFF; border: 1px solid var(--atlas-line-strong); font: inherit; color: var(--atlas-ink);
+  transition: border-color var(--atlas-dur) var(--atlas-ease), box-shadow var(--atlas-dur) var(--atlas-ease);
+}
+.type-card:hover { border-color: var(--tc); }
+.type-card[aria-checked="true"] { border-color: var(--tc); box-shadow: inset 0 0 0 1px var(--tc); background: var(--atlas-s-raised); }
+.type-card__icon { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--tc); color: var(--tci, #FFFFFF); }
+.type-card__name { font-weight: 600; font-size: 13px; line-height: 1.25; }
+.type-card__count { font-size: 12px; color: var(--atlas-ink-soft); }
+.place-results { list-style: none; margin: 4px 0 0; padding: 4px 0; border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-control); background: #FFFFFF; max-height: 180px; overflow: auto; }
+.place-results button { display: flex; gap: 6px; align-items: flex-start; width: 100%; padding: 6px 10px; border: 0; background: none; font: inherit; font-size: 12px; text-align: left; cursor: pointer; color: var(--atlas-ink); }
+.place-results button:hover, .place-results button:focus-visible { background: var(--atlas-surface-alt); outline: none; }
+.ws-map--picking, .ws-map--picking .leaflet-interactive { cursor: crosshair !important; }
+@media (max-width: 480px) { .type-cards { grid-template-columns: 1fr; } .fld-grid--2 { grid-template-columns: 1fr; } }
+.atlas-table tbody tr[data-hover] td { background: var(--atlas-surface-alt); }
+.atlas-table tbody tr[data-hover] td[data-sorted] { background: rgba(221,243,229,0.7); }
+
+/* ── Establishments module (Update 5) ── */
+.est-page { padding: 16px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.est-name { display: grid; gap: 1px; min-width: 0; max-width: 280px; line-height: 1.25; }
+.est-name__main { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.est-name__main .trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.est-type { display: inline-flex; align-items: center; gap: 6px; }
+.atlas-prov[data-kind="inactive"] { flex-shrink: 0; }
+.search-input { position: relative; display: inline-flex; align-items: center; }
+.search-input > svg { position: absolute; left: 8px; color: var(--atlas-ink-soft); pointer-events: none; }
+.search-input > input { padding-left: 28px; width: 240px; background: #FFFFFF; }
+.chip-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.check-inline { display: inline-flex; align-items: center; gap: 6px; height: 32px; cursor: pointer; font-size: 13px; }
+.check-inline input { accent-color: var(--atlas-emerald); }
+.range-inputs { display: inline-flex; align-items: center; gap: 6px; }
+.fc .ws-select { background: #FFFFFF; }
+.import-feedback { padding: 12px 16px; border-radius: var(--atlas-r-panel); border: 1px solid var(--atlas-line); background: #FFFFFF; display: grid; gap: 6px; }
+.ws-mapbar.s-float { border-radius: var(--atlas-r-panel); }
+/* Establishments table fits the split panel: names wrap to two lines, barangay truncates. */
+.est-page .atlas-table td, .est-page .atlas-table th { padding-left: 8px; padding-right: 8px; }
+.est-page .atlas-table td:has(.est-name) { min-width: 140px; max-width: 220px; }
+.est-name__main .trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.est-brgy { display: inline-block; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+.est-page .cmp-bar { width: 48px; }
+.est-page .atlas-table .hs-chip { white-space: nowrap; }.est-page .atlas-table th { white-space: normal; line-height: 1.2; vertical-align: bottom; padding-top: 6px; padding-bottom: 6px; }
+.est-page .atlas-table th button { text-align: inherit; }
+.est-page .atlas-table th .th-text { max-width: 96px; }
+/* StatTile grids and the forecasting target row (Update 5) */
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.stat-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container (max-width: 460px) { .stat-grid--3, .stat-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fc-target { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center;
+  padding: 8px 12px; border-radius: var(--atlas-r-control); background: #FFFFFF; border: 1px solid var(--atlas-line); }
+.fc-target__name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-target > .t-meta { grid-column: 1; }
+.fc-target > span:last-child { grid-column: 2; grid-row: 1 / span 2; }
+/* A group box whose content brings its own padding (e.g. a list with header and footer bars). */
+.grp--flush > .gbox { padding: 0; overflow: hidden; }
+
+/* Analytics sections (Update 5): ≤ 3 charts each, one key finding per section. */
+.an-sec { display: grid; gap: 12px; padding-top: 4px; }
+.an-sec + .an-sec { border-top: 1px solid var(--atlas-line); padding-top: 16px; }
+.an-sec__title { font-size: 12px; color: var(--atlas-ink); }
+.an-finding { display: grid; gap: 4px; padding: 12px 16px; border-radius: var(--atlas-r-panel); }
+.an-finding__text { font-size: 13px; line-height: 1.5; color: var(--atlas-ink); }
+/* Data Management (Update 5): per-row validation and the stated consequence of an import. */
+.ws-metrics tr.row-bad td { background: var(--atlas-amber-bg); }
+/* Forecast rows after recorded ones: a labelled divider, then a faint tint of the forecast (amber) colour. */
+.ws-metrics tr.ws-metrics__divider th { padding-top: 14px; padding-bottom: 6px; background: transparent; border-top: 1px solid var(--atlas-line-strong);
+  border-bottom: 0; text-align: left; font-size: 12px; }
+.ws-metrics tr.ws-metrics__divider th .atlas-prov { margin-left: 6px; vertical-align: middle; }
+.ws-metrics tr.ws-metrics__fc td { background: color-mix(in srgb, var(--atlas-amber) 7%, transparent); }
+/* Forecasting header: freshness line plus a quiet Regenerate. */
+.fc-fresh { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.row-bad__msg { color: var(--atlas-amber-ink); font-weight: 600; font-size: 12px; }
+.consequence { font-size: 14px; line-height: 1.5; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+/* ═════ Design Update 6: alignment, tables, equal sizing, fonts ═════════════════════════════ */
+
+/* D. Fonts: Geist Mono only for numeric values, IDs and coordinates. Buttons, labels, captions,
+   units in sentences and chip text are Geist Sans. */
+.atlas-btn, .atlas-btn *, .atlas-chip, .atlas-prov, .hs-chip, .seg__btn, .ws-menu__item, .fc__chip, .link-btn, .stat__chip,
+.t-label, .t-unit, .th2__label, .th2__unit, .stepper__label, .an-finding .t-label {
+  font-family: var(--atlas-font-sans), system-ui, sans-serif !important;
+}
+.atlas-prov { letter-spacing: 0.04em; }
+
+/* A. Tables: fixed layout with a <colgroup>, two-line headers, aligned cells. */
+.atlas-table.dt { table-layout: fixed; width: 100%; }
+.atlas-table.dt th {
+  height: auto; padding: 8px 12px; vertical-align: bottom; white-space: nowrap; overflow: hidden;
+  background: var(--atlas-surface-alt); border-bottom: 1px solid var(--atlas-line-strong); color: var(--atlas-ink-soft);
+  text-transform: none; letter-spacing: 0; font-weight: 600;
+}
+.atlas-table.dt td { height: auto; padding: 10px 12px; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; }
+.atlas-table.dt th:first-child, .atlas-table.dt td:first-child { padding-left: 16px; }
+.atlas-table.dt th:last-child, .atlas-table.dt td:last-child { padding-right: 16px; }
+.atlas-table.dt [data-align="right"] { text-align: right; }
+.atlas-table.dt [data-align="center"] { text-align: center; }
+.atlas-table.dt [data-align="left"] { text-align: left; }
+.atlas-table.dt tr.dt-gap td { height: 12px; padding: 0; border: 0; background: transparent !important; }
+.atlas-table.dt .atlas-cell--num { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.th2 { display: grid; grid-template-rows: auto auto; gap: 2px; min-width: 0; }
+.th2__line { display: flex; align-items: center; gap: 4px; min-width: 0; }
+[data-align="right"] > .th2 .th2__line { justify-content: flex-end; }
+[data-align="center"] > .th2 .th2__line { justify-content: center; }
+.th2__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--atlas-ink-soft); min-width: 0; }
+.th2__unit { display: block; min-height: 15px; font-size: 12px; font-weight: 450; color: var(--atlas-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.th2__sort { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
+[data-align="right"] .th2__sort { flex-direction: row-reverse; }
+.th2__arrow { flex-shrink: 0; color: var(--atlas-ink-soft); opacity: 0.45; }
+.th2__arrow[data-active] { color: var(--atlas-emerald); opacity: 1; }
+.atlas-table.dt th[aria-sort="ascending"], .atlas-table.dt th[aria-sort="descending"] { color: var(--atlas-ink-soft); }
+.atlas-table.dt th[data-emph] .th2__label, .atlas-table.dt th[data-emph] .th2__unit { color: var(--atlas-forest); }
+
+/* Name cell: up to 2 lines, then ellipsis (full name in the tooltip); ID + type dot below. */
+.namecell { display: grid; gap: 2px; min-width: 0; }
+.namecell__name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; line-height: 1.3; font-weight: 500; color: var(--atlas-ink); word-break: break-word; }
+.namecell__meta { display: flex; align-items: center; gap: 6px; color: var(--atlas-ink-soft); min-width: 0; }
+.namecell__dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.statusdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; cursor: help; }
+.atlas-table.dt td:has(.namecell) { white-space: normal; }
+
+/* Inline bars: fixed 48 px, BEFORE the number, quieter than it. */
+.barnum { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; width: 100%; }
+.barnum__bar { flex: 0 0 48px; height: 3px; border-radius: 2px; background: rgba(18,61,50,0.10); overflow: hidden; }
+.barnum__bar > span { display: block; height: 100%; background: rgba(18,61,50,0.35); }
+.barnum__val { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* Older .ws-metrics tables follow the same spacing, alignment and header rules. */
+.ws-metrics { table-layout: auto; }
+.ws-metrics th { padding: 8px 12px; background: var(--atlas-surface-alt); border-bottom: 1px solid var(--atlas-line-strong); font-size: 12px; white-space: nowrap; vertical-align: bottom; }
+.ws-metrics td { padding: 10px 12px; vertical-align: middle; }
+.ws-metrics th:first-child, .ws-metrics td:first-child { padding-left: 16px; }
+.ws-metrics th:last-child, .ws-metrics td:last-child { padding-right: 16px; }
+
+/* B. Equal sizes: buttons in one group share one width and height (32 px, centred, never wrapping). */
+.atlas-btn { height: 32px; white-space: nowrap; justify-content: center; }
+.atlas-btn--sm { height: 32px; }
+.act-group { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.act-group > * { width: 100%; }
+.btn-col { display: grid; grid-auto-rows: 32px; gap: 6px; width: max-content; }
+.btn-col > * { width: 100%; }
+.btn-equal { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; width: max-content; max-width: 100%; }
+.btn-equal > * { width: 100%; }
+/* A fixed Actions column: one width, the same control on every row. */
+.atlas-table.dt td[data-actions], .ws-metrics td.td-actions { width: 160px; }
+.td-actions .atlas-btn { width: 148px; }
+
+/* Cards, tiles and group boxes in one row: equal height. */
+.stat-grid, .ws-charts, .stat-tiles { align-items: stretch; }
+.stat-grid > *, .ws-charts > *, .stat-tiles > * { height: 100%; }/* StatTile (Update 6): label → value → one chip; secondary info in (i); whole card clickable. */
+.stat { align-content: start; text-align: left; font: inherit; color: inherit; text-decoration: none; }
+.stat__label-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stat__delta { justify-self: start; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--atlas-r-pill);
+  font-size: 12px; font-weight: 600; background: var(--atlas-surface-alt); color: var(--atlas-ink-soft); border: 1px solid var(--atlas-line); }
+.stat__delta[data-tone="up"] { color: var(--atlas-emerald); background: var(--atlas-mint); border-color: #B9E2C7; }
+.stat__delta[data-tone="down"] { color: var(--atlas-amber-ink); background: var(--atlas-amber-bg); border-color: #EBD3A8; }
+.stat--link { cursor: pointer; border: 1px solid rgba(18,61,50,0.10); transition: border-color var(--atlas-dur) var(--atlas-ease), box-shadow var(--atlas-dur) var(--atlas-ease); }
+.stat--link:hover { border-color: var(--atlas-emerald); box-shadow: var(--atlas-shadow-float); }
+.stat--link:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 2px; }
+.stat--link[aria-pressed="true"] { background: var(--atlas-mint); border-color: var(--atlas-emerald); }/* Rank badge inside the shared table; one notice above a table for a status every row shares. */
+.atlas-table.dt .wco-rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--atlas-emerald); color: #FFFFFF; font: 600 11px/1 var(--atlas-font-mono), monospace; }
+.atlas-table.dt .wco-rank-badge[data-state="trip"] { background: var(--atlas-forest); }
+.atlas-table.dt .wco-rank-badge[data-state="selected"] { background: var(--atlas-amber); }
+.table-notice { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 8px 16px; font-size: 12px; color: var(--atlas-ink-soft);
+  background: var(--atlas-surface-alt); border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-control); }
+/* Row actions: one fixed width, same control on every row (Update 6). */
+.row-action { width: 160px; text-decoration: none; }
+
+/* Update 6: static .ws-metrics tables use the same alignment attribute as DataTable. */
+.ws-metrics [data-align="left"] { text-align: left; }
+.ws-metrics [data-align="right"] { text-align: right; }
+.ws-metrics [data-align="center"] { text-align: center; }
+.ws-metrics th .th2 { text-transform: none; letter-spacing: 0; }
+.ws-metrics tbody tr:first-child td { padding-top: 12px; }
+.ws-metrics td[data-align="left"], .ws-metrics td[data-align="left"]:not(:first-child):not([style]) { font-family: var(--atlas-font-sans), system-ui, sans-serif; }
+.dt-ellipsis { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.statusdot-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Three tiles in a two-column (narrow) grid: the third spans the row instead of leaving a gap. */
+@container (max-width: 460px) { .stat-grid--3 > :nth-child(3):last-child { grid-column: 1 / -1; } }
+/* Clickable StatTile: a stretched hit area under the content; the (i) stays clickable above it. */
+.stat--link { position: relative; }
+.stat__hit { position: absolute; inset: 0; z-index: 0; border: 0; padding: 0; margin: 0; background: transparent; border-radius: inherit; cursor: pointer; }
+.stat__hit:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 2px; }
+.stat--link > :not(.stat__hit) { position: relative; z-index: 1; pointer-events: none; }
+.stat--link .atlas-tip-trigger, .stat--link button:not(.stat__hit), .stat--link a:not(.stat__hit) { pointer-events: auto; }
+.stat--link[data-pressed="true"] { background: var(--atlas-mint); border-color: var(--atlas-emerald); }
+/* Auto-layout .ws-metrics tables: a header label sets its column's minimum width (never squeezed to an ellipsis). */
+.ws-metrics .th2__label { overflow: visible; text-overflow: clip; }
+/* Four tiles need ~130 px each for value + unit: 2 × 2 in narrower panels (e.g. the Collector trip card). */
+@container (max-width: 560px) { .stat-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* First/last column 16 px from the table edge everywhere (beats the older padding-left: 0 rule). */
+table.ws-metrics tr > th:first-child, table.ws-metrics tr > td:first-child { padding-left: 16px; }
+table.ws-metrics tr > th:last-child, table.ws-metrics tr > td:last-child { padding-right: 16px; }
+/* StatTile label fits its box: wraps (max 2 lines) instead of running past the edge; the chip moves to its own line when there is no room. */
+.stat, .stat > * { min-width: 0; }
+.stat__label { min-width: 0; flex-wrap: wrap; row-gap: 4px; }
+.stat__label-text { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; flex: 0 1 auto; }
+.stat__label .infotip, .stat__chip { flex-shrink: 0; }
+.stat__value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
+.stat__value > .atlas-mono { overflow-wrap: anywhere; }
+.stat__label { flex-wrap: nowrap; }
+/* Final StatTile label layout: [label text + (i)] stay together and wrap as text; the chip drops below when it does not fit. */
+.stat .stat__label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.stat .stat__label-main { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.stat .stat__label-text { display: inline; white-space: normal; overflow: visible; -webkit-line-clamp: unset; overflow-wrap: break-word; min-width: 0; line-height: 1.3; }
+.stat .stat__chip { margin-left: auto; flex-shrink: 0; }
+/* The (i) flows right after the last word of a wrapped label (not pushed to the far edge). */
+.stat .stat__label-main { display: block; flex: 1 1 auto; min-width: 0; line-height: 1.3; }
+.stat .stat__label-main > .infotip { display: inline-flex; vertical-align: -3px; margin-left: 6px; }
+.stat .stat__label-main { flex: 0 1 auto; }
+.stat .stat__chip { margin-left: 0; }
+/* StatTile (i) in the top-right corner of the card; the label keeps clear of it. */
+.stat { position: relative; container-type: inline-size; }
+.stat .stat__info { position: absolute; top: 10px; right: 10px; z-index: 2; display: inline-flex; pointer-events: auto; }
+.stat--info .stat__label { padding-right: 22px; }
+/* Value and unit stay on one line; the number scales down in narrow cards instead of pushing the unit below. */
+.stat .stat__value { flex-wrap: nowrap; white-space: nowrap; }
+.stat .stat__value > .atlas-mono { font-size: clamp(18px, 13cqi, 26px); overflow-wrap: normal; }
+.stat .stat__value > .t-unit { flex-shrink: 0; }
+
+/* ═══ Layout polish (Update 7): one table style, one card rhythm, everywhere ═══ */
+/* Tables: distinct tinted header, aligned two-line labels, 48 px rows centred vertically, hairline dividers. */
+.atlas-table.dt thead th, .ws-metrics thead th {
+  background: linear-gradient(180deg, #F3F9F5 0%, #EAF4EE 100%);
+  border-bottom: 1px solid rgba(18,61,50,0.16);
+  padding-top: 10px; padding-bottom: 10px; vertical-align: bottom;
+}
+.atlas-table.dt thead th[data-sorted] { background: linear-gradient(180deg, #E8F4EC 0%, #DDEFE4 100%); }
+.atlas-table.dt tbody tr:not(.dt-gap) > td, .ws-metrics tbody td { height: 48px; vertical-align: middle; border-bottom: 1px solid rgba(18,61,50,0.07); }
+.atlas-table.dt tbody tr:last-child > td, .ws-metrics tbody tr:last-child td { border-bottom: 0; }
+.atlas-table.dt tbody tr:not(.dt-gap):hover > td, .ws-metrics tbody tr:hover td { background: rgba(221,243,229,0.32); }
+.atlas-table.dt td[data-sorted] { background: rgba(221,243,229,0.38); }
+.atlas-table.dt tr.dt-gap td { height: 8px; }
+.atlas-table.dt td > .atlas-mono, .atlas-table.dt td.atlas-cell--num { line-height: 1.3; }
+/* Controls inside cells sit centred on the row; checkboxes and rank badges line up with the header. */
+.atlas-table.dt td > .row-action, .atlas-table.dt td > .btn-equal, .atlas-table.dt td > .ovf { vertical-align: middle; }
+.atlas-table.dt td[data-align="center"] > * { margin-left: auto; margin-right: auto; }
+/* Name cell: second line is sans text (codes stay mono), quieter and close to the name. */
+.namecell { gap: 3px; }
+.namecell__meta { font-size: 12px; line-height: 1.3; }
+.namecell__text { font-family: var(--atlas-font-sans), system-ui, sans-serif; color: var(--atlas-ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+/* A table directly inside a group box fills it (no box-in-box frame). */
+.gbox > .atlas-table-wrap:only-child, .box > .atlas-table-wrap:only-child { border: 0; border-radius: inherit; }
+/* Static tables use the same cell padding as DataTable (beats the older 4 px 6 px rule in workspace.css). */
+table.ws-metrics tr > td, table.ws-metrics tr > th { padding: 10px 12px; }
+table.ws-metrics tr > td:first-child, table.ws-metrics tr > th:first-child { padding-left: 16px; }
+table.ws-metrics tr > td:last-child, table.ws-metrics tr > th:last-child { padding-right: 16px; }
+/* Long text in a cell (buttons, links, spans) always ends with an ellipsis, never a hard cut. */
+.atlas-table.dt td .dt-ellipsis, .atlas-table.dt td .ws-linkbtn.dt-ellipsis { display: block; width: 100%; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+/* Static-table headers align on the label line; a unit (when present) sits under its label. */
+table.ws-metrics thead th { vertical-align: top; }
+/* All header cells align on the label line (checkbox, labels with and without units). */
+.atlas-table.dt thead th { vertical-align: top; }
+.atlas-table.dt thead th.atlas-cell--check .atlas-check-hit { display: inline-flex; align-items: center; min-height: 16px; }
+.export-slots { display: grid; grid-template-columns: repeat(3, 84px); gap: 6px; }
+.export-slots > .atlas-btn { width: 100%; }
+/* Group boxes in an equal-height row: the title row keeps its height; the box takes the remaining height (tops align). */
+.ws-charts > .grp, .stat-grid > .grp, .grps-row > .grp { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+.ws-charts > .grp > .box, .ws-charts > .grp > .gbox { height: 100%; }
+.grp { align-content: start; }
+/* Values in a row of cards share one baseline, even when one label wraps to two lines. */
+.stat { grid-template-rows: auto 1fr; align-content: stretch; }
+.stat:has(> .stat__delta) { grid-template-rows: auto 1fr auto; }
+.stat > .stat__value { align-self: end; }
+/* Cards in a row share their row lines (subgrid): labels, values and deltas each line up across the row,
+   whatever wraps in a neighbour. Standalone cards keep their natural flow. */
+.stat { grid-template-rows: none; align-content: start; }
+.stat:has(> .stat__delta) { grid-template-rows: none; }
+.stat > .stat__value { align-self: start; }
+.ws-strip:has(> .stat) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+@media (max-width: 1100px) { .ws-strip:has(> .stat) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat-grid > .stat, .ws-strip > .stat { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 4px; height: auto; }
+.stat-grid > .stat > .stat__value, .ws-strip > .stat > .stat__value { align-self: center; }
+/* No container on the card itself (containment disables subgrid); value size follows the grid density instead. */
+.stat { container-type: normal; }
+.stat .stat__value > .atlas-mono { font-size: 24px; }
+.stat-grid--3 > .stat .stat__value > .atlas-mono, .stat-grid--4 > .stat .stat__value > .atlas-mono, .ws-summary .stat .stat__value > .atlas-mono { font-size: 20px; }
+.ws-strip > .stat .stat__value > .atlas-mono { font-size: 26px; }
+.stat-grid > .stat > .stat__label, .ws-strip > .stat > .stat__label { align-self: start; }
+.stat-grid > .stat > .stat__value, .ws-strip > .stat > .stat__value { align-self: end; }
+.stat-grid > .stat > .stat__delta, .ws-strip > .stat > .stat__delta { align-self: start; justify-self: start; }
+.stat-grid--3 > .stat .stat__value > .atlas-mono, .stat-grid--4 > .stat .stat__value > .atlas-mono { font-size: 18px; }
+
+/* Data health: one row per establishment, its issues and fixes stacked. */
+.dh-issues { display: grid; gap: 4px; justify-items: start; }
+
+.dh-fig .dh-fig__of { font-family: var(--atlas-font-sans), system-ui, sans-serif; font-size: 12px; font-weight: 450; color: var(--atlas-ink-soft); letter-spacing: 0; }

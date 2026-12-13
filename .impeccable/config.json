@@ -1,0 +1,73 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "docs/thesis/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "frontend/styles/workspace.css"
+        ],
+        "createdAt": "2026-12-08T22:55:17.051Z",
+        "reason": "Claude triage: .ws-option__swatch (L238) is a 0-height route line-style sample drawn with border-top (solid/dashed), not a card; radius only rounds the line ends"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "arial",
+        "files": [
+          "docs/thesis/chapter4/report/sop3_word.html"
+        ],
+        "createdAt": "2026-12-08T22:56:02.328Z",
+        "reason": "Claude triage: thesis print document (SOP 3 results, Word/PDF export) in standard thesis Arial, not web UI governed by DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "docs/thesis/chapter4/report/sop3_word.html"
+        ],
+        "createdAt": "2026-12-08T22:56:02.522Z",
+        "reason": "Claude triage: thesis print document (SOP 3 results, Word/PDF export) in standard thesis Arial, not web UI governed by DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "arial",
+        "files": [
+          "docs/thesis/chapter4/report/sop3.html"
+        ],
+        "createdAt": "2026-12-08T22:56:02.725Z",
+        "reason": "Claude triage: thesis print document (SOP 3 results, Word/PDF export) in standard thesis Arial, not web UI governed by DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "docs/thesis/chapter4/report/sop3.html"
+        ],
+        "createdAt": "2026-12-08T22:56:02.992Z",
+        "reason": "Claude triage: thesis print document (SOP 3 results, Word/PDF export) in standard thesis Arial, not web UI governed by DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "times new roman",
+        "files": [
+          "docs/thesis/chapter1/report/chapter1.html"
+        ],
+        "createdAt": "2026-12-09T04:54:15.831Z",
+        "reason": "Claude triage: thesis print document (Chapter 1) in the required Times New Roman, not web UI governed by DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "times new roman",
+        "files": [
+          "docs/thesis/sop1_cities/report/sop1_cities.html"
+        ],
+        "createdAt": "2026-12-11T06:36:53.000Z",
+        "reason": "Claude triage: thesis print document (SOP 1 five-city profile, PDF) in the required Times New Roman, not web UI governed by DESIGN.md"
+      }
+    ]
+  }
+}

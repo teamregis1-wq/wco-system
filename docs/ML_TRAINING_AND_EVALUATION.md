@@ -8,15 +8,57 @@ Implementation: `backend/app/services/training.py` (pipeline), `retraining.py` (
 
 | Item | Value |
 |---|---|
-| Architecture | LSTM, input size 1, 2 layers × 64 hidden units → Linear(64→1) |
-| Input | the 12 most recent weekly quantities of **one** establishment, min–max scaled |
-| Output | next week's quantity; 13 weeks are produced **recursively** (each prediction is fed back as input) |
+| Architecture | LSTM, input size 1 (3 with the optional calendar inputs), 2 layers × 64 hidden units → Linear(64→1) |
+| Input | the 12 most recent weeks of **one** establishment. By default (since 9 December 2026) each week's quantity is first divided by a city-wide week-of-year index (seasonal adjustment), the window is divided by its own mean (window normalisation), and the resulting ratios are min–max scaled; both are described below. Optional (`ML_CALENDAR_INPUTS`, off by default): each week also carries its position in the year as sin(2π·d/N) and cos(2π·d/N), where d is the week's Monday counted in days from 1 January and N the days in that year |
+| Output | next week's quantity (as a ratio to the window mean, multiplied back and re-seasonalised); 13 weeks are produced **recursively** (each prediction is fed back as input, with the forecast week's own date) |
 | Loss / optimiser | MSE / Adam (lr 1e-3), batch 32, ≤ 80 epochs, early stopping (patience 8) on the validation period |
 | Seed | 42 (Python, NumPy, PyTorch, DataLoader shuffling) — same data + seed → identical weights (tested) |
 | Training / inference | trained with PyTorch (worker); served by a NumPy implementation of the same forward pass, which matches PyTorch to ~1e-7 (tested). Evaluation uses the NumPy path, so the reported numbers come from exactly the deployed code. Weights are stored as NPZ |
 | Unit of all errors | **liters of WCO per establishment per week** (L/establishment-week) |
 
 The 12-week input and 13-week horizon were kept unchanged.
+
+**Default model since 9 December 2026: seasonal adjustment + window normalisation, volume-only input.**
+It was chosen by an offline comparison on the 3-year v2 synthetic dataset, each variant trained with
+3 seeds (`docs/official-dataset/v2-osm/EVALUATION.md`): mean 13-week-ahead MAE 1.243 L/establishment-week
+(volume-only 1.454, 12-week moving average 1.266), and over the Christmas season (trained to 24 Nov 2025)
+1.301 per establishment-week and 70.7 L/week for the city total (volume-only 1.770 and 430.0; same week
+last year 1.647 and 106.7). These are synthetic-data results. Setting both options to false trains the
+earlier volume-only model.
+
+**Calendar inputs (added 9 December 2026).** Until then the model read volumes only (input size 1). A
+12-week window of volumes cannot tell the model that Christmas is coming, so on the 3-year v2 dataset
+it forecast a flat December and missed the peak, while "same week last year" tracked it closely
+(`docs/official-dataset/v2-osm/EVALUATION.md`). The week-of-year pair lets the network learn the yearly
+pattern shared by all establishments. On the v2 dataset it did not improve accuracy (EVALUATION.md), so
+since 9 December 2026 it is **off by default** (`ML_CALENDAR_INPUTS=true` turns it on).
+Models are read by their own input size, so stored volume-only versions and the bundled model keep
+working unchanged; each version's `hyperparams.input_features` records which inputs it used. The
+results in §5 were measured with the earlier volume-only model and dataset.
+
+**Seasonal adjustment (added 9 December 2026, `ML_SEASONAL_ADJUSTMENT`, on by default).** The calendar inputs did not
+improve accuracy on the v2 dataset (EVALUATION.md), so a second approach was added. From the training
+weeks only, the pipeline estimates one city-wide multiplicative index per ISO week (1–53): each
+series' level is a straight-line fit over its training weeks (so growth is not read as season), and
+the index for week w is Σ actual ÷ Σ fitted level over all establishments and years in that week,
+normalised to average 1 over weeks 1–52 (week 53, which only some years have, takes week 1's value
+when it has no data of its own). Every series is divided by its weeks' index before scaling, the LSTM
+learns and forecasts that adjusted series, and each forecast week is multiplied by its own index value
+(`training.forecast_liters`, the one function used by the backtest and the API). Pooling all
+establishments means about one year of city data is enough; an establishment still needs only 12 weeks
+of history. With under 52 weeks of training data no index is estimated and the model trains
+unadjusted (recorded in `data_report.seasonal_adjustment`). The index is stored in the version's
+`hyperparams.seasonal_index`; versions without it are served unadjusted. Limitation: holidays that move
+between weeks (Holy Week) are averaged across years, so their dip is spread and weakened.
+
+**Window normalisation (added 9 December 2026, `ML_WINDOW_NORMALIZATION`, on by default).** In the tests above every
+LSTM variant's 13-week forecast drifted below the actual level (by February, about 8% low for the city
+total). With this option each 12-week input window, and its target, is divided by the window's own
+mean (floored at 0.1 L) before min–max scaling, so the network predicts next week as a ratio to recent
+volume; the scaler is fitted on the training windows' ratios, and training targets above 5× the window
+mean are capped. In the 13-week recursion every step's window (observations plus earlier predictions)
+is normalised the same way and the predicted ratio multiplied back. The setting is stored in the
+version's `hyperparams.window_normalization`; versions without it are served as before.
 
 ## 2. Data preparation and validation
 
@@ -216,7 +258,7 @@ data validation → chronological split → train → held-out evaluation
 
 **Configuration:** `AUTO_RETRAIN_ENABLED`, `RETRAIN_DEBOUNCE_SECONDS`, `RETRAIN_POLL_SECONDS`,
 `ML_RANDOM_SEED`, `ML_MAX_EPOCHS`, `ML_PATIENCE`, `ML_TEST_WEEKS` (≥ 13), `ML_VAL_WEEKS`,
-`ML_MIN_HISTORY_WEEKS`, `ML_MIN_OBSERVED_WEEKS`, `MODEL_ARTIFACT_DIR`, `RETRAIN_EXECUTOR`, `RETRAIN_MAX_ATTEMPTS`,
+`ML_MIN_HISTORY_WEEKS`, `ML_MIN_OBSERVED_WEEKS`, `ML_CALENDAR_INPUTS`, `ML_SEASONAL_ADJUSTMENT`, `ML_WINDOW_NORMALIZATION`, `MODEL_ARTIFACT_DIR`, `RETRAIN_EXECUTOR`, `RETRAIN_MAX_ATTEMPTS`,
 `WORKER_POLL_SECONDS`, `WORKER_HEARTBEAT_SECONDS`. A dataset needs roughly 12 + 1 + 6 + 16 = **35+ consecutive weeks** per
 series for the default split; with less, the job fails with an explanatory message and the previous model stays active.
 
@@ -230,7 +272,7 @@ The generator (`scripts/load_demo_data.py`, same profile as the legacy import sc
 |---|---|---|---|---|---|
 | restaurant | 60 | 20–55 | 8 | 0.10 | 2.4 |
 | fast_food | 40 | 40–80 | 14 | 0.18 | 4.2 |
-| food_manufacturer | 20 | 70–120 | 6 | 0.25 | 1.8 |
+| fried_food (formerly `food_manufacturer`) | 20 | 70–120 | 6 | 0.25 | 1.8 |
 
 The 13-week sine (quarterly cycle), the ranges, the trend and the noise are **illustrative assumptions**,
 not estimates from Batangas City establishments. Each establishment's stream is seeded from

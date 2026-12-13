@@ -1,0 +1,3 @@
+variant calendar seed 42 records 57408
+run A done {'n': 5888, 'mae': 1.176, 'rmse': 2.022, 'r2': 0.9787, 'mape': 22.08} {'n': 19136, 'mae': 1.652, 'rmse': 2.492, 'r2': 0.9674, 'mape': 29.57}
+run B done {'lstm': 295.946153846154, 'ma12': 306.18461538461537, 'seasonal_naive_52': 99.46923076923073}

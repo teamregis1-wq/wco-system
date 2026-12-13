@@ -1,0 +1,369 @@
+wco_code,name,type,latitude,longitude,address,barangay,business_hours,seating_capacity,contact_info,data_source
+CR001,3:16 Food and Chillout Court,restaurant,13.796044,121.063520,"Batangas City, Batangas",,,,,observed
+CR002,3N Bakery,restaurant,13.757561,121.056838,"Brgy. 15 (Poblacion), Batangas City, Batangas",15 (Poblacion),,,,observed
+CR003,8th Street Restobar,restaurant,13.754192,121.067250,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR004,A&M Village Restaurant,restaurant,13.769864,121.058996,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+CR005,A&N Eatery,restaurant,13.757223,121.060794,"Lieutenant Colonel D. Atienza Street, Brgy. 5 (Poblacion), Batangas City, Batangas",5 (Poblacion),,,,observed
+CR006,Aguila's Lechon,restaurant,13.759450,121.062971,"Brgy. 6 (Poblacion), Batangas City, Batangas",6 (Poblacion),,,,observed
+CR007,AJM's Bakery,restaurant,13.757425,121.054534,"Brgy. 23 (Poblacion), Batangas City, Batangas",23 (Poblacion),,,,observed
+CR008,Al Goto King,restaurant,13.797574,121.070112,"Diversion Road, Batangas City, Batangas",,,,,observed
+CR009,All About Baking,restaurant,13.756374,121.069442,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR010,Alley Lugawan,restaurant,13.752762,121.055411,"Brgy. 19 (Poblacion), Batangas City, Batangas",19 (Poblacion),,,,observed
+CR011,Ann's Home,restaurant,13.757470,121.058019,"Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+CR012,Ann's HOME,restaurant,13.773957,121.066131,"National Highway 4, Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+CR013,Anne's Cuisine,restaurant,13.789891,121.061630,"Diversion Road, Batangas City, Batangas",,,,,observed
+CR014,Anne's Home,restaurant,13.756217,121.069012,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR015,Ashley Eatery,restaurant,13.753470,121.056014,"Brgy. 18 (Poblacion), Batangas City, Batangas",18 (Poblacion),,,,observed
+CR016,Audrey's Bakery & Store,restaurant,13.765869,121.072849,"Governor Carpio Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR017,Avenue Pension House I,restaurant,13.756532,121.060577,"Brgy. 3 (Poblacion), Batangas City, Batangas",3 (Poblacion),,,,observed
+CR018,Avenue Pension House II A,restaurant,13.752925,121.055799,"163, Cuta Road, Brgy. 19 (Poblacion), Batangas City, Batangas",19 (Poblacion),,,,observed
+CR019,Avenue Pension House II B,restaurant,13.752989,121.056006,"Brgy. 19 (Poblacion), Batangas City, Batangas",19 (Poblacion),,,,observed
+CR020,Ayisha's,restaurant,13.760424,121.058496,"Brgy. 10 (Poblacion), Batangas City, Batangas",10 (Poblacion),,,,observed
+CR021,Badeth's Bakery,restaurant,13.754737,121.060609,"109, M. H. del Pilar Street, Brgy. 1 (Poblacion), Batangas City, Batangas",1 (Poblacion),,,,observed
+CR022,Baek Woo Hyup,restaurant,13.760183,121.074087,"Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR023,Bafoo's,restaurant,13.754292,121.065656,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR024,Bafoo's,restaurant,13.755411,121.052194,"Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR025,Bafoo's,restaurant,13.764426,121.059710,"National Highway 4, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR026,Bagel Girl,restaurant,13.755593,121.069301,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR027,Bamboo House,restaurant,13.694019,121.051472,"Brgy. Pinamucan, Batangas City, Batangas",Pinamucan,,,,observed
+CR028,Banaba Food House,restaurant,13.815461,121.066280,"Batangas City, Batangas",,,,,observed
+CR029,Barako Frappe,restaurant,13.753812,121.057090,"Brgy. 18 (Poblacion), Batangas City, Batangas",18 (Poblacion),,,,observed
+CR030,Batangan Bayview Hotel,restaurant,13.756502,121.052084,"Corazon C. Aquino Avenue, Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR031,Batangas 168 Eatery,restaurant,13.770506,121.051459,"Brgy. Bolbok, Batangas City, Batangas",Bolbok,,,,observed
+CR032,Batangas Bay Lodge,restaurant,13.747381,121.051245,"Brgy. Cuta, Batangas City, Batangas",Cuta,,,,observed
+CR033,Batangas Taste,restaurant,13.773852,121.047529,"Brgy. Bolbok, Batangas City, Batangas",Bolbok,,,,observed
+CR034,Becca's Ihaw-Ihaw,restaurant,13.755434,121.052342,"Rizal Avenue, Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR035,BFF Ihaw-Ihaw,restaurant,13.786348,121.069272,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR036,BG Burgers,restaurant,13.769288,121.064688,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR037,Bicotels Hotel,restaurant,13.768117,121.067992,"Bagui Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR038,Big Mike's Grill House,restaurant,13.753552,121.067079,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR039,BL Bakery,restaurant,13.812805,121.075353,"Batangas City, Batangas",,,,,observed
+CR040,Black Scoop,restaurant,13.759093,121.057911,"P. Burgos Street, Batangas City, Batangas",,,,,observed
+CR041,Bo's Coffee,restaurant,13.759801,121.057441,"P. Burgos Street, Brgy. 13 (Poblacion), Batangas City, Batangas",13 (Poblacion),,,,observed
+CR042,Bonete King,restaurant,13.785344,121.068697,"National Highway 4, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR043,Botejyu,restaurant,13.755961,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR044,Brand X Burgers,restaurant,13.791906,121.069926,"National Highway 4, Batangas City, Batangas",,,,,observed
+CR045,Bread Talk,restaurant,13.756197,121.069613,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR046,Brewista,restaurant,13.753309,121.070206,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR047,Bueno's bakery,restaurant,13.750508,121.055474,"675, DJPMM Access Road 2, Brgy. Cuta, Batangas City, Batangas",Cuta,,,,observed
+CR048,Bulalo World,restaurant,13.756109,121.069012,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR049,Burnt Boodle Lounge,restaurant,13.763727,121.058705,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR050,But First Coffee,restaurant,13.759651,121.058680,"Brgy. 10 (Poblacion), Batangas City, Batangas",10 (Poblacion),,,,observed
+CR051,Butch Seafood and Grill,restaurant,13.777609,121.067054,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR052,Cabbage Restaurant,restaurant,13.767720,121.065340,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR053,Cafe Vivien,restaurant,13.755688,121.068488,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR054,Cafeteria,restaurant,13.753682,121.052532,"Brgy. 20 (Poblacion), Batangas City, Batangas",20 (Poblacion),,,,observed
+CR055,Café Amazon,restaurant,13.763748,121.058738,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR056,Canton Restaurant,restaurant,13.757524,121.055279,"190, Evangelista Street, Brgy. 23 (Poblacion), Batangas City, Batangas",23 (Poblacion),,,,observed
+CR057,Chab Lomi Haus,restaurant,13.798279,121.070478,"Batangas City, Batangas",,,,,observed
+CR058,Chatime,restaurant,13.755773,121.069637,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR059,Chesha's Eatery,restaurant,13.802219,121.073989,"Batangas City, Batangas",,,,,observed
+CR060,Chilan's Store and Eatery,restaurant,13.798161,121.071048,"Batangas City, Batangas",,,,,observed
+CR061,Ciudad,restaurant,13.792513,121.062433,"Diversion Road, Batangas City, Batangas",,,,,observed
+CR062,Clarin-Dayrit Noodle and Dimsum House,restaurant,13.756179,121.058476,"P. Burgos Street, Brgy. 3 (Poblacion), Batangas City, Batangas",3 (Poblacion),,,,observed
+CR063,Club Yolanda,restaurant,13.748880,121.073891,"Batangas City, Batangas",,,,,observed
+CR064,Cometa's Bakery,restaurant,13.766287,121.051414,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+CR065,Confidante House,restaurant,13.762163,121.056874,"P. Burgos Street, Brgy. 12 (Poblacion), Batangas City, Batangas",12 (Poblacion),,,,observed
+CR066,Conti's,restaurant,13.791756,121.061207,"Diversion Road, Batangas City, Batangas",,,,,observed
+CR067,D' Mariner's Hotel,restaurant,13.770118,121.067816,"Arceo Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR068,D'Brothers,restaurant,13.753613,121.072549,"Batangas City, Batangas",,,,,observed
+CR069,Days Hotel Batangas,restaurant,13.754236,121.069037,"5, Manuela Q. Pastor Avenue, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR070,Delica's Garden Grill & Business Center,restaurant,13.770538,121.065129,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR071,Dem's and Lyn,restaurant,13.755486,121.061524,"Lopez Jaena Street, Brgy. 2 (Poblacion), Batangas City, Batangas",2 (Poblacion),,,,observed
+CR072,Don Benito's Cassava Cake and Pichi pichi,restaurant,13.753625,121.066658,"Manuela Q. Pastor Avenue, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR073,Doreen's KTV,restaurant,13.792808,121.075042,"Brgy. Tinga Labac, Batangas City, Batangas",Tinga Labac,,,,observed
+CR074,Dreaming Forest Hotel,restaurant,13.812360,121.075725,"Batangas City, Batangas",,,,,observed
+CR075,Driptea,restaurant,13.764249,121.059393,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR076,Eat n Be Well Vegetarian Haven,restaurant,13.758430,121.058712,"Batangas City, Batangas",,,,,observed
+CR077,Eat’s Persia,restaurant,13.754902,121.060556,"46, M. H. del Pilar Street, Brgy. 2 (Poblacion), Batangas City, Batangas",2 (Poblacion),,,,observed
+CR078,El Richland Travel Lodge,restaurant,13.815046,121.075649,"Batangas City, Batangas",,,,,observed
+CR079,El Torro,restaurant,13.786986,121.057435,"Batangas City, Batangas",,,,,observed
+CR080,Elb's,restaurant,13.764138,121.059221,"National Highway 4, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR081,"Eloiza Music Bar, Resto & Live Band",restaurant,13.792155,121.072823,"Batangas City, Batangas",,,,,observed
+CR082,Emerita's Sizzling and Grilled House,restaurant,13.755988,121.056354,"Brgy. 18 (Poblacion), Batangas City, Batangas",18 (Poblacion),,,,observed
+CR083,Emie & Belen Eatery,restaurant,13.755524,121.052676,"Rizal Avenue, Brgy. 21 (Poblacion), Batangas City, Batangas",21 (Poblacion),,,,observed
+CR084,Emperors Inns,restaurant,13.811867,121.074855,"Batangas City, Batangas",,,,,observed
+CR085,Empress Garden Hotel,restaurant,13.810637,121.074869,"Batangas City, Batangas",,,,,observed
+CR086,Enova's Bakery,restaurant,13.756225,121.058083,"Brgy. 17 (Poblacion), Batangas City, Batangas",17 (Poblacion),,,,observed
+CR087,Erniedee Eatery & Lomi House,restaurant,13.818654,121.074535,"Brgy. Mahabang Parang, Batangas City, Batangas",Mahabang Parang,,,,observed
+CR088,Estasyon,restaurant,13.759714,121.073646,"Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR089,Eveline,restaurant,13.756178,121.054735,"Brgy. 21 (Poblacion), Batangas City, Batangas",21 (Poblacion),,,,observed
+CR090,Faane's,restaurant,13.768935,121.069704,"Governor Carpio Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR091,Fab Caffe,restaurant,13.751764,121.052847,"Brgy. Cuta, Batangas City, Batangas",Cuta,,,,observed
+CR092,Fabie's Place Lutong Bahay,restaurant,13.796075,121.070468,"Batangas City, Batangas",,,,,observed
+CR093,Fae Fae,restaurant,13.715907,121.064872,"Brgy. Tabangao Aplaya, Batangas City, Batangas",Tabangao Aplaya,,,,observed
+CR094,Fae Fae,restaurant,13.755995,121.060403,"Brgy. 3 (Poblacion), Batangas City, Batangas",3 (Poblacion),,,,observed
+CR095,Fajardo Eatery,restaurant,13.753957,121.065840,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR096,Farron Cafe,restaurant,13.755689,121.068327,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR097,Figaro,restaurant,13.796154,121.063991,"Batangas City, Batangas",,,,,observed
+CR098,Filit Cuisine,restaurant,13.759631,121.072826,"National Highway 439, Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR099,Flatwhite,restaurant,13.763705,121.058671,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR100,FLC Burgers and Cuisine,restaurant,13.757705,121.070901,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR101,G-Que's Grill House,restaurant,13.815560,121.066260,"Batangas City, Batangas",,,,,observed
+CR102,Gabrielle Special Lomi,restaurant,13.755441,121.052384,"Rizal Avenue, Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR103,GG Burgers,restaurant,13.766982,121.065319,"Tolentino Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR104,Giligan's,restaurant,13.755620,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR105,Ginazel's Catering,restaurant,13.758454,121.074791,"Batangas - Lobo Road, Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR106,Giok's Fastfood,restaurant,13.756479,121.059183,"Brgy. 9 (Poblacion), Batangas City, Batangas",9 (Poblacion),,,,observed
+CR107,Goldilocks,restaurant,13.755004,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR108,Goldilocks,restaurant,13.758252,121.056489,"D. Silang Street, Brgy. 15 (Poblacion), Batangas City, Batangas",15 (Poblacion),,,,observed
+CR109,Goldilocks,restaurant,13.765370,121.055437,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+CR110,Goldilocks,restaurant,13.771698,121.065890,"Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+CR111,Gong Cha,restaurant,13.755319,121.069637,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR112,Goodish Restaurant,restaurant,13.756963,121.058354,"25, P. Burgos Street, Brgy. 9 (Poblacion), Batangas City, Batangas",9 (Poblacion),,,,observed
+CR113,Gotohan sa Gupitan,restaurant,13.750606,121.056516,"Brgy. Cuta, Batangas City, Batangas",Cuta,,,,observed
+CR114,Greenwell,restaurant,13.752963,121.070106,"National Highway 439, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR115,Gwen's Coffee shop,restaurant,13.780207,121.063690,"2, Molave Street, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR116,Hammburguesa de Campo,restaurant,13.748067,121.064318,"Tarnate Street, Brgy. Libjo, Batangas City, Batangas",Libjo,,,,observed
+CR117,Hanny's Bakeshop,restaurant,13.756534,121.054674,"22B, P. Genato Street, Brgy. 21 (Poblacion), Batangas City, Batangas",21 (Poblacion),,,,observed
+CR118,Hanny's Bakeshop,restaurant,13.765226,121.055229,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+CR119,Hanny's Batangueño Breadhouse,restaurant,13.754003,121.065726,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR120,He Brews,restaurant,13.758175,121.058330,"35, P. Burgos Street, Batangas City, Batangas",,,,,observed
+CR121,He Brews,restaurant,13.761680,121.057475,"Brgy. 11 (Poblacion), Batangas City, Batangas",11 (Poblacion),,,,observed
+CR122,HMM Lomi House,restaurant,13.785565,121.036040,"Caltex Road, Batangas City, Batangas",,,,,observed
+CR123,Ho Tsai,restaurant,13.757663,121.059228,"Evangelista Street, Brgy. 9 (Poblacion), Batangas City, Batangas",9 (Poblacion),,,,observed
+CR124,Hot Bowl's Lomi Haus,restaurant,13.805951,121.068421,"Batangas City, Batangas",,,,,observed
+CR125,Hot n Cold,restaurant,13.772908,121.066183,"Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+CR126,Hotel Quinio,restaurant,13.757519,121.058009,"P. Burgos Street, Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+CR127,Hugot Cafe,restaurant,13.769274,121.064336,"National Highway 4, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR128,Hunger James Eatery,restaurant,13.756585,121.051841,"Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR129,I Love Milktea,restaurant,13.764405,121.059657,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR130,Ibaan Bakery,restaurant,13.750612,121.056464,"Brgy. Cuta, Batangas City, Batangas",Cuta,,,,observed
+CR131,Ichiban Entertainment Centre,restaurant,13.792444,121.075372,"Brgy. Tinga Labac, Batangas City, Batangas",Tinga Labac,,,,observed
+CR132,Ineng's,restaurant,13.759798,121.057310,"Brgy. 13 (Poblacion), Batangas City, Batangas",13 (Poblacion),,,,observed
+CR133,Innland Resort,restaurant,13.787778,121.050053,"Batangas City, Batangas",,,,,observed
+CR134,Irene's Bulalo sa Kubo,restaurant,13.786056,121.069195,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR135,Jar of Dream Pastries & Pasalubong,restaurant,13.754742,121.060429,"107, M. H. del Pilar Street, Brgy. 1 (Poblacion), Batangas City, Batangas",1 (Poblacion),,,,observed
+CR136,Jenine's Pancit Malabon,restaurant,13.754812,121.059945,"38, M. H. del Pilar Street, Brgy. 2 (Poblacion), Batangas City, Batangas",2 (Poblacion),,,,observed
+CR137,Jerry's Restaurant,restaurant,13.751558,121.052909,"Brgy. Cuta, Batangas City, Batangas",Cuta,,,,observed
+CR138,Jhorjanes Annex,restaurant,13.795915,121.070965,"Batangas City, Batangas",,,,,observed
+CR139,Jigs Diner,restaurant,13.756189,121.052051,"Corazon C. Aquino Avenue, Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR140,Jocas Lomi Haus,restaurant,13.743184,121.070408,"Brgy. Libjo, Batangas City, Batangas",Libjo,,,,observed
+CR141,Johanna's Grill,restaurant,13.760818,121.057085,"P. Burgos Street, Brgy. 12 (Poblacion), Batangas City, Batangas",12 (Poblacion),,,,observed
+CR142,Jolli Bikes,restaurant,13.768069,121.063890,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR143,Jorjhanes,restaurant,13.816500,121.089142,"Batangas City, Batangas",,,,,observed
+CR144,Jorjhanes Lomi & Goto House,restaurant,13.775757,121.044440,"Brgy. Bolbok, Batangas City, Batangas",Bolbok,,,,observed
+CR145,Jovita,restaurant,13.756709,121.051824,"Corazon C. Aquino Avenue, Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR146,Juan Carlo,restaurant,13.757266,121.071067,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR147,Juano's,restaurant,13.778393,121.047663,"Brgy. Bolbok, Batangas City, Batangas",Bolbok,,,,observed
+CR148,Julieus Food Hous,restaurant,13.753593,121.067229,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR149,Junction 68 Cafe Batangas,restaurant,13.777323,121.066306,"Annalyn Drive, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR150,Kainan sa Sawali,restaurant,13.768738,121.068136,"Governor Carpio Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR151,Kakoohs Restobar,restaurant,13.758387,121.075554,"Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR152,Kakoos Sadiq Arabian Restaurant,restaurant,13.758372,121.075590,"Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR153,Kambal Pandesal,restaurant,13.750010,121.057210,"Brgy. Cuta, Batangas City, Batangas",Cuta,,,,observed
+CR154,Kambal Pandesal,restaurant,13.755411,121.060495,"Brgy. 2 (Poblacion), Batangas City, Batangas",2 (Poblacion),,,,observed
+CR155,Kambal Pandesal,restaurant,13.798244,121.071101,"Batangas City, Batangas",,,,,observed
+CR156,Kamboozia's,restaurant,13.781836,121.068005,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR157,Kenny Rogers Roasters,restaurant,13.755472,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR158,Kenny Rogers Roasters,restaurant,13.789076,121.060639,"Batangas City, Batangas",,,,,observed
+CR159,Kimi's Bakery,restaurant,13.773431,121.047674,"Brgy. Bolbok, Batangas City, Batangas",Bolbok,,,,observed
+CR160,Klasmeyts,restaurant,13.756078,121.054873,"Brgy. 22 (Poblacion), Batangas City, Batangas",22 (Poblacion),,,,observed
+CR161,Koirean Unlimited BBQ Grill,restaurant,13.757483,121.070932,"National Highway 439, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR162,Konstantin's Cuisine,restaurant,13.760530,121.073894,"Governor Carpio Road, Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR163,Krosroad,restaurant,13.753573,121.067454,"Manuela Q. Pastor Avenue, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR164,Kumpares,restaurant,13.783967,121.068453,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR165,Kusina ni Jamiah,restaurant,13.789440,121.062883,"Diversion Road, Batangas City, Batangas",,,,,observed
+CR166,Kusina ni Melissa,restaurant,13.760240,121.058020,"Brgy. 10 (Poblacion), Batangas City, Batangas",10 (Poblacion),,,,observed
+CR167,Kuya J,restaurant,13.756172,121.069193,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR168,Kū Chí Tea,restaurant,13.787093,121.069198,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR169,L.A.N.C.E. Cafeteria & Eatery,restaurant,13.755428,121.052307,"Rizal Avenue, Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR170,La Vera Cafe,restaurant,13.754016,121.055966,"Brgy. 18 (Poblacion), Batangas City, Batangas",18 (Poblacion),,,,observed
+CR171,Laywan Eatery and Videoke,restaurant,13.792759,121.075192,"Brgy. Tinga Labac, Batangas City, Batangas",Tinga Labac,,,,observed
+CR172,Lechon Factory,restaurant,13.756177,121.069012,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR173,Lina's Eatery,restaurant,13.760241,121.063220,"Brgy. 6 (Poblacion), Batangas City, Batangas",6 (Poblacion),,,,observed
+CR174,Lolo Andres Special Lechon,restaurant,13.761582,121.063745,"P. Herrera Street, Brgy. 6 (Poblacion), Batangas City, Batangas",6 (Poblacion),,,,observed
+CR175,Luks Lofts Hotel,restaurant,13.754294,121.068771,"Joseling Road, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR176,Mac-ro Lodge,restaurant,13.756038,121.060929,"Brgy. 3 (Poblacion), Batangas City, Batangas",3 (Poblacion),,,,observed
+CR177,Macjavie Eatery,restaurant,13.758021,121.059059,"Batangas City, Batangas",,,,,observed
+CR178,Macoy Malunggay Pandesal,restaurant,13.752552,121.055214,"Cuta Road, Brgy. 19 (Poblacion), Batangas City, Batangas",19 (Poblacion),,,,observed
+CR179,Macoy Malunggay Pandesal,restaurant,13.754772,121.060684,"M. H. del Pilar Street, Brgy. 1 (Poblacion), Batangas City, Batangas",1 (Poblacion),,,,observed
+CR180,Macoy Malunggay Pandesal,restaurant,13.760559,121.063393,"Brgy. 6 (Poblacion), Batangas City, Batangas",6 (Poblacion),,,,observed
+CR181,Maculot Bakery,restaurant,13.758638,121.058927,"Batangas City, Batangas",,,,,observed
+CR182,Mang Andres Special Lechon,restaurant,13.761557,121.063651,"P. Herrera Street, Brgy. 6 (Poblacion), Batangas City, Batangas",6 (Poblacion),,,,observed
+CR183,Mang Kano,restaurant,13.764373,121.059595,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR184,Mango Delight,restaurant,13.787048,121.069189,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR185,Mary Laine's,restaurant,13.798016,121.070607,"Batangas City, Batangas",,,,,observed
+CR186,Massimo's,restaurant,13.755731,121.059665,"P. Dandan Street, Brgy. 2 (Poblacion), Batangas City, Batangas",2 (Poblacion),,,,observed
+CR187,MEACO Royal Hotel Batangas City,restaurant,13.757852,121.057656,"Evangelista Street, Brgy. 15 (Poblacion), Batangas City, Batangas",15 (Poblacion),,,,observed
+CR188,MGM Kitchenette,restaurant,13.753390,121.068448,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR189,MGM Kitchenette,restaurant,13.755964,121.054997,"Rizal Avenue, Brgy. 22 (Poblacion), Batangas City, Batangas",22 (Poblacion),,,,observed
+CR190,MGM Kitchenette,restaurant,13.761181,121.057897,"Brgy. 11 (Poblacion), Batangas City, Batangas",11 (Poblacion),,,,observed
+CR191,Midnight Kizz KTV & Bar,restaurant,13.770367,121.065219,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR192,Mila's Special Lechon,restaurant,13.761664,121.063776,"P. Herrera Street, Brgy. 6 (Poblacion), Batangas City, Batangas",6 (Poblacion),,,,observed
+CR193,Mirellis Diner,restaurant,13.757120,121.060624,"Brgy. 8 (Poblacion), Batangas City, Batangas",8 (Poblacion),,,,observed
+CR194,MJ Cas,restaurant,13.786185,121.069314,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR195,Mommy Nhitz Food House,restaurant,13.792788,121.075427,"Brgy. Tinga Labac, Batangas City, Batangas",Tinga Labac,,,,observed
+CR196,Mother Lily's,restaurant,13.754150,121.124868,"Batangas City, Batangas",,,,,observed
+CR197,Mr. Topsi,restaurant,13.756466,121.058711,"Brgy. 9 (Poblacion), Batangas City, Batangas",9 (Poblacion),,,,observed
+CR198,Mrs. Pandesalan,restaurant,13.756438,121.061409,"Brgy. 3 (Poblacion), Batangas City, Batangas",3 (Poblacion),,,,observed
+CR199,Naran's Tea Corner,restaurant,13.757348,121.058021,"Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+CR200,Ng Wanam Food House,restaurant,13.742904,121.070705,"Brgy. Libjo, Batangas City, Batangas",Libjo,,,,observed
+CR201,Ng Wanam Food House,restaurant,13.757505,121.055348,"20, Evangelista Street, Brgy. 23 (Poblacion), Batangas City, Batangas",23 (Poblacion),,,,observed
+CR202,Night Place Videoke Bar,restaurant,13.792743,121.075281,"Brgy. Tinga Labac, Batangas City, Batangas",Tinga Labac,,,,observed
+CR203,Ninang Eatery,restaurant,13.793684,121.070161,"Batangas City, Batangas",,,,,observed
+CR204,Nitas Canteen,restaurant,13.755541,121.052740,"Rizal Avenue, Brgy. 21 (Poblacion), Batangas City, Batangas",21 (Poblacion),,,,observed
+CR205,Nung Ru Thai,restaurant,13.753093,121.070084,"National Highway 439, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR206,Pan de Manila,restaurant,13.775261,121.066595,"Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+CR207,Pancake House,restaurant,13.760124,121.057354,"Brgy. 13 (Poblacion), Batangas City, Batangas",13 (Poblacion),,,,observed
+CR208,Patio Alfonso Resort and Restaurant,restaurant,13.792032,121.075444,"Brgy. Tinga Labac, Batangas City, Batangas",Tinga Labac,,,,observed
+CR209,Patrick's Eatery,restaurant,13.789752,121.061641,"Diversion Road, Batangas City, Batangas",,,,,observed
+CR210,Pizza Hut,restaurant,13.755822,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR211,Pontefino,restaurant,13.757204,121.073840,"Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR212,Pub and Bistro,restaurant,13.796562,121.068945,"Batangas City, Batangas",,,,,observed
+CR213,Purple Beetle Cafe,restaurant,13.759818,121.057711,"P. Burgos Street, Brgy. 10 (Poblacion), Batangas City, Batangas",10 (Poblacion),,,,observed
+CR214,R.L.R. Traveler's Hotel,restaurant,13.757449,121.051200,"Corazon C. Aquino Avenue, Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR215,Ralo's Cassava Cake,restaurant,13.757739,121.070898,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR216,Ralo's Cassava Cake,restaurant,13.771881,121.065633,"National Highway 4, Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+CR217,Ramen Kuroda,restaurant,13.755373,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR218,Ramona's Food Haus,restaurant,13.755371,121.060278,"Brgy. 2 (Poblacion), Batangas City, Batangas",2 (Poblacion),,,,observed
+CR219,Randy & Matet Lomi House,restaurant,13.756373,121.059982,"Brgy. 3 (Poblacion), Batangas City, Batangas",3 (Poblacion),,,,observed
+CR220,Red Ribbon,restaurant,13.755391,121.069637,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR221,Red Ribbon,restaurant,13.757205,121.058064,"Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+CR222,Renz Hotel,restaurant,13.755806,121.052060,"Corazon C. Aquino Avenue, Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR223,RGR Traveler's Inn,restaurant,13.755578,121.052078,"Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR224,Rhypong-gi Diner,restaurant,13.756441,121.061354,"Brgy. 3 (Poblacion), Batangas City, Batangas",3 (Poblacion),,,,observed
+CR225,Riggs Cafe Bar & Restaurant,restaurant,13.770345,121.065017,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR226,Romantic Baboy,restaurant,13.790534,121.061599,"Diversion Road, Batangas City, Batangas",,,,,observed
+CR227,Romy's Special Lechon,restaurant,13.780678,121.068061,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR228,Samgyup,restaurant,13.756006,121.069845,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR229,Samgyupsal House,restaurant,13.754525,121.070413,"National Highway 439, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR230,Seattle's Best Coffee,restaurant,13.752779,121.042992,"Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR231,Serrano's Cafe,restaurant,13.772147,121.044116,"Brgy. Bolbok, Batangas City, Batangas",Bolbok,,,,observed
+CR232,Seven Friday,restaurant,13.761686,121.057578,"Brgy. 11 (Poblacion), Batangas City, Batangas",11 (Poblacion),,,,observed
+CR233,Shakey's,restaurant,13.754554,121.070826,"National Highway 439, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR234,Shakey's,restaurant,13.788533,121.060482,"Diversion Road, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR235,Share Cafe,restaurant,13.753213,121.068619,"Manuela Q. Pastor Avenue, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR236,Sharein Kristine Kitchenette,restaurant,13.756178,121.054926,"Brgy. 22 (Poblacion), Batangas City, Batangas",22 (Poblacion),,,,observed
+CR237,Starbucks,restaurant,13.756397,121.069905,"SM City Batangas, Juaning Road, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR238,Starbucks,restaurant,13.788720,121.060541,"Diversion Road, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR239,Steven's,restaurant,13.763897,121.063979,"Hilltop Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR240,Sugar Coat Bakery,restaurant,13.758069,121.060802,"Brgy. 5 (Poblacion), Batangas City, Batangas",5 (Poblacion),,,,observed
+CR241,"Sunrise Panganiban Bakery, Eatery, Sari-Sari Store",restaurant,13.771740,121.065613,"National Highway 4, Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+CR242,Sweet Claire Patisseries,restaurant,13.755800,121.068689,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR243,Tabemono Mayu,restaurant,13.767271,121.065017,"Tolentino Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR244,Table 4,restaurant,13.761562,121.074948,"National Highway, Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR245,Taza Mia,restaurant,13.796648,121.068803,"Batangas City, Batangas",,,,,observed
+CR246,The Alpa Hotel,restaurant,13.767602,121.065547,"Tolentino Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR247,The Hungry Place,restaurant,13.790664,121.063061,"Diversion Road, Batangas City, Batangas",,,,,observed
+CR248,The Only Place,restaurant,13.757358,121.058232,"Brgy. 9 (Poblacion), Batangas City, Batangas",9 (Poblacion),,,,observed
+CR249,The Other Place,restaurant,13.755370,121.051712,"Rizal Avenue, Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR250,Tia Belle's Pansit Malabon and Pichi-Pichi,restaurant,13.778179,121.067239,"National Highway 4, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR251,Tip-top,restaurant,13.754018,121.057540,"Brgy. 1 (Poblacion), Batangas City, Batangas",1 (Poblacion),,,,observed
+CR252,Tita Luz Restaurant,restaurant,13.790454,121.069812,"National Highway 4, Batangas City, Batangas",,,,,observed
+CR253,TNF Disco Pub & Restaurant,restaurant,13.766943,121.062448,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CR254,Tree House,restaurant,13.776350,121.052793,"Brgy. Bolbok, Batangas City, Batangas",Bolbok,,,,observed
+CR255,Violy's Eatery,restaurant,13.755365,121.060129,"Brgy. 2 (Poblacion), Batangas City, Batangas",2 (Poblacion),,,,observed
+CR256,Wanam sa Bukid,restaurant,13.758463,121.071193,"National Highway 439, Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CR257,Wildflower Bar & Resto,restaurant,13.792021,121.072638,"Batangas City, Batangas",,,,,observed
+CR258,World Trade Hotel Batangas,restaurant,13.759916,121.057879,"P. Burgos Street, Brgy. 10 (Poblacion), Batangas City, Batangas",10 (Poblacion),,,,observed
+CR259,Yellowbell Hotel,restaurant,13.750886,121.069216,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CR260,Yán Chá,restaurant,13.786385,121.069283,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR261,Zagu,restaurant,13.752882,121.043056,"Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CR262,Zaj Food Station,restaurant,13.760440,121.058360,"Brgy. 10 (Poblacion), Batangas City, Batangas",10 (Poblacion),,,,observed
+CR263,Zamurah's Place,restaurant,13.755830,121.057244,"Brgy. 18 (Poblacion), Batangas City, Batangas",18 (Poblacion),,,,observed
+CS001,Andok's,fried_food,13.753863,121.068470,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS002,Andok's,fried_food,13.756095,121.056862,"Brgy. 18 (Poblacion), Batangas City, Batangas",18 (Poblacion),,,,observed
+CS003,Andok's,fried_food,13.758325,121.057825,"C. Tirona Street, Brgy. 15 (Poblacion), Batangas City, Batangas",15 (Poblacion),,,,observed
+CS004,Andok's,fried_food,13.772442,121.065815,"Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+CS005,Andok's,fried_food,13.798313,121.071149,"Batangas City, Batangas",,,,,observed
+CS006,Baliwag Lechon Manok,fried_food,13.755058,121.070817,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS007,Baliwag Litsong Manok,fried_food,13.761271,121.057436,"Brgy. 11 (Poblacion), Batangas City, Batangas",11 (Poblacion),,,,observed
+CS008,Baliwag Litsong Manok,fried_food,13.786796,121.069134,"National Highway 4, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CS009,Bonchon Chicken,fried_food,13.754969,121.069637,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS010,Budget Tapa King,fried_food,13.789779,121.061576,"Diversion Road, Batangas City, Batangas",,,,,observed
+CS011,Chica Hut,fried_food,13.769683,121.065722,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CS012,Chicken Star,fried_food,13.760754,121.073606,"Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CS013,Chooks to Go,fried_food,13.756908,121.058133,"Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+CS014,Chooks to Go,fried_food,13.771852,121.065628,"National Highway 4, Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+CS015,Classic Savory,fried_food,13.755885,121.069193,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS016,Dunkin',fried_food,13.756400,121.057550,"Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+CS017,Dunkin',fried_food,13.756776,121.058380,"Brgy. 9 (Poblacion), Batangas City, Batangas",9 (Poblacion),,,,observed
+CS018,Erks Food Corner,fried_food,13.758271,121.070947,"Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CS019,F. Baylosis Crispy Pata,fried_food,13.752900,121.072720,"Batangas City, Batangas",,,,,observed
+CS020,FreezeMe Food Corner,fried_food,13.744632,121.070380,"Dumuclay Road, Brgy. Libjo, Batangas City, Batangas",Libjo,,,,observed
+CS021,KFC,fried_food,13.756114,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS022,KFC,fried_food,13.757877,121.058125,"Batangas City, Batangas",,,,,observed
+CS023,KFC,fried_food,13.772267,121.065631,"National Highway 4, Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+CS024,Krispy Kreme,fried_food,13.756091,121.069193,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS025,Lembest,fried_food,13.750453,121.053377,"Brgy. Cuta, Batangas City, Batangas",Cuta,,,,observed
+CS026,Lembest,fried_food,13.753533,121.067651,"Manuela Q. Pastor Avenue, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS027,Lembest,fried_food,13.765169,121.060488,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+CS028,Max's Restaurant,fried_food,13.755705,121.069923,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS029,Max's Restaurant,fried_food,13.759040,121.057623,"Brgy. 14 (Poblacion), Batangas City, Batangas",14 (Poblacion),,,,observed
+CS030,May Siomai,fried_food,13.756108,121.056710,"Rizal Avenue, Brgy. 18 (Poblacion), Batangas City, Batangas",18 (Poblacion),,,,observed
+CS031,Mister Donut,fried_food,13.754355,121.043165,"Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+CS032,Mister Donut,fried_food,13.755575,121.068966,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS033,Mister Donut,fried_food,13.757017,121.055930,"Brgy. 22 (Poblacion), Batangas City, Batangas",22 (Poblacion),,,,observed
+CS034,Potato Corner,fried_food,13.790315,121.062750,"Diversion Road, Batangas City, Batangas",,,,,observed
+CS035,R. Lapid's Chicharon,fried_food,13.758326,121.071086,"National Highway 439, Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+CS036,Shake 'N Wings,fried_food,13.755155,121.070808,"National Highway 439, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS037,Siomayan,fried_food,13.758313,121.057690,"Brgy. 15 (Poblacion), Batangas City, Batangas",15 (Poblacion),,,,observed
+CS038,SISIG BABE,fried_food,13.779385,121.067666,"Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CS039,Sisig Society,fried_food,13.756011,121.069193,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS040,The Tapsishop,fried_food,13.754738,121.060868,"Brgy. 1 (Poblacion), Batangas City, Batangas",1 (Poblacion),,,,observed
+FF001,Angel's Burger,fast_food,13.754290,121.068437,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF002,Angel's Burger,fast_food,13.758309,121.057663,"Brgy. 15 (Poblacion), Batangas City, Batangas",15 (Poblacion),,,,observed
+FF003,Angel's Burger,fast_food,13.761192,121.073607,"Gulod Labac, Brgy. Gulod Labac, Batangas City, Batangas",Gulod Labac,,,,observed
+FF004,Angel's Burger,fast_food,13.765043,121.055419,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+FF005,Angel's Burger,fast_food,13.766272,121.065141,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+FF006,Angel's Burger,fast_food,13.798125,121.070741,"Batangas City, Batangas",,,,,observed
+FF007,Batangas Pizza,fast_food,13.756094,121.056704,"Rizal Avenue, Brgy. 18 (Poblacion), Batangas City, Batangas",18 (Poblacion),,,,observed
+FF008,Burger King,fast_food,13.755579,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF009,Burger King,fast_food,13.771039,121.065165,"National Highway 4, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+FF010,Burger Machine,fast_food,13.769597,121.066170,"Governor Carpio Road, Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+FF011,Burger Machine,fast_food,13.770880,121.051059,"Brgy. Bolbok, Batangas City, Batangas",Bolbok,,,,observed
+FF012,Calda Pizza,fast_food,13.774648,121.046456,"Brgy. Bolbok, Batangas City, Batangas",Bolbok,,,,observed
+FF013,Chowking,fast_food,13.756280,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF014,Chowking,fast_food,13.756445,121.057842,"Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+FF015,Chowking,fast_food,13.758616,121.057003,"Brgy. 14 (Poblacion), Batangas City, Batangas",14 (Poblacion),,,,observed
+FF016,Chowking,fast_food,13.763672,121.056379,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+FF017,Chowking,fast_food,13.787028,121.059864,"Diversion Road, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+FF018,Dairy Queen,fast_food,13.755427,121.069637,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF019,Domino's,fast_food,13.753713,121.069620,"Manuela Q. Pastor Avenue, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF020,Domino's Pizza,fast_food,13.759852,121.057754,"P. Burgos Street, Brgy. 10 (Poblacion), Batangas City, Batangas",10 (Poblacion),,,,observed
+FF021,Famous Belgian Waffles,fast_food,13.755939,121.069613,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF022,Franks n' Burgers,fast_food,13.760598,121.063397,"P. Herrera Street, Brgy. 6 (Poblacion), Batangas City, Batangas",6 (Poblacion),,,,observed
+FF023,Greenwich,fast_food,13.755121,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF024,Greenwich,fast_food,13.756436,121.057640,"Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+FF025,Greenwich,fast_food,13.763888,121.056179,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+FF026,Hungry Hippo,fast_food,13.756275,121.069012,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF027,Hungry Hippo,fast_food,13.763766,121.058770,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+FF028,Jollibee,fast_food,13.754019,121.068904,"Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF029,Jollibee,fast_food,13.755256,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF030,Jollibee,fast_food,13.756458,121.058011,"Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+FF031,Jollibee,fast_food,13.758922,121.057333,"Brgy. 14 (Poblacion), Batangas City, Batangas",14 (Poblacion),,,,observed
+FF032,Jollibee,fast_food,13.759407,121.058019,"Brgy. 10 (Poblacion), Batangas City, Batangas",10 (Poblacion),,,,observed
+FF033,Jollibee,fast_food,13.763807,121.056257,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+FF034,Jollibee,fast_food,13.765308,121.055558,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+FF035,Jollibee,fast_food,13.771464,121.065424,"National Highway 4, Brgy. Kumintang Ilaya, Batangas City, Batangas",Kumintang Ilaya,,,,observed
+FF036,Jollibee,fast_food,13.789263,121.060735,"Diversion Road, Batangas City, Batangas",,,,,observed
+FF037,Mang Inasal,fast_food,13.755795,121.069905,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF038,Mang Inasal,fast_food,13.756370,121.057356,"Rizal Avenue, Brgy. 16 (Poblacion), Batangas City, Batangas",16 (Poblacion),,,,observed
+FF039,Mang Inasal,fast_food,13.758611,121.057130,"D. Silang Street, Brgy. 14 (Poblacion), Batangas City, Batangas",14 (Poblacion),,,,observed
+FF040,Mang Inasal,fast_food,13.763974,121.056105,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+FF041,Mang Inasal,fast_food,13.764390,121.056630,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+FF042,Mang Inasal,fast_food,13.788926,121.060580,"Batangas City, Batangas",,,,,observed
+FF043,McDonald's,fast_food,13.753267,121.053028,"Brgy. 20 (Poblacion), Batangas City, Batangas",20 (Poblacion),,,,observed
+FF044,McDonald's,fast_food,13.756704,121.058418,"12, P. Burgos Street, Brgy. 9 (Poblacion), Batangas City, Batangas",9 (Poblacion),,,,observed
+FF045,McDonald's,fast_food,13.757394,121.055817,"Brgy. 22 (Poblacion), Batangas City, Batangas",22 (Poblacion),,,,observed
+FF046,McDonald's,fast_food,13.763470,121.057094,"Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+FF047,McDonald's,fast_food,13.788103,121.060550,"Batangas Diversion Road, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+FF048,Minute Burger,fast_food,13.756315,121.056688,"Brgy. 22 (Poblacion), Batangas City, Batangas",22 (Poblacion),,,,observed
+FF049,Minute Burger,fast_food,13.758246,121.057836,"P. Burgos Street, Brgy. 15 (Poblacion), Batangas City, Batangas",15 (Poblacion),,,,observed
+FF050,Pizza Galore,fast_food,13.757575,121.056888,"Brgy. 15 (Poblacion), Batangas City, Batangas",15 (Poblacion),,,,observed
+FF051,The Shawarma Shack,fast_food,13.752864,121.043025,"Brgy. Santa Clara, Batangas City, Batangas",Santa Clara,,,,observed
+FF052,The Shawarma Shack,fast_food,13.755557,121.069637,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF053,The Shawarma Shack,fast_food,13.763611,121.058538,"Brgy. Kumintang Ibaba, Batangas City, Batangas",Kumintang Ibaba,,,,observed
+FF054,The Shawarma Shack,fast_food,13.789968,121.061667,"Diversion Road, Batangas City, Batangas",,,,,observed
+FF055,Tokyo Tokyo,fast_food,13.755490,121.069637,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF056,Turks,fast_food,13.756047,121.069012,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF057,Wendy's,fast_food,13.791551,121.061186,"Diversion Road, Batangas City, Batangas",,,,,observed
+FF058,Yellow Cab Pizza,fast_food,13.755321,121.070814,"National Highway 439, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+FF059,Zark's,fast_food,13.755817,121.069637,"SM City Batangas, Brgy. Pallocan West, Batangas City, Batangas",Pallocan West,,,,observed
+CS041,OWWO,fried_food,13.764801,121.056046,"National Highway, Brgy. Calicanto, Batangas City, Batangas",Calicanto,,,,observed
+CS042,The Crunch,fried_food,13.785832,121.068839,"National Highway 4, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CS043,Kambal Inasal,fried_food,13.786302,121.069049,"National Highway 4, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR264,Panatag Cafe - Coffee & Pastries,restaurant,13.786614,121.069345,"Mercury Street, Golden Country Village, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed
+CR265,Forkies,restaurant,13.792168,121.070126,"Magalang Street, Brgy. Balagtas, Batangas City, Batangas",Balagtas,,,,observed
+CR266,"Always, Amore",restaurant,13.790537,121.061973,"Diversion Road, Brgy. Alangilan, Batangas City, Batangas",Alangilan,,,,observed

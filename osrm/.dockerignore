@@ -1,0 +1,4 @@
+# Only data/ (the optional pre-downloaded extract) is needed in the build context.
+*
+!data/
+data/*.part

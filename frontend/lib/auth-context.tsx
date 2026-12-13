@@ -9,8 +9,13 @@ import { API_BASE, getToken, clearToken, setToken } from "@/lib/api";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-export type Role = "admin" | "researcher" | "viewer";
-export type Action = "read" | "edit" | "delete" | "admin";
+export type Role = "admin" | "researcher" | "viewer" | "collector";
+/**
+ * Generic actions plus named permissions. The named ones mirror
+ * backend/app/core/constants.py PERMISSIONS (the server enforces them).
+ */
+export type Action = "read" | "edit" | "delete" | "admin" | "collector_ranking" | "route_save"
+  | "location_share" | "location_view";
 
 export interface User {
   id: number;
@@ -31,9 +36,10 @@ interface AuthCtx {
 // ── Permission table ──────────────────────────────────────────────────────────
 
 const PERMISSIONS: Record<Role, Action[]> = {
-  admin:      ["read", "edit", "delete", "admin"],
-  researcher: ["read", "edit"],
+  admin:      ["read", "edit", "delete", "admin", "collector_ranking", "route_save", "location_share", "location_view"],
+  researcher: ["read", "edit", "collector_ranking", "route_save", "location_share"],
   viewer:     ["read"],
+  collector:  ["read", "collector_ranking", "route_save", "location_share"],
 };
 
 // ── Context ───────────────────────────────────────────────────────────────────
@@ -85,6 +91,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { access_token, user: loginUser } =
       await res.json() as { access_token: string; user?: User };
     setToken(access_token);
+    // A new sign-in starts with the Overview's "Changes & next" panel open again, so a panel
+    // closed in an earlier session (useFold key atlas.fold.<id>) never hides it from the next person.
+    try { localStorage.removeItem("atlas.fold.overview-next"); } catch { /* ignore */ }
 
     // The login response includes the user; only fall back to /auth/me if absent.
     if (loginUser) {

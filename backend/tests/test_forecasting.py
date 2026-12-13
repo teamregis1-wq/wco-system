@@ -11,8 +11,9 @@ from app.models.ml import ModelVersion
 from app.services import model_store
 from app.services.forecasting import InsufficientHistoryError, trailing_window
 from app.services.training import (
-    Observation, TrainingConfig, build_model, recursive_forecast, regression_metrics,
-    run_training_pipeline, segment_series,
+    Observation, TrainingConfig, build_model, calendar_features, fit_seasonal_index, forecast_liters,
+    recursive_forecast, regression_metrics, run_training_pipeline, seasonal_factors, segment_series,
+    window_inputs,
 )
 from conftest import make_establishment, synthetic_value
 
@@ -62,8 +63,12 @@ def test_scaler_fitted_on_training_period_only():
     # Inject a huge value in the final (test) week: it must not affect the scaler.
     obs.append(Observation(99, last, 9_000.0))
     obs += [Observation(99, last - timedelta(weeks=k), 30.0) for k in range(1, 40)]
-    res = run_training_pipeline(obs, CFG)
+    # Litre scaler (no window normalisation): the test-week spike must not set the maximum.
+    res = run_training_pipeline(obs, TrainingConfig(max_epochs=4, patience=2, window_normalization=False))
     assert res.scaler_max < 1_000
+    # Ratio scaler (default): fitted on training windows only, so the spike's 300x ratio is absent.
+    res = run_training_pipeline(obs, CFG)
+    assert res.scaler_max <= 5.0
     split = res.data_report["split"]
     assert split["test_weeks"].endswith(last.isoformat())
 
@@ -275,6 +280,131 @@ def test_numpy_lstm_matches_pytorch():
     assert np.allclose(recursive_forecast(nm, X, 13), recursive_forecast(tm, X, 13), atol=1e-4)
 
 
+def test_calendar_features_encode_position_in_year():
+    s, c = calendar_features(date(2025, 1, 1))
+    assert s == pytest.approx(0.0, abs=1e-12) and c == pytest.approx(1.0)
+    s, c = calendar_features(date(2025, 7, 2))                 # day 182 of 365: half a turn
+    assert c == pytest.approx(-1.0, abs=1e-3)
+    # The same date in consecutive years gets (almost) the same input; New Year's Eve ≈ 1 January.
+    assert np.allclose(calendar_features(date(2024, 12, 16)), calendar_features(date(2025, 12, 16)), atol=0.02)
+    assert np.allclose(calendar_features(date(2025, 12, 31)), calendar_features(date(2026, 1, 1)), atol=0.02)
+    # window_inputs: step t of a window ending at `origin` is dated origin - (T-1-t) weeks.
+    x = window_inputs(np.zeros((1, 3)), [date(2025, 3, 3)])
+    assert x.shape == (1, 3, 3)
+    assert np.allclose(x[0, 0, 1:], calendar_features(date(2025, 2, 17)))
+    assert np.allclose(x[0, 2, 1:], calendar_features(date(2025, 3, 3)))
+
+
+def test_calendar_model_numpy_matches_pytorch_and_needs_origins():
+    """3 inputs per week: NumPy and PyTorch agree, including the dated recursion."""
+    import torch
+
+    from app.services.lstm_numpy import NumpyLSTM, deserialize_weights, serialize_weights
+    torch.manual_seed(3)
+    tm = build_model(input_size=3)
+    nm = NumpyLSTM(deserialize_weights(serialize_weights(tm.state_dict())))
+    assert nm.input_size == 3
+    rng = np.random.default_rng(2)
+    X = rng.uniform(0, 1, (20, 12))
+    origins = [date(2025, 11, 24) + timedelta(weeks=int(k)) for k in rng.integers(0, 30, 20)]
+    inp = window_inputs(X, origins)
+    with torch.no_grad():
+        t1 = tm(torch.tensor(inp, dtype=torch.float32)).numpy().ravel()
+    assert np.allclose(nm.predict_next(inp), t1, atol=1e-5)
+    assert np.allclose(recursive_forecast(nm, X, 13, origins), recursive_forecast(tm, X, 13, origins), atol=1e-4)
+    with pytest.raises(ValueError):
+        recursive_forecast(nm, X, 13)                          # dates are required
+    # Step k of the recursion must use dates shifted k weeks: different origins → different forecasts.
+    later = [o + timedelta(weeks=26) for o in origins]
+    assert not np.allclose(recursive_forecast(nm, X, 3, origins), recursive_forecast(nm, X, 3, later))
+
+
+def test_volume_only_model_still_supported():
+    """Models trained before calendar inputs (1 input per week) keep working unchanged."""
+    res = run_training_pipeline(_dataset(), TrainingConfig(max_epochs=2, patience=1, calendar_inputs=False))
+    assert res.state_dict["lstm.weight_ih_l0"].shape[1] == 1
+    assert res.hyperparams["input_features"] == ["wco_liters_scaled"]
+    from app.services.lstm_numpy import NumpyLSTM
+    nm = NumpyLSTM({k: v.numpy() for k, v in res.state_dict.items()})
+    assert recursive_forecast(nm, np.full((2, 12), 0.4), 13).shape == (2, 13)
+
+
+def test_calendar_inputs_are_recorded_with_the_model():
+    res = run_training_pipeline(_dataset(), TrainingConfig(max_epochs=4, patience=2, calendar_inputs=True))
+    assert res.state_dict["lstm.weight_ih_l0"].shape[1] == 3
+    assert res.hyperparams["input_features"] == ["wco_liters_scaled", "week_of_year_sin", "week_of_year_cos"]
+    assert res.hyperparams["architecture"].startswith("LSTM(3→64")
+
+
+def _seasonal_dataset(n=5, weeks=110, start=date(2023, 12, 4)):
+    """Series with a known December peak (×1.3 in ISO weeks 50-52) on a slow upward trend."""
+    obs = []
+    for k in range(n):
+        for w in range(weeks):
+            d = start + timedelta(weeks=w)
+            season = 1.3 if d.isocalendar()[1] in (50, 51, 52) else 1.0
+            obs.append(Observation(k + 1, d, (20 + 10 * k) * (1 + 0.0004 * w) * season))
+    return obs
+
+
+def test_seasonal_index_recovers_a_known_pattern():
+    segments, _ = segment_series(_seasonal_dataset())
+    idx = fit_seasonal_index(segments, date(2025, 12, 1))
+    assert len(idx) == 53
+    assert np.mean(idx[:52]) == pytest.approx(1.0, abs=1e-3)
+    peak, normal = np.mean(idx[49:52]), np.mean(idx[:49])
+    assert peak / normal == pytest.approx(1.3, rel=0.02)          # trend not mistaken for season
+    assert idx[52] == idx[0]                                       # week 53 borrows week 1
+    # Under a year of training data: no index (the model is trained unadjusted).
+    assert fit_seasonal_index(segments, date(2024, 10, 1)) is None
+    assert np.allclose(seasonal_factors(None, [date(2025, 1, 6)] * 3), 1.0)
+
+
+def test_seasonal_adjustment_round_trip_through_forecast_liters():
+    """forecast_liters divides inputs by their weeks' index and multiplies forecasts by theirs."""
+    idx = [1.0] * 53
+    idx[51] = 2.0                                                   # ISO week 52 doubles
+
+    class Echo:                                                     # predicts the last scaled input
+        input_size = 1
+
+        def predict_next(self, x):
+            return np.asarray(x)[:, -1] if np.asarray(x).ndim == 2 else np.asarray(x)[:, -1, 0]
+
+    origin = date(2025, 12, 15)                                     # ISO week 51; next week is 52
+    out = forecast_liters(Echo(), np.full((1, 12), 10.0), [origin], 3, 0.0, 50.0, idx)[0]
+    assert out == pytest.approx([20.0, 10.0, 10.0])                 # week 52 ×2, then back
+    assert forecast_liters(Echo(), np.full((1, 12), 10.0), [origin], 3, 0.0, 50.0)[0] == pytest.approx([10.0] * 3)
+
+
+def test_seasonal_adjustment_is_stored_with_the_model():
+    cfg = TrainingConfig(max_epochs=2, patience=1, calendar_inputs=False, seasonal_adjustment=True)
+    res = run_training_pipeline(_seasonal_dataset(), cfg)
+    assert res.hyperparams["seasonal_adjustment"] is True
+    assert len(res.hyperparams["seasonal_index"]) == 53
+    assert res.data_report["seasonal_adjustment"]["applied"] is True
+    assert res.metrics["multi_step"]["model"]["mae"] is not None
+    # Too little history: trains unadjusted and says why.
+    res = run_training_pipeline(_dataset(), cfg)
+    assert res.hyperparams["seasonal_index"] is None
+    assert res.data_report["seasonal_adjustment"]["applied"] is False
+
+
+def test_window_normalization_is_scale_free_and_stored_with_the_model():
+    cfg = TrainingConfig(max_epochs=2, patience=1, window_normalization=True, seasonal_adjustment=True)
+    res = run_training_pipeline(_seasonal_dataset(), cfg)
+    assert res.hyperparams["window_normalization"] is True
+    assert "ratios" in res.hyperparams["scaler"]
+    assert res.metrics["multi_step"]["model"]["mae"] is not None
+    from app.services.lstm_numpy import NumpyLSTM
+    nm = NumpyLSTM({k: v.numpy() for k, v in res.state_dict.items()})
+    w = np.linspace(8.0, 12.0, 12)[None, :]
+    args = ([date(2025, 12, 1)], 13, res.scaler_min, res.scaler_max, res.hyperparams["seasonal_index"], True)
+    small, big = forecast_liters(nm, w, *args), forecast_liters(nm, 10 * w, *args)
+    assert np.allclose(big, 10 * small, rtol=1e-6)               # predicts relative to recent volume
+    assert res.hyperparams["seasonal_index"][51] > 1.2           # Christmas week reapplied
+
+
 def test_bundled_weights_npz_equals_legacy_pt():
     from app.services.lstm_numpy import deserialize_weights
     a = deserialize_weights(model_store.LEGACY_NPZ_PATH.read_bytes())
@@ -294,7 +424,8 @@ def test_api_inference_path_does_not_import_torch():
             "import app.main\n"
             "from app.services import forecasting, model_store, retraining\n"
             "m = model_store._load_bundled(); import numpy as np\n"
-            "print(forecasting.recursive_forecast(m.model, np.full((2, 12), 0.4), 13).shape)\n")
+            "from datetime import date\n"
+            "print(forecasting._forecast(m, [np.full(12, 4.0)] * 2, [date(2026, 1, 5)] * 2, 13).shape)\n")
     env = {**__import__("os").environ, "ML_BUNDLED_FALLBACK": "true"}
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
                          cwd=str(Path(__file__).resolve().parents[1]), env=env)

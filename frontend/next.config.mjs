@@ -10,6 +10,9 @@ const backendUrl = (process.env.BACKEND_URL || "").replace(/\/+$/, "");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Default ".next". NEXT_DIST_DIR lets a verification build run next to a live
+  // `npm run dev` without overwriting its files (e.g. NEXT_DIST_DIR=.next-verify).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   experimental: {
     optimizePackageImports: ["recharts", "react-leaflet"],
   },

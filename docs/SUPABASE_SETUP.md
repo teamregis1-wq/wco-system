@@ -80,7 +80,7 @@ Further accounts: sign in as admin → Admin → **+ Add user**. Public self-reg
 ./venv/bin/python -m scripts.load_demo_data --commit   # insert
 ```
 
-- 120 establishments (60 restaurants, 40 fast food, 20 food manufacturers) × **52 consecutive weeks
+- 120 establishments (60 restaurants, 40 fast food, 20 fried food establishments) × **52 consecutive weeks
   ending at the last completed week**, so forecasts start from the present study period.
 - Every row is `data_source = synthetic`, `consent_given = false`, with **generic names**
   ("Fast-food outlet FF012 — Pallocan West"), approximate landmark-based coordinates, and a fixed seed (42).

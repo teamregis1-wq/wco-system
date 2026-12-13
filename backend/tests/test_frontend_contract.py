@@ -14,19 +14,21 @@ from app.main import app
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 PREFIX = "/api/v1"
 
-# apiFetch<...>("/path", { method: "POST" ... })  /  fetch(`${API_BASE}/path`, { method: ... })
+# apiFetch<...>("/path", { method: "POST" ... })  /  apiRequest<...>(`/path?…`, …)  (lib/api.ts)
+#   /  fetch(`${API_BASE}/path`, { method: ... })
+#   /  useApiData<...>("/path")  (lib/data.ts, GET)
 CALL = re.compile(
-    r"""(?:apiFetch(?:<[^>]*(?:<[^>]*>[^>]*)*>)?\(\s*|fetch\(\s*`\$\{(?:API_BASE|BASE)\})"""
+    r"""(?:(?:api(?:Fetch|Request)|useApiData)(?:<[^>]*(?:<[^>]*>[^>]*)*>)?\(\s*(?:[\w.]+\s*\?\s*)?|fetch\(\s*`\$\{(?:API_BASE|BASE)\})"""
     r"""[`"'](?P<path>/[^`"'?]*)(?:\?[^`"']*)?[`"']"""
     # Look ahead (without consuming) up to the next call to find its `method:`.
-    r"""(?=(?P<rest>(?:(?!apiFetch|fetch\().){0,240}))""", re.S)
+    r"""(?=(?P<rest>(?:(?!apiFetch|apiRequest|fetch\().){0,240}))""", re.S)
 METHOD = re.compile(r"""method:\s*["'](?P<m>[A-Z]+)["']""")
 
 
 def _frontend_calls():
     calls = set()
     for f in list(FRONTEND.glob("app/**/*.tsx")) + list(FRONTEND.glob("components/**/*.tsx")) \
-            + list(FRONTEND.glob("lib/*.ts*")):
+            + list(FRONTEND.glob("lib/**/*.ts*")):
         src = f.read_text(encoding="utf-8")
         # Normalise template-literal fetch(`${API_BASE}/x`) to the same quoting as apiFetch.
         src = re.sub(r"fetch\(`\$\{(API_BASE|BASE)\}(/[^`]*)`", r'fetch(`${\1}"\2"', src)

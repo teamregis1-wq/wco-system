@@ -17,7 +17,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.core.config import settings
 from app.core.database import check_database, engine, safe_url
-from app.routers import analysis, auth, establishments, forecast, gis, quality_tests, wco
+from app.routers import analysis, auth, establishments, forecast, gis, quality_tests, tracking, wco
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s [%(name)s] %(message)s")
 logger = logging.getLogger("wco")
@@ -137,6 +137,7 @@ app.include_router(establishments.router, prefix=prefix)
 app.include_router(forecast.router, prefix=prefix)
 app.include_router(gis.router, prefix=prefix)
 app.include_router(analysis.router, prefix=prefix)
+app.include_router(tracking.router, prefix=prefix)
 app.include_router(wco.router, prefix=prefix)
 app.include_router(quality_tests.router, prefix=prefix)
 

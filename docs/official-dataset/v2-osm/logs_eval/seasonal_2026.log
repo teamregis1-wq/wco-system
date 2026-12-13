@@ -1,0 +1,3 @@
+variant seasonal seed 2026 records 57408
+run A done {'n': 5888, 'mae': 1.149, 'rmse': 1.983, 'r2': 0.9795, 'mape': 30.23} {'n': 19136, 'mae': 1.411, 'rmse': 2.206, 'r2': 0.9744, 'mape': 68.22}
+run B done {'lstm': 69.2538461538461, 'ma12': 306.18461538461537, 'seasonal_naive_52': 99.46923076923073}

@@ -168,6 +168,24 @@ def fresh_db():
     model_store.invalidate_cache()
 
 
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch):
+    """No test may reach a real OSRM (or any other) server.
+
+    Routing code falls back gracefully on errors, so an unmocked call would not
+    fail loudly; it would just make results depend on the internet. Tests that
+    need OSRM patch urlopen (or the analysis._osrm_* helpers) themselves, which
+    overrides this.
+    """
+    import urllib.error
+    import urllib.request
+
+    def blocked(*_a, **_k):
+        raise urllib.error.URLError("network access is disabled in tests")
+
+    monkeypatch.setattr(urllib.request, "urlopen", blocked)
+
+
 @pytest.fixture
 def db():
     s = SessionLocal()

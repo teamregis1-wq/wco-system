@@ -21,7 +21,7 @@ class Establishment(Base):
     # Human-facing unique code, e.g. "FF001" (fast food), "RS001" (restaurant).
     wco_code: Mapped[str] = mapped_column(String(20), unique=True, index=True)
     name: Mapped[str] = mapped_column(String(255), index=True)
-    # One of: 'restaurant', 'fast_food', 'food_manufacturer'
+    # One of: 'restaurant', 'fast_food', 'fried_food' (app.core.constants.ESTABLISHMENT_TYPES)
     type: Mapped[str] = mapped_column(String(50), index=True)
 
     address: Mapped[str | None] = mapped_column(String(500), nullable=True)

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "styles/workspace.css"
+        ],
+        "createdAt": "2026-12-12T00:40:27.944Z",
+        "reason": "Claude triage: .ws-option__swatch (L238) is a 0-height route line-style sample drawn with border-top (solid/dashed), not a card; radius only rounds the line ends"
+      }
+    ]
+  }
+}

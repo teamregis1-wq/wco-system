@@ -1,0 +1,273 @@
+{
+ "job": {
+  "id": 8,
+  "status": "completed",
+  "model_version": "lstm-20261205T171411Z-j8",
+  "activated": true,
+  "dataset_records": 55536,
+  "dataset_establishments": 356,
+  "dataset_fingerprint": "e1e12d897b023bd8ae49c1e4a0be914fc41e0201263ea157d6f5ffe93a48d48d",
+  "train_samples": 43432,
+  "val_samples": 2136,
+  "test_samples": 5696,
+  "metrics": {
+   "units": {
+    "mae": "liters per establishment-week",
+    "rmse": "liters per establishment-week",
+    "r2": "unitless (share of variance explained in held-out weeks)",
+    "mape": "percent (weeks with actual > 0)"
+   },
+   "one_step": {
+    "description": "1-week-ahead predictions on held-out test weeks, using true history as input",
+    "model": {
+     "n": 5696,
+     "mae": 1.119,
+     "rmse": 1.709,
+     "r2": 0.974,
+     "mape": 9.02
+    },
+    "naive_last_week": {
+     "n": 5696,
+     "mae": 1.28,
+     "rmse": 2.002,
+     "r2": 0.9642,
+     "mape": 9.47
+    },
+    "moving_average_12": {
+     "n": 5696,
+     "mae": 1.124,
+     "rmse": 1.781,
+     "r2": 0.9717,
+     "mape": 8.35
+    },
+    "seasonal_naive_13": {
+     "n": 5696,
+     "mae": 1.547,
+     "rmse": 2.45,
+     "r2": 0.9465,
+     "mape": 11.42
+    }
+   },
+   "multi_step": {
+    "description": "Rolling-origin backtest: recursive 13-week forecasts from every origin whose 13 target weeks are all held-out test weeks",
+    "horizon_weeks": 13,
+    "origins": 4,
+    "origin_dates": [
+     "2026-08-03",
+     "2026-08-10",
+     "2026-08-17",
+     "2026-08-24"
+    ],
+    "forecasts": 1424,
+    "model": {
+     "n": 18512,
+     "mae": 1.374,
+     "rmse": 1.952,
+     "r2": 0.9661,
+     "mape": 13.04
+    },
+    "naive_last_week": {
+     "n": 18512,
+     "mae": 1.49,
+     "rmse": 2.373,
+     "r2": 0.9499,
+     "mape": 11.03
+    },
+    "moving_average_12": {
+     "n": 18512,
+     "mae": 1.159,
+     "rmse": 1.82,
+     "r2": 0.9705,
+     "mape": 8.68
+    },
+    "seasonal_naive_13": {
+     "n": 18512,
+     "mae": 1.552,
+     "rmse": 2.435,
+     "r2": 0.9473,
+     "mape": 11.49
+    },
+    "per_horizon": [
+     {
+      "h": 1,
+      "mae": 1.113,
+      "rmse": 1.717,
+      "mape": 8.91,
+      "naive_mae": 1.288
+     },
+     {
+      "h": 2,
+      "mae": 1.222,
+      "rmse": 1.859,
+      "mape": 10.21,
+      "naive_mae": 1.454
+     },
+     {
+      "h": 3,
+      "mae": 1.271,
+      "rmse": 1.901,
+      "mape": 10.91,
+      "naive_mae": 1.479
+     },
+     {
+      "h": 4,
+      "mae": 1.269,
+      "rmse": 1.858,
+      "mape": 11.28,
+      "naive_mae": 1.474
+     },
+     {
+      "h": 5,
+      "mae": 1.296,
+      "rmse": 1.868,
+      "mape": 11.89,
+      "naive_mae": 1.484
+     },
+     {
+      "h": 6,
+      "mae": 1.313,
+      "rmse": 1.862,
+      "mape": 12.29,
+      "naive_mae": 1.498
+     },
+     {
+      "h": 7,
+      "mae": 1.353,
+      "rmse": 1.897,
+      "mape": 12.9,
+      "naive_mae": 1.476
+     },
+     {
+      "h": 8,
+      "mae": 1.435,
+      "rmse": 1.989,
+      "mape": 13.73,
+      "naive_mae": 1.535
+     },
+     {
+      "h": 9,
+      "mae": 1.45,
+      "rmse": 2.005,
+      "mape": 14.26,
+      "naive_mae": 1.513
+     },
+     {
+      "h": 10,
+      "mae": 1.492,
+      "rmse": 2.043,
+      "mape": 15.0,
+      "naive_mae": 1.52
+     },
+     {
+      "h": 11,
+      "mae": 1.533,
+      "rmse": 2.082,
+      "mape": 15.57,
+      "naive_mae": 1.555
+     },
+     {
+      "h": 12,
+      "mae": 1.547,
+      "rmse": 2.119,
+      "mape": 16.03,
+      "naive_mae": 1.56
+     },
+     {
+      "h": 13,
+      "mae": 1.569,
+      "rmse": 2.126,
+      "mape": 16.5,
+      "naive_mae": 1.533
+     }
+    ],
+    "aggregate_city_total": {
+     "description": "Sum over establishments per forecast week (liters per week, city total)",
+     "model": {
+      "n": 52,
+      "mae": 169.528,
+      "rmse": 176.763,
+      "r2": -20.3166,
+      "mape": 3.49
+     },
+     "naive_last_week": {
+      "n": 52,
+      "mae": 61.824,
+      "rmse": 72.315,
+      "r2": -2.5677,
+      "mape": 1.27
+     }
+    }
+   },
+   "training": {
+    "epochs_run": 19,
+    "best_epoch": 11,
+    "best_val_mse_scaled": 0.000873
+   },
+   "mae": 1.119,
+   "rmse": 1.709,
+   "r2": 0.974,
+   "mape": 9.02,
+   "training_samples": 43432,
+   "val_samples": 2136,
+   "test_samples": 5696,
+   "epochs_run": 19
+  },
+  "data_report": {
+   "records_total": 55536,
+   "establishments_total": 356,
+   "duplicate_weeks": 0,
+   "invalid_values": 0,
+   "missing_weeks": 0,
+   "irregular_intervals": 0,
+   "segments_used": 356,
+   "short_segments_ignored": 0,
+   "establishments_eligible": 356,
+   "excluded_establishments": [],
+   "establishments_with_gaps": [],
+   "min_consecutive_weeks_required": 13,
+   "split": {
+    "train_targets_before": "2026-06-29",
+    "validation_weeks": "2026-06-29 .. 2026-08-09",
+    "test_weeks": "2026-08-10 .. 2026-11-23",
+    "val_weeks": 6,
+    "test_weeks_count": 16
+   },
+   "samples": {
+    "train": 43432,
+    "validation": 2136,
+    "test": 5696
+   }
+  },
+  "started_at": "2026-12-05 17:06:44.476416+00:00",
+  "finished_at": "2026-12-05 17:14:13.576475+00:00"
+ },
+ "model": {
+  "version": "lstm-20261205T171411Z-j8",
+  "is_active": true,
+  "activated_at": "2026-12-05 17:14:11.599641+00:00",
+  "hyperparams": {
+   "seq_len": 12,
+   "horizon": 13,
+   "hidden_size": 64,
+   "num_layers": 2,
+   "learning_rate": 0.001,
+   "batch_size": 32,
+   "max_epochs": 80,
+   "patience": 8,
+   "min_delta": 1e-05,
+   "val_weeks": 6,
+   "test_weeks": 16,
+   "seed": 42,
+   "architecture": "LSTM(1\u219264, 2 layers) + Linear(64\u21921)",
+   "loss": "MSE",
+   "optimizer": "Adam",
+   "scaler": "min-max (train period)",
+   "weights_format": "npz-v1",
+   "inference": "NumPy forward pass"
+  },
+  "scaler_min": 2.52,
+  "scaler_max": 60.61,
+  "data_cutoff_date": "2026-11-23",
+  "weights_sha256": "b22004fab84116a17b1fea17308ee9c16371e2eaa320f452e2cace45fbf795ba"
+ }
+}

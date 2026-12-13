@@ -33,7 +33,11 @@ migrations) at <http://localhost:8000/api/v1/health/db>.
 **Documentation:** [Supabase setup & backups](docs/SUPABASE_SETUP.md) ·
 [Deployment (Vercel + Railway)](docs/DEPLOYMENT.md) ·
 [ML training & evaluation](docs/ML_TRAINING_AND_EVALUATION.md) ·
-[Adviser demo checklist](docs/ADVISER_DEMO_CHECKLIST.md)
+[Collector Finder method](docs/collector_ranking.md) ·
+[Routing & live navigation](docs/routing_navigation.md) ·
+[Self-hosted OSRM](osrm/README.md) ·
+[Adviser demo checklist](docs/ADVISER_DEMO_CHECKLIST.md) ·
+[All documents](docs/README.md)
 
 ---
 
@@ -66,24 +70,45 @@ wco-system/
 │   └── worker.Dockerfile          optional stand-alone retraining worker
 │
 ├── frontend/                    Next.js 14 (App Router) · TypeScript · Leaflet — deployed on Vercel
-│   ├── app/                       one folder per page/route
-│   │   ├── page.tsx               landing page (public)
-│   │   ├── map/                   hotspot map + KDE heatmap
-│   │   ├── dashboard/             city-wide analytics
-│   │   ├── establishments/        registry, WCO records, CSV import/export
-│   │   ├── routes/                collection route planner
-│   │   └── admin/                 user management, model status, audit log
+│   ├── app/                       routes only (one folder per page)
+│   │   ├── page.tsx · layout.tsx  public landing page · root layout
+│   │   ├── (workspace)/           signed-in workspace: dashboard, explorer (GIS map), analytics,
+│   │   │                          generation, forecasting, routes, establishments, data, admin, settings
+│   │   ├── design/                design-system showcase (development only)
+│   │   └── map/                   redirect from the old map URL to /explorer
 │   ├── components/
-│   │   ├── layout/                Navbar, PageShell, Logo, Toast
-│   │   ├── auth/                  ProtectedRoute, sign-in popover
-│   │   ├── landing/               animated background, mini-map card
-│   │   ├── maps/                  hotspot map, route map, location picker
-│   │   └── forecast/              forecast chart, retraining status badge
-│   ├── lib/                       API base + auth, CSV parsing/validation, theme, fonts
+│   │   ├── atlas-landing/         public landing page sections
+│   │   ├── auth/                  ProtectedRoute, sign-in popover, password dialogs
+│   │   ├── establishments/        establishment drawer and dialogs
+│   │   ├── forecast/              forecast chart, backtest panel, biodiesel estimator
+│   │   ├── layout/                PageShell, Logo, Toast
+│   │   ├── map/                   all Leaflet map pieces: hotspots, route map, markers, location picker
+│   │   ├── routes/                route planner panels and live navigation
+│   │   ├── ui/                    shared UI primitives (buttons, tables, dialogs, tabs, …)
+│   │   └── workspace/             workspace shell, command bar, map, explorer tools
+│   ├── lib/                       non-UI logic, grouped by feature
+│   │   ├── api.ts · data.ts       API client and data hooks
+│   │   ├── auth-context.tsx       sign-in state
+│   │   ├── format.ts · prefs.ts   number/date formatting · saved user preferences
+│   │   ├── establishments/        CSV parsing, import validation, data health, establishment form
+│   │   ├── forecast/              backtest summary, biodiesel reference values
+│   │   ├── map/                   basemaps, markers, hotspots, KDE, geocoding, view state, map PDF
+│   │   ├── routing/               navigation geometry, live navigation, location sharing, collector types
+│   │   ├── ui/                    design tokens, theme, fonts, print, layout helpers
+│   │   └── __tests__/             vitest unit tests
+│   ├── styles/                    global and workspace CSS (imported by app/layout.tsx and the workspace layout)
 │   └── next.config.mjs            redirects + optional /api proxy to the backend
 │
-├── docs/                        deployment, Supabase, ML method & results, demo checklist
-└── notebooks/                   LSTM training exploration (mirrors the backend method)
+├── docs/                        see docs/README.md for the full index
+│   ├── *.md                       technical docs: deployment, Supabase, ML, routing, basemaps, demo checklist
+│   ├── official-dataset/          synthetic WCO dataset: build scripts, import CSVs, validation
+│   ├── guides/                    PDF guides (system, LSTM, routing, dataset) + routing-guide builder
+│   ├── thesis/                    Chapter 2–4 sources, build scripts and PDF/DOCX outputs
+│   ├── logbook/                   development logbooks
+│   └── qa/                        redesign QA and wire-up audit notes
+├── osrm/                        self-hosted OSRM routing server (Docker, Railway)
+├── notebooks/                   LSTM training exploration (mirrors the backend method)
+└── archive/                     unused code kept for reference, outside the build
 ```
 
 **Where to change things**
@@ -97,9 +122,10 @@ wco-system/
 | Forecasting model / training | `backend/app/services/training.py` (+ `forecasting.py` for inference) |
 | Automatic retraining | `backend/app/services/retraining.py` |
 | Route optimisation | `backend/app/routers/analysis.py` |
-| A page's UI | `frontend/app/<page>/page.tsx` |
-| The map | `frontend/components/maps/WCOMap.tsx` |
-| CSV import rules | `frontend/lib/csv.ts` |
+| A page's UI | `frontend/app/(workspace)/<page>/page.tsx` |
+| The workspace map | `frontend/components/workspace/WorkspaceMap.tsx` (map pieces in `frontend/components/map/`) |
+| Styles | `frontend/styles/` (design tokens in `frontend/lib/ui/tokens.ts`) |
+| CSV import rules | `frontend/lib/establishments/csv.ts` |
 
 ---
 
@@ -207,5 +233,6 @@ Details and limitations: [docs/ML_TRAINING_AND_EVALUATION.md](docs/ML_TRAINING_A
 - `backend/.env` and `frontend/.env.local` hold credentials and are gitignored. Never commit them.
 - Row Level Security is enabled on all application tables via migration. The app connects
   as the table owner and bypasses it; RLS only blocks Supabase's auto-generated REST API.
-- Roles are `admin` (full access), `researcher` (read and edit), and `viewer` (read only).
+- Roles are `admin` (full access), `researcher` (read and edit), `viewer` (read only), and
+  `collector` (read only + Collector Finder; can save trips to the route history).
   Public self-registration always creates viewers; admins create other accounts.

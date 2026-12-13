@@ -101,3 +101,20 @@ def require_role(*allowed_roles: str):
         return current_user
 
     return checker
+
+
+def require_permission(permission: str):
+    """Dependency factory: restrict a route to the roles holding a named permission.
+
+    The permission → roles table is ``app.core.constants.PERMISSIONS``. An
+    unknown name fails at import time (a programming error), never at request time.
+
+    Usage:  current_user = Depends(require_permission("collector_ranking"))
+    """
+    from app.core.constants import PERMISSIONS
+    try:
+        roles = PERMISSIONS[permission]
+    except KeyError:
+        raise ValueError(f"Unknown permission {permission!r}; add it to "
+                         "app.core.constants.PERMISSIONS") from None
+    return require_role(*roles)

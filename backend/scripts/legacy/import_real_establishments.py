@@ -18,7 +18,7 @@ variance and learns meaningful patterns.
 
   restaurant:        base 20–55 L/week  (vs v2's narrow 28–42)
   fast_food:         base 40–80 L/week  (vs v2's narrow 44–66)
-  food_manufacturer: base 70–120 L/week (vs v2's narrow 72–108)
+  fried_food: base 70–120 L/week (vs v2's narrow 72–108)
 
 Run from backend/:  python -m scripts.legacy.import_real_establishments
 """
@@ -203,7 +203,7 @@ MANUFACTURERS = [
 TYPE_PROFILE = {
     "restaurant":        {"base_lo": 20,  "base_hi": 55,  "amp": 8,  "trend": 0.10},
     "fast_food":         {"base_lo": 40,  "base_hi": 80,  "amp": 14, "trend": 0.18},
-    "food_manufacturer": {"base_lo": 70,  "base_hi": 120, "amp": 6,  "trend": 0.25},
+    "fried_food": {"base_lo": 70,  "base_hi": 120, "amp": 6,  "trend": 0.25},
 }
 
 
@@ -261,7 +261,7 @@ def import_group(db, data, etype, prefix):
             latitude=lat, longitude=lng,
             geom=ST_SetSRID(ST_MakePoint(lng, lat), 4326),
             seating_capacity=random.choice([20, 40, 60, 80, 120])
-                if etype != "food_manufacturer" else 0,
+                if etype != "fried_food" else 0,
             consent_given=False, is_active=True, data_source="synthetic",
         )
         db.add(e)
@@ -333,8 +333,8 @@ def main():
             total_e += 1
         db.commit()
 
-        print(f"Importing {len(MANUFACTURERS)} food manufacturers...")
-        for e in import_group(db, MANUFACTURERS, "food_manufacturer", "FM"):
+        print(f"Importing {len(MANUFACTURERS)} fried food establishments...")
+        for e in import_group(db, MANUFACTURERS, "fried_food", "FM"):
             total_r += generate_wco(db, e)
             total_e += 1
         db.commit()

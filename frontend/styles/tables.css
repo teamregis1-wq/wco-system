@@ -1,0 +1,143 @@
+/* ═══ Tables: one layout for every table in every module ════════════════════════
+   Sizing: content first. Every column is as wide as its header and its cells need (auto layout,
+   table width = max-content, never narrower than its container), so nothing overlaps or gets
+   cut. When the columns need more room than the panel has, the table scrolls sideways inside
+   its frame (header and cells stay one table, so they stay aligned).
+   Content: short values (dates, codes, numbers, statuses, labels) stay on one line; long text
+   (names, addresses, reasons, notes) wraps within a readable width instead of being truncated.
+   Alignment: text (names, types, dates, notes) starts left; numbers end right so their digits line up;
+   only small controls (rank badges, check boxes, a row's action button) sit centred. Cells are middle-aligned.
+   Rhythm: 44 px minimum rows, 14 px side padding in cells, 12 px in headers.
+   Headers and table titles are bigger, bolder and deep green.
+   Selectors start with the element (table.…) so these rules win whatever order the stylesheets
+   load in. Print copies (wco-print-*) are untouched. Loaded last. */
+
+/* ── Layout: content-sized columns, horizontal scroll when needed ─────────── */
+/* Auto layout at 100 %: the table fills its frame; when columns need more than that, long text wraps
+   first and the table only grows past the frame (and scrolls) when even wrapped content does not fit.
+   No column is ever narrower than its header or its unbreakable values. */
+table.atlas-table.dt { table-layout: auto; width: 100%; }
+table.atlas-table.dt th, table.atlas-table.dt td { overflow: visible; text-overflow: clip; }
+.atlas-table-wrap { overflow: auto; max-width: 100%; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; container-type: inline-size; }
+/* Wide tables (full-page lists): names and long text get more room, so they read on one line where they can. */
+@container (min-width: 960px) {
+  .namecell { min-width: 240px; max-width: 320px; }
+  .dt-text--long { min-width: 220px; }
+}
+/* Static tables: never narrower than their content; their box scrolls sideways when they are wider. */
+table.ws-metrics { table-layout: auto !important; min-width: 100%; }
+:where(.box, .gbox, .grp, .ws-section, .ws-doc__body div):has(> table.ws-metrics) { overflow-x: auto; max-width: 100%; }
+
+/* Short values: one line, never cut. */
+table.atlas-table.dt td, table.ws-metrics td { white-space: nowrap; }
+table.atlas-table.dt td .atlas-mono, table.atlas-table.dt td .t-mono-sm, table.ws-metrics td.atlas-mono,
+table.atlas-table.dt td.atlas-cell--num, .barnum, .statusdot-l, .est-type, .est-brgy { white-space: nowrap; }
+
+/* Long text: wraps within a readable width (no ellipsis, nothing hidden). */
+.dt-text { display: inline-block; max-width: 240px; white-space: normal; overflow-wrap: break-word; text-align: inherit; vertical-align: middle; line-height: 1.35; }
+.dt-text--long { min-width: 180px; }
+table.atlas-table.dt td .dt-ellipsis, table.atlas-table.dt td .ws-linkbtn.dt-ellipsis {
+  display: inline-block; width: auto; max-width: 240px; white-space: normal; overflow: visible; text-overflow: clip;
+  overflow-wrap: anywhere; text-align: inherit; line-height: 1.35;
+}
+table.atlas-table.dt td:has(.namecell) { white-space: normal; }
+.namecell { min-width: 160px; max-width: 280px; }
+table.atlas-table .namecell__name { display: block; -webkit-line-clamp: unset; overflow: visible; white-space: normal; overflow-wrap: break-word; }
+table.atlas-table .namecell__meta { flex-wrap: wrap; row-gap: 2px; }
+table.atlas-table .namecell__text { white-space: normal; overflow: visible; text-overflow: clip; }
+.est-name { max-width: 280px; }
+table.atlas-table .est-name__main .trunc { white-space: normal; overflow: visible; text-overflow: clip; }
+.est-page table.atlas-table td:has(.est-name) { max-width: none; }
+/* Static tables: free-text cells (data import preview, notes, role descriptions) wrap too. */
+table.ws-metrics td[style*="white-space: normal"], table.ws-metrics td[style*="whiteSpace"] { white-space: normal; }
+table.ws-metrics td[style*="max-width"] { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word; }
+
+/* ── Alignment: text left, numbers right, small controls centred; middle everywhere ── */
+/* DataTable sets data-align on every header and cell (numeric columns right, others left). Static .ws-metrics
+   tables read as "label column, then figures": the first column starts left, the rest end right, unless a
+   cell says otherwise with data-align. */
+table.atlas-table th, table.atlas-table td { text-align: left; vertical-align: middle !important; }
+table.ws-metrics th, table.ws-metrics td { text-align: right; vertical-align: middle !important; }
+table.ws-metrics tr > :first-child { text-align: left; }
+table.atlas-table [data-align="left"], table.ws-metrics [data-align="left"] { text-align: left; }
+table.atlas-table [data-align="right"], table.ws-metrics [data-align="right"] { text-align: right; }
+table.atlas-table [data-align="center"], table.ws-metrics [data-align="center"] { text-align: center; }
+table.ws-metrics tr.ws-metrics__divider > th { text-align: left; }
+.barnum { justify-content: flex-end; width: 100%; }
+table.atlas-table td[data-align="center"] > :is(.row-action, .btn-equal, .ovf, .statusdot-l, .est-type) { margin-left: auto; margin-right: auto; }
+table.atlas-table td[data-align="right"] > :is(.row-action, .btn-equal, .ovf) { margin-left: auto; }
+table.atlas-table td > .btn-equal, table.ws-metrics td > .btn-equal { flex-wrap: nowrap; }
+
+/* Header cells: label and unit as one block, on the same side as the column's values. */
+/* min-width: max-content tells the table how much room a header needs (an older min-width: 0 let the
+   table squeeze columns below their header, so labels and icons ran into the next column). */
+.th2 { display: grid; grid-template-rows: none; justify-items: start; align-content: center; row-gap: 2px; min-width: max-content; }
+[data-align="right"] > .th2 { justify-items: end; }
+[data-align="center"] > .th2 { justify-items: center; }
+.th2__line, .th2__line--balanced { min-width: max-content; }
+.th2__line { justify-content: flex-start; }
+[data-align="right"] > .th2 .th2__line { flex-direction: row-reverse; justify-content: flex-start; }
+[data-align="center"] > .th2 .th2__line { justify-content: center; }
+.th2__unit { text-align: inherit; min-height: 0; }
+.est-page table.atlas-table th { vertical-align: middle !important; white-space: nowrap; }
+/* Centred columns only. Balanced header line: [empty slot] [label] [arrow · (i)]. The two side slots are equal "1fr" tracks, so
+   the label is exactly centred whatever icons a column has; the slots reserve the icons' room, and the
+   label never shrinks, so the column is always wide enough for its header (nothing overlaps). The sort
+   arrow stays inside the sort button (still clickable) but is positioned into the right slot. */
+.th2__line--balanced { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 0; }
+.th2__side { display: inline-flex; align-items: center; justify-content: flex-start; }
+.th2__line--balanced:has(> .th2__sort) > .th2__side--end { padding-left: 15px; }
+.th2__line--balanced > .th2__sort { position: relative; flex-direction: row; gap: 0; min-width: max-content; max-width: none; }
+.th2__line--balanced .th2__label, .th2__label { min-width: max-content; white-space: nowrap; overflow: visible; text-overflow: clip; }
+.th2__line--balanced .th2__arrow { position: absolute; left: calc(100% + 3px); top: 50%; margin-top: -6px; }
+table.atlas-table th .th2__side--end > .th-info { margin-left: 2px; }
+.th2__line--balanced:has(> .th2__sort) > .th2__side:first-child { min-width: 15px; }
+.th2__line--balanced:has(.th-info) > .th2__side:first-child { min-width: 20px; }
+.th2__line--balanced:has(> .th2__sort):has(.th-info) > .th2__side:first-child { min-width: 35px; }
+
+/* ── Spacing: balanced rows and padding ───────────────────────────────────── */
+table.atlas-table.dt thead th, table.ws-metrics thead th { padding: 10px 12px; }
+table.atlas-table.dt thead th:first-child, table.ws-metrics thead th:first-child { padding-left: 16px; }
+table.atlas-table.dt thead th:last-child, table.ws-metrics thead th:last-child { padding-right: 16px; }
+table.atlas-table.dt tbody tr:not(.dt-gap) > td, table.ws-metrics tbody td { height: 44px; padding: 8px 14px; }
+table.atlas-table.dt tbody tr:not(.dt-gap) > td:first-child, table.ws-metrics tbody td:first-child { padding-left: 16px; }
+table.atlas-table.dt tbody tr:not(.dt-gap) > td:last-child, table.ws-metrics tbody td:last-child { padding-right: 16px; }
+.est-page table.atlas-table td, .est-page table.atlas-table th { padding-left: 12px; padding-right: 12px; }
+table.atlas-table.dt th.atlas-cell--check, table.atlas-table.dt td.atlas-cell--check { width: 44px; padding-left: 12px; padding-right: 4px; }
+table.atlas-table.dt tr.dt-gap td { height: 4px; padding: 0; }
+
+/* ── Column headers: bigger, bolder, deep green, on a clear band ──────────── */
+.th2__label, table.ws-metrics th { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--atlas-forest); }
+.th2__unit { font-size: 12px; font-weight: 500; color: var(--atlas-ink-soft); }
+.th2__arrow { opacity: 0.55; }
+table.atlas-table.dt thead th, table.ws-metrics thead th {
+  background: linear-gradient(180deg, var(--atlas-grove-50) 0%, var(--atlas-grove-100) 100%);
+  border-bottom: 2px solid var(--atlas-grove-200); white-space: nowrap;
+}
+table.atlas-table.dt thead th[data-sorted] { background: linear-gradient(180deg, var(--atlas-grove-100) 0%, var(--atlas-grove-200) 100%); }
+
+/* ── Table titles: the shared section-title style (styles/design-system.css), so a table's section reads
+   exactly like every other section; .table-title marks titles that are not group labels. ── */
+.table-title {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0;
+  font-size: var(--ds-fs-section, 14px) !important; font-weight: 650; letter-spacing: -0.005em; line-height: 1.3; text-transform: none; color: var(--atlas-forest) !important;
+}
+
+/* ── Collector Finder ranking (a table built as a grid): names left, figures right, like the tables ── */
+@media (min-width: 561px) {
+  .wco-rank-row { justify-items: stretch; }
+  .wco-rank-head { font-size: 12px; font-weight: 700; color: var(--atlas-forest); }
+}
+
+/* ── Phones: slightly tighter cells; the table still scrolls sideways rather than squeezing ── */
+@media (max-width: 767px) {
+  table.atlas-table.dt tbody tr:not(.dt-gap) > td, table.ws-metrics tbody td { padding-left: 10px; padding-right: 10px; }
+  table.atlas-table.dt thead th, table.ws-metrics thead th { padding-left: 10px; padding-right: 10px; }
+  .dt-text, table.atlas-table.dt td .dt-ellipsis { max-width: 200px; }
+  .dt-text--long { min-width: 150px; }
+  .namecell { min-width: 140px; max-width: 220px; }
+}
+
+@media print {
+  table.atlas-table.dt thead th, table.ws-metrics thead th { background: #FFFFFF !important; }
+}

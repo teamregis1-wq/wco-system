@@ -1,0 +1,3 @@
+variant combined seed 42 records 57408
+run A done {'n': 5888, 'mae': 1.057, 'rmse': 1.954, 'r2': 0.9801, 'mape': 8.2} {'n': 19136, 'mae': 1.132, 'rmse': 2.086, 'r2': 0.9771, 'mape': 8.79}
+run B done {'lstm': 71.39230769230772, 'ma12': 306.18461538461537, 'seasonal_naive_52': 99.46923076923073}

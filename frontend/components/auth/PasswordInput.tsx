@@ -50,6 +50,6 @@ const S: Record<string, CSSProperties> = {
     position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)",
     width: 30, height: 30, display: "inline-flex", alignItems: "center", justifyContent: "center",
     border: "none", background: "transparent", borderRadius: 8, cursor: "pointer",
-    color: "#64748b", padding: 0,
+    color: "#4F5D55", padding: 0,
   },
 };

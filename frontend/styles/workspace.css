@@ -1,0 +1,803 @@
+/*
+ * Spatial workspace chrome: map, nav dock, command bar, status bar, map controls.
+ * Sizes mirror lib/ui/tokens.ts `layout` (command bar 52, status bar 26, gap 12).
+ */
+
+.ws-root { position: fixed; inset: 0; overflow: hidden; background: var(--atlas-bg); }
+
+/* ── Map ──────────────────────────────────────────────────────────────────── */
+.ws-map { position: absolute; left: 0; right: 0; top: 0; bottom: 26px; z-index: 0; background: #e8eee9; }
+.ws-map--loading { display: flex; align-items: center; justify-content: center; color: var(--atlas-ink-soft); }
+.ws-map .leaflet-container { font-family: var(--atlas-font-sans), system-ui, sans-serif; background: #e8eee9; }
+.ws-map .leaflet-control-attribution {
+  font-size: 10px; background: rgba(255,255,255,0.85); color: var(--atlas-ink-soft); padding: 1px 6px;
+}
+.ws-map .leaflet-control-attribution a { color: var(--atlas-ink-soft); }
+.ws-map .leaflet-bottom.leaflet-left { left: var(--atlas-safe-left); }
+.ws-map .leaflet-control-scale { margin: 0 0 10px 0 !important; }
+.ws-map .leaflet-control-scale-line {
+  border: 1px solid var(--atlas-ink); border-top: 0; background: rgba(255,255,255,0.85);
+  font-family: var(--atlas-font-mono), monospace; font-size: 12px; color: var(--atlas-ink); line-height: 1.4;
+}
+.ws-map .leaflet-tooltip {
+  font-family: var(--atlas-font-sans), system-ui, sans-serif; font-size: 12px; border-radius: 6px;
+  border: 1px solid var(--atlas-line); box-shadow: var(--atlas-shadow-pop); padding: 6px 8px; color: var(--atlas-ink);
+}
+
+/* Zoom + north, top-right under the command bar. */
+.ws-mapctl {
+  position: absolute; right: 12px; top: calc(52px + 24px); z-index: var(--atlas-z-dock);
+  display: flex; flex-direction: column; gap: 8px; align-items: center;
+}
+.ws-north {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--atlas-white); border: 1px solid var(--atlas-line);
+  box-shadow: var(--atlas-shadow-float); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--atlas-ink); font: 600 9px/1 var(--atlas-font-mono), monospace;
+}
+.ws-north svg { margin-bottom: 1px; color: var(--atlas-emerald); }
+.ws-zoom {
+  display: flex; flex-direction: column; background: var(--atlas-white); border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-r-control); box-shadow: var(--atlas-shadow-float); overflow: hidden;
+}
+.ws-zoom button {
+  width: 34px; height: 34px; border: 0; background: transparent; color: var(--atlas-ink); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.ws-zoom button + button { border-top: 1px solid var(--atlas-line); }
+.ws-zoom button:hover { background: var(--atlas-surface-alt); }
+
+/* ── Navigation dock ─────────────────────────────────────────────────────── */
+.ws-dock {
+  position: fixed; left: 12px; top: 12px; bottom: calc(26px + 12px); width: 52px; z-index: var(--atlas-z-dock);
+  display: flex; flex-direction: column; justify-content: space-between; padding: 8px 6px;
+  background: var(--atlas-forest); border-radius: 26px; box-shadow: var(--atlas-shadow-float);
+  transition: width var(--atlas-dur) var(--atlas-ease);
+}
+.ws-dock[data-expanded="true"] { width: 208px; border-radius: 10px; }
+.ws-dock__list, .ws-dock__foot { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ws-dock__item, .ws-dock__user {
+  position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: var(--atlas-size-nav-item); padding: 0 10px;
+  border: 0; border-radius: 10px; background: transparent; color: rgba(221,243,229,0.82);
+  font: inherit; font-size: var(--atlas-fs-sm); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden;
+}
+.ws-dock__item > svg { flex-shrink: 0; }   /* hidden labels must never squeeze the icons */
+.ws-dock__item:hover { background: rgba(221,243,229,0.10); color: var(--atlas-white); }
+/* Map controls step aside when a full document panel covers the map. */
+body:has(.ws-doc[data-mode="full"]) .ws-mapctl { display: none; }
+.ws-dock__item[aria-current="page"] { background: rgba(221,243,229,0.14); color: var(--atlas-white); }
+.ws-dock__item[aria-current="page"]::before {
+  content: ""; position: absolute; left: -6px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--atlas-mint);
+}
+.ws-dock .ws-dock__item:focus-visible, .ws-dock .ws-dock__user:focus-visible { outline: 2px solid var(--atlas-mint); outline-offset: 1px; }
+.ws-dock__label { opacity: 0; transition: opacity var(--atlas-dur) var(--atlas-ease); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ws-dock[data-expanded="true"] .ws-dock__label { opacity: 1; }
+.ws-dock__user { cursor: default; height: 44px; }
+.ws-dock__avatar {
+  width: 28px; height: 28px; flex-shrink: 0; margin-left: -4px; border-radius: 50%; background: var(--atlas-mint);
+  color: var(--atlas-forest); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+}
+.ws-dock__foot { border-top: 1px solid rgba(221,243,229,0.16); padding-top: 6px; }
+.ws-dock__toggle { color: rgba(221,243,229,0.6); }
+.ws-dock li > span { display: flex !important; }   /* tooltip anchor wrappers fill the row */
+.ws-dock__more { display: none; }
+.ws-dock__short { display: none; }
+.ws-dock__sheet { position: fixed; left: 8px; right: 8px; bottom: calc(26px + 58px + 6px); padding: 4px 0; max-height: 60vh; overflow: auto; }
+.ws-dock__sheet .ws-menu__item[aria-current="page"] { background: var(--atlas-mint); }
+
+/* ── Command bar ─────────────────────────────────────────────────────────── */
+.ws-cmd {
+  position: fixed; top: 12px; right: 12px; left: var(--atlas-safe-left); height: 52px; z-index: var(--atlas-z-command-bar);
+  display: flex; align-items: center; gap: 8px; padding: 0 8px 0 16px;
+  background: var(--atlas-white); border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-panel);
+  box-shadow: var(--atlas-shadow-float); transition: left var(--atlas-dur) var(--atlas-ease);
+}
+.ws-cmd__brand {
+  font-size: 17px; font-weight: 700; letter-spacing: 0.14em; color: var(--atlas-forest); text-decoration: none;
+  padding-right: 14px; border-right: 1px solid var(--atlas-line); flex-shrink: 0;
+}
+.ws-cmd__crumbs { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.ws-cmd__crumbs ol { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--atlas-ink-soft); white-space: nowrap; }
+.ws-cmd__crumbs li { overflow: hidden; text-overflow: ellipsis; }
+.ws-cmd__crumbs li:first-child { color: var(--atlas-ink); font-weight: 600; }
+.ws-cmd__crumb-strong { color: var(--atlas-ink); }
+/* With a selection, wide screens show barangay › establishment instead of the module name. */
+.ws-cmd__crumbs[data-sel] .ws-cmd__crumb-module { display: none; }
+/* Layers slot on views without map layers: present but inert (focusable, so the reason can be read). */
+.ws-cmd .ws-cmd__layers-off { opacity: 0.4; cursor: not-allowed; }
+.ws-cmd .ws-cmd__layers-off:hover { background: transparent; }
+.ws-cmd__search { position: relative; flex: 0 1 420px; min-width: 200px; }
+.ws-cmd__search input {
+  width: 100%; height: 34px; padding: 0 30px 0 32px; border: 1px solid var(--atlas-line-strong); border-radius: var(--atlas-r-control);
+  background: var(--atlas-surface-alt); font: inherit; color: var(--atlas-ink);
+}
+.ws-cmd__search input:focus { background: var(--atlas-white); border-color: var(--atlas-emerald); outline: none; box-shadow: 0 0 0 3px rgba(24,121,78,0.15); }
+.ws-cmd__search input::-webkit-search-cancel-button { display: none; }
+.ws-cmd__search-icon { position: absolute; left: 10px; top: 9px; color: var(--atlas-ink-soft); pointer-events: none; }
+.ws-cmd__slash { position: absolute; right: 8px; top: 8px; }
+.ws-cmd__results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 420px; }
+.ws-cmd__menu { position: relative; }
+.ws-cmd__mobile-search { display: none !important; }
+.ws-cmd__avatar {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--atlas-line-strong); background: var(--atlas-mint);
+  color: var(--atlas-forest); font: 700 11px/1 var(--atlas-font-sans), sans-serif; cursor: pointer;
+}
+
+/* Popovers (search results, menus) */
+.ws-pop {
+  background: var(--atlas-white); border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-panel);
+  box-shadow: var(--atlas-shadow-pop); z-index: var(--atlas-z-menu); overflow: hidden;
+  animation: atlas-fade var(--atlas-dur) var(--atlas-ease);
+}
+.ws-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 250px; padding: 4px 0; }
+.ws-menu__head { padding: 8px 12px 4px; }
+.ws-menu__item {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 4px 12px; border: 0; background: none;
+  font: inherit; color: var(--atlas-ink); text-align: left; cursor: pointer;
+}
+.ws-menu__item:hover, .ws-menu__item:focus-visible { background: var(--atlas-surface-alt); outline: none; }
+.ws-menu__check { width: 16px; display: inline-flex; color: var(--atlas-emerald); }
+.ws-menu__src { display: block; font-family: var(--atlas-font-mono), monospace; font-size: 12px; color: var(--atlas-ink-soft); }
+
+.ws-results { list-style: none; margin: 0; padding: 4px 0; max-height: min(60vh, 460px); overflow: auto; }
+.ws-results__group { padding: 8px 12px 4px; }
+.ws-results__row { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; cursor: pointer; }
+.ws-results__row[aria-selected="true"] { background: var(--atlas-mint); }
+.ws-results__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+.ws-results__detail { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--atlas-ink-soft); font-size: var(--atlas-fs-xs); }
+.ws-results__empty { padding: 14px 12px; color: var(--atlas-ink-soft); }
+
+.ws-palette-overlay { position: fixed; inset: 0; z-index: var(--atlas-z-modal); background: rgba(18,61,50,0.20); }
+.ws-palette {
+  position: absolute; left: 50%; top: 12vh; transform: translateX(-50%); width: min(640px, calc(100vw - 24px));
+  background: var(--atlas-white); border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-panel);
+  box-shadow: var(--atlas-shadow-pop); overflow: hidden; animation: atlas-fade var(--atlas-dur) var(--atlas-ease);
+}
+.ws-palette__input { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-bottom: 1px solid var(--atlas-line); }
+.ws-palette__input input { flex: 1; border: 0; outline: none; font: inherit; font-size: var(--atlas-fs-md); background: transparent; color: var(--atlas-ink); }
+.ws-palette__body .ws-results { max-height: min(56vh, 480px); }
+
+/* ── Status bar ──────────────────────────────────────────────────────────── */
+.ws-status {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 26px; z-index: var(--atlas-z-command-bar);
+  display: flex; align-items: center; background: var(--atlas-white); border-top: 1px solid var(--atlas-line);
+  font-size: var(--atlas-fs-xs); color: var(--atlas-ink-soft); white-space: nowrap; overflow: hidden;
+}
+.ws-status__cell { display: inline-flex; align-items: center; gap: 5px; height: 100%; padding: 0 10px; border-right: 1px solid var(--atlas-line); }
+.ws-status__cell .atlas-mono, .ws-status .atlas-mono { color: var(--atlas-ink); font-variant-numeric: tabular-nums; }
+.ws-status__coords { min-width: 168px; }
+.ws-status__spacer { flex: 1; }
+.ws-status__spacer + .ws-status__cell { border-left: 1px solid var(--atlas-line); }
+.ws-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--atlas-muted); }
+.ws-dot[data-state="ok"] { background: var(--atlas-fresh); }
+.ws-dot[data-state="warn"] { background: var(--atlas-amber); }
+.ws-dot[data-state="bad"] { background: var(--atlas-danger); }
+/* The written state beside API / Routing (meaning never by colour alone). */
+.ws-status__state { color: var(--atlas-ink); font-weight: 500; }
+
+/* ── Tool dock (bottom-centre) ───────────────────────────────────────────── */
+.ws-tooldock-wrap {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: var(--atlas-z-dock);
+  bottom: calc(26px + 12px + var(--atlas-tray-h, 0px)); display: flex; flex-direction: column; align-items: center; gap: 6px;
+  transition: bottom var(--atlas-dur) var(--atlas-ease); pointer-events: none;
+}
+.ws-tooldock-wrap > * { pointer-events: auto; }
+.ws-tooldock {
+  display: flex; align-items: center; gap: 2px; padding: 4px; height: 52px;
+  background: var(--atlas-white); border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-pill);
+  box-shadow: var(--atlas-shadow-float);
+}
+.ws-tool {
+  width: 42px; height: 42px; border: 0; border-radius: 50%; background: transparent; color: var(--atlas-ink-soft);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.ws-tool:hover { background: var(--atlas-surface-alt); color: var(--atlas-ink); }
+.ws-tool[aria-pressed="true"] { background: var(--atlas-mint); color: var(--atlas-emerald); box-shadow: inset 0 0 0 1px var(--atlas-emerald); }
+.ws-tooldock__sep { width: 1px; height: 26px; background: var(--atlas-line); margin: 0 4px; }
+.ws-tooldock__options {
+  display: flex; gap: 4px; padding: 4px; background: var(--atlas-white); border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-r-panel); box-shadow: var(--atlas-shadow-float);
+}
+.ws-tooldock__status:empty { display: none; }
+.ws-tooldock__status {
+  font-size: var(--atlas-fs-xs); color: var(--atlas-ink); background: rgba(255,255,255,0.92); border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-r-pill); padding: 2px 10px; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Map cursor follows the active tool. */
+.ws-map .leaflet-container[data-tool="pan"] { cursor: grab; }
+.ws-map .leaflet-container[data-tool="measure"],
+.ws-map .leaflet-container[data-tool="pin"],
+.ws-map .leaflet-container[data-tool="area"] { cursor: crosshair; }
+.ws-measure-label {
+  font-family: var(--atlas-font-mono), monospace !important; font-size: 12px !important; padding: 1px 5px !important;
+  background: var(--atlas-ink) !important; color: #fff !important; border: 0 !important; box-shadow: none !important;
+}
+.ws-measure-label::before { display: none; }
+.ws-pin { background: none; border: 0; }
+
+/* ── Panel content helpers ───────────────────────────────────────────────── */
+.ws-dl { display: grid; grid-template-columns: 76px 1fr; gap: 6px 12px; margin: 0; }
+.ws-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ws-legend-row {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 26px; padding: 2px 4px; margin: 0 -4px;
+  border: 0; border-radius: 4px; background: none; font: inherit; color: var(--atlas-ink); text-align: left; cursor: pointer;
+}
+button.ws-legend-row:hover { background: var(--atlas-surface-alt); }
+.ws-input {
+  flex: 1; min-width: 0; height: 26px; padding: 0 8px; border: 1px solid var(--atlas-line-strong); border-radius: var(--atlas-r-control);
+  font: inherit; color: var(--atlas-ink); background: var(--atlas-white);
+}
+.ws-input:focus { outline: none; border-color: var(--atlas-emerald); box-shadow: 0 0 0 3px rgba(24,121,78,0.15); }
+.ws-option {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 10px; cursor: pointer;
+  border: 1px solid var(--atlas-line-strong); border-radius: var(--atlas-r-control); background: var(--atlas-white); font: inherit;
+  color: var(--atlas-ink-soft);
+}
+.ws-option[aria-checked="true"] { border-color: var(--atlas-emerald); background: var(--atlas-mint); color: var(--atlas-ink); }
+.ws-option__swatch { width: 26px; height: 0; border-top: 4px solid var(--atlas-emerald); border-radius: 2px; }
+.ws-option__swatch[data-dashed="true"] { border-top-style: dashed; }
+
+/* ── Compare tray ────────────────────────────────────────────────────────── */
+.ws-compare {
+  position: fixed; left: var(--atlas-safe-left); right: var(--atlas-safe-right); bottom: calc(26px + 8px); z-index: var(--atlas-z-panel);
+  display: flex; flex-direction: column; background: var(--atlas-white); border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-r-panel); box-shadow: var(--atlas-shadow-float); overflow: hidden;
+  animation: atlas-panel-in var(--atlas-dur) var(--atlas-ease);
+}
+.ws-compare__head { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--atlas-line); }
+.ws-compare__row { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 8px; padding: 8px; overflow-x: auto; min-height: 0; }
+/* Each compared establishment is its own box (no borders between cards). */
+.ws-compare__card { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px 4px; min-width: 0; overflow: hidden; }
+.ws-compare__kv > dt, .ws-compare__kv > dd { min-height: 26px; }
+
+/* ── Document panel (tables, forms) ──────────────────────────────────────── */
+.ws-doc-dim { position: fixed; inset: 0 0 26px 0; z-index: calc(var(--atlas-z-panel) - 2); background: rgba(244,248,245,0.82); }
+.ws-doc {
+  position: fixed; z-index: calc(var(--atlas-z-panel) - 1); top: var(--atlas-safe-top); left: var(--atlas-safe-left);
+  right: var(--atlas-safe-right); bottom: calc(26px + 12px + var(--atlas-tray-h, 0px));
+  display: flex; flex-direction: column; background: var(--atlas-white); border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-r-panel); box-shadow: var(--atlas-shadow-float); overflow: hidden;
+  transition: right var(--atlas-dur) var(--atlas-ease);
+}
+.ws-doc[data-mode="full"] { right: 12px; }
+.ws-doc[data-mode="split"] { right: 40%; }
+.ws-doc[data-mode="side"] { right: auto; width: 400px; }
+.ws-doc[data-mode="wide"] { right: auto; width: min(560px, calc(100vw - var(--atlas-safe-left) - var(--atlas-safe-right))); }
+.ws-pick { position: relative; }
+.ws-pick__list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); max-height: 280px; overflow: auto; }
+.ws-metrics { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--atlas-fs-sm); }
+.ws-metrics th { text-align: right; font-weight: 600; color: var(--atlas-ink-soft); padding: 4px 6px; border-bottom: 1px solid var(--atlas-line); }
+.ws-metrics th:first-child, .ws-metrics td:first-child { text-align: left; padding-left: 0; }
+.ws-metrics td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--atlas-line); }
+.ws-metrics tr[data-hi="true"] td { font-weight: 600; }
+.ws-doc__head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 14px 16px 10px; border-bottom: 1px solid var(--atlas-line);
+}
+.ws-doc__actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.ws-doc__body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.ws-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--atlas-line); }
+.ws-toolbar .ws-input { flex: 0 1 auto; height: 30px; }
+.ws-select {
+  height: 30px; padding: 0 8px; border: 1px solid var(--atlas-line-strong); border-radius: var(--atlas-r-control);
+  background: var(--atlas-white); font: inherit; color: var(--atlas-ink);
+}
+.ws-batchbar {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 16px;
+  background: var(--atlas-mint); border-bottom: 1px solid var(--atlas-line);
+}
+.ws-doc .atlas-table-wrap { border: 0; border-radius: 0; }
+.ws-doc__section { padding: 12px 16px; border-bottom: 1px solid var(--atlas-line); }
+.ws-doc__collapse { display: none !important; }
+/* Reduced motion: nothing slides, scales or resizes, and nothing loops, but colour and opacity still change
+   briefly so hover, selection and arrival stay legible (styles/motion.css swaps entrances for short fades). */
+@media (prefers-reduced-motion: reduce) {
+  .atlas, .atlas *, .ws-dialog-backdrop * {
+    transition-property: opacity, color, background-color, border-color, box-shadow, fill, stroke !important;
+    transition-duration: 120ms !important; transition-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .ws-compare { animation: none !important; }
+  /* Loading must still read as loading: the spinner and skeletons keep going, as a gentle opacity pulse
+     (no rotation, no sweep), instead of freezing after one cycle. */
+  .atlas .atlas-spin, .atlas .atlas-skel, .atlas.atlas-skel {
+    animation: atlas-busy 1.2s ease-in-out infinite alternate !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+@keyframes atlas-busy { from { opacity: 1; } to { opacity: 0.45; } }
+.ws-dialog-backdrop {
+  position: fixed; inset: 0; z-index: 12500; background: rgba(32,42,37,0.38);
+  display: flex; align-items: center; justify-content: center; padding: 12px;
+}
+.ws-dialog {
+  max-height: calc(100vh - 24px); overflow: auto; background: var(--atlas-white); border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-r-panel); box-shadow: var(--atlas-shadow-pop); outline: none;
+  animation: atlas-fade var(--atlas-dur) var(--atlas-ease);
+}
+.ws-dialog__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 16px 10px; border-bottom: 1px solid var(--atlas-line); }
+.ws-dialog__body { padding: 16px; display: grid; gap: 12px; }
+.ws-field { display: grid; gap: 4px; }
+.ws-alert { padding: 8px 10px; border-radius: var(--atlas-r-control); border: 1px solid #EFC2B8; background: #FCEEEB; color: #8A2F25; font-size: 12.5px; }
+.ws-note { padding: 8px 10px; border-radius: var(--atlas-r-control); border: 1px solid #EBD3A8; background: #FBF3E4; color: #8A5A12; font-size: 12.5px; }
+.ws-field .ws-input, .ws-field .ws-select { width: 100%; height: var(--atlas-size-input); }
+.ws-section { padding: 16px; border-bottom: 1px solid var(--atlas-line); display: grid; gap: 10px; max-width: 1100px; }
+.ws-section__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.ws-linkbtn {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 0; border: 0; background: none;
+  font: inherit; color: var(--atlas-ink); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ws-linkbtn:hover { color: var(--atlas-emerald); text-decoration: underline; }
+.ws-charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; padding: 16px; }
+.ws-chart { padding: 10px 12px; display: grid; gap: 6px; align-content: start; }
+.ws-chart__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ws-chart__cap { font-size: var(--atlas-t-meta-size); color: var(--atlas-ink-soft); line-height: 1.4; }
+.atlas-card { background: var(--atlas-white); border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-panel); }
+
+/* Map-only view bar (view tabs + counts) */
+.ws-mapbar {
+  position: fixed; z-index: var(--atlas-z-panel); top: var(--atlas-safe-top); left: var(--atlas-safe-left);
+  display: flex; gap: 10px; align-items: center; padding: 6px 10px; background: var(--atlas-white);
+  border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-panel); box-shadow: var(--atlas-shadow-float);
+}
+
+/* Overview: the one editorial summary strip (figures separated by hairlines, not cards) */
+.ws-strip {
+  position: fixed; z-index: var(--atlas-z-panel); left: var(--atlas-safe-left);
+  /* Leaves room for the Overview's 368 px "Changes & next" panel plus a 12 px gap. */
+  right: calc(var(--atlas-safe-right) + 380px); bottom: calc(26px + 12px + var(--atlas-tray-h, 0px));
+  display: flex; align-items: stretch; background: var(--atlas-white); border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-r-panel); box-shadow: var(--atlas-shadow-float); padding: 4px; gap: 0;
+}
+.ws-fig {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 8px 12px; text-align: left;
+  background: none; border: 0; border-radius: var(--atlas-r-control); font: inherit; color: var(--atlas-ink);
+  cursor: pointer; text-decoration: none;
+}
+.ws-fig + .ws-fig { box-shadow: -1px 0 0 var(--atlas-line); }
+.ws-fig:hover { background: var(--atlas-surface-alt); }
+.ws-fig[aria-pressed="true"] { background: var(--atlas-mint); }
+.ws-fig .atlas-label { display: flex; align-items: center; gap: 6px; }
+.ws-fig__value { font-size: 20px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ws-fig__value small { font-size: 12px; font-weight: 400; color: var(--atlas-ink-soft); margin-left: 2px; }
+.ws-fig__ctx { font-size: var(--atlas-t-meta-size); color: var(--atlas-ink-soft); line-height: 1.4; }
+.ws-reopen { position: fixed; z-index: var(--atlas-z-panel); top: var(--atlas-safe-top); right: var(--atlas-safe-right); }
+@media (max-width: 1100px) { .ws-strip { right: var(--atlas-safe-right); flex-wrap: wrap; } .ws-fig { flex-basis: 45%; } }
+/* The map dock (layer tile, pill) and its always-visible legend sit above the Overview strip. */
+@media (min-width: 768px) {
+  /* --atlas-strip-h is the strip's measured height (Overview page). */
+  body:has(.ws-strip) .ws-mapdock { bottom: calc(26px + 12px + var(--atlas-tray-h, 0px) + var(--atlas-strip-h, 112px) + 8px); }
+}
+
+/* Floating summary card over the map (route summary, forecast summary) */
+.ws-summary {
+  position: fixed; z-index: var(--atlas-z-panel); right: var(--atlas-safe-right);
+  bottom: calc(26px + 12px + var(--atlas-tray-h, 0px)); width: 320px; max-height: 60vh; overflow: auto;
+  background: var(--atlas-white); border: 1px solid var(--atlas-line); border-radius: var(--atlas-r-panel);
+  box-shadow: var(--atlas-shadow-float); padding: 12px 14px;
+}
+/* Label column shrinks and wraps; the value column is never clipped. */
+.ws-summary__dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; margin: 8px 0 0; }
+.ws-summary__dl dt { color: var(--atlas-ink-soft); font-size: var(--atlas-fs-sm); }
+.ws-summary__dl dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ══ Visual refinement: depth, type, resizable panes ═══════════════════════════
+   Surfaces come from atlas-ui.css (.surface-*). Overrides above rules on purpose. */
+
+/* Floating light surfaces */
+.ws-doc, .ws-summary, .ws-strip, .ws-pop, .ws-palette, .ws-dialog, .ws-mapbar, .ws-tooldock, .ws-tooldock__options,
+.ws-compare, .ws-north, .ws-mapdock__pill, .ws-mapdock__tile, .ws-chiprow {
+  background: var(--atlas-surface-panel-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--atlas-surface-panel-border);
+  box-shadow: var(--atlas-surface-panel-shadow);
+}
+.ws-status {
+  background: rgba(255,255,255,0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(18,61,50,0.08);
+}
+.ws-doc { container-type: inline-size; }
+.ws-doc__head { background: var(--atlas-surface-head-band); border-bottom: 1px solid rgba(18,61,50,0.08); }
+.ws-dialog__head { background: var(--atlas-surface-head-band); border-bottom: 1px solid rgba(18,61,50,0.08); }
+.atlas-card { background: rgba(255,255,255,0.62); border: 1px solid rgba(18,61,50,0.08); }
+.ws-batchbar { background: rgba(221,243,229,0.75); }
+.ws-input, .ws-select { background: rgba(255,255,255,0.85); border-color: rgba(18,61,50,0.16); }
+.ws-metrics th { font-size: var(--atlas-t-label-size); letter-spacing: var(--atlas-t-label-tracking); text-transform: uppercase; }
+.ws-metrics td:not(:first-child):not([style]) { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-size: 13px; }
+.ws-summary__dl dt { font-size: var(--atlas-t-meta-size); }
+.ws-summary__dl dd { font-weight: 600; }
+.ws-summary { padding: 16px; width: 340px; container-type: inline-size; }
+.ws-fig__value { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-size: var(--atlas-t-stat-size); }
+.ws-fig[aria-pressed="true"] .ws-fig__value { color: var(--atlas-emerald); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ws-doc, .ws-summary, .ws-strip, .ws-pop, .ws-palette, .ws-dialog, .ws-mapbar, .ws-tooldock, .ws-tooldock__options,
+  .ws-compare, .ws-north, .ws-mapdock__pill, .ws-mapdock__tile, .ws-chiprow, .atlas-panel, .ws-status { background: #FFFFFF; }
+  .ws-dock, .ws-cmd { background: var(--atlas-surface-dock-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ws-doc, .ws-summary, .ws-strip, .ws-pop, .ws-palette, .ws-dialog, .ws-mapbar, .ws-tooldock, .ws-tooldock__options,
+  .ws-compare, .ws-north, .ws-mapdock__pill, .ws-mapdock__tile, .ws-chiprow, .atlas-panel, .ws-status {
+    background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .ws-dock, .ws-cmd { background: var(--atlas-surface-dock-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Nav dock: deep surface, uppercase labels, groups, translucent active pill */
+.ws-dock {
+  background: var(--atlas-surface-dock-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--atlas-surface-dock-border); box-shadow: 0 12px 32px -8px rgba(18,61,50,0.35);
+}
+.ws-dock__list { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; min-height: 0; }
+.ws-dock__label {
+  font-size: var(--atlas-t-label-size); font-weight: 600; letter-spacing: var(--atlas-t-label-tracking); text-transform: uppercase;
+}
+.ws-dock__group { height: 1px; margin: 6px 8px; background: rgba(221,243,229,0.16); list-style: none; }
+.ws-dock__grouplabel {
+  list-style: none; padding: 8px 10px 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(221,243,229,0.55); white-space: nowrap; overflow: hidden; display: none;
+}
+.ws-dock[data-expanded="true"] .ws-dock__grouplabel { display: block; }
+.ws-dock[data-expanded="true"] .ws-dock__group { display: none; }
+.ws-dock__item[aria-current="page"] {
+  background: rgba(221,243,229,0.16); box-shadow: inset 0 0 0 1px rgba(221,243,229,0.18); color: #FFFFFF; font-weight: 700;
+}
+.ws-dock__item[aria-current="page"]::before { display: none; }
+.ws-dock__item[aria-current="page"] svg { color: var(--atlas-mint); }
+
+/* Command bar: a deep pill — disc, SEARCH, field, counters */
+.ws-cmd {
+  background: var(--atlas-surface-dock-bg); color: #FFFFFF;
+  -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--atlas-surface-dock-border); border-radius: var(--atlas-r-pill);
+  box-shadow: 0 12px 32px -8px rgba(18,61,50,0.35); padding: 0 8px 0 6px; gap: 10px;
+}
+.ws-cmd__disc {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.10); box-shadow: inset 0 0 0 1px rgba(221,243,229,0.18);
+}
+.ws-cmd__brand { color: #FFFFFF; border-right-color: rgba(221,243,229,0.16); font-size: 14px; letter-spacing: 0.16em; padding-right: 12px; }
+.ws-cmd__crumbs ol { color: rgba(221,243,229,0.72); }
+.ws-cmd__crumbs li:first-child, .ws-cmd__crumb-strong { color: #FFFFFF; }
+.ws-cmd__search { display: flex; align-items: center; gap: 8px; flex: 1 1 420px; }
+.ws-cmd__searchlabel { font-size: var(--atlas-t-label-size); font-weight: 600; letter-spacing: var(--atlas-t-label-tracking); color: var(--atlas-mint); flex-shrink: 0; }
+.ws-cmd__field { position: relative; flex: 1; min-width: 0; }
+.ws-cmd__search input {
+  background: rgba(255,255,255,0.10); border-color: rgba(221,243,229,0.20); color: #FFFFFF; border-radius: var(--atlas-r-pill);
+}
+.ws-cmd__search input::placeholder { color: rgba(221,243,229,0.70); }
+.ws-cmd__search input:focus { background: rgba(255,255,255,0.16); border-color: var(--atlas-mint); box-shadow: 0 0 0 3px rgba(57,169,107,0.35); }
+.ws-cmd__search-icon { color: rgba(221,243,229,0.75); }
+.ws-cmd .atlas-kbd { background: rgba(255,255,255,0.12); border-color: rgba(221,243,229,0.25); color: rgba(221,243,229,0.85); }
+.ws-cmd .atlas-btn--ghost { color: rgba(221,243,229,0.85); }
+.ws-cmd .atlas-btn--ghost:hover:not(:disabled) { background: rgba(255,255,255,0.10); color: #FFFFFF; }
+.ws-cmd .atlas-btn[aria-pressed="true"] { background: rgba(221,243,229,0.20); color: #FFFFFF; border-color: rgba(221,243,229,0.35); }
+.ws-cmd :focus-visible { outline-color: var(--atlas-mint); }
+.ws-cmd__chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; flex-shrink: 0;
+  border-radius: var(--atlas-r-pill); border: 1px solid rgba(221,243,229,0.20); background: rgba(255,255,255,0.08);
+  color: #FFFFFF; font: 500 13px/1 var(--atlas-font-mono), ui-monospace, monospace; cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.ws-cmd__chip:hover { background: rgba(255,255,255,0.16); }
+.ws-cmd__chip .muted { color: rgba(221,243,229,0.70); }
+.ws-cmd__avatar { background: var(--atlas-mint); border-color: rgba(221,243,229,0.35); }
+.ws-cmd__results { left: -60px; }
+
+/* Filter chip row under the command bar (GIS Explorer) */
+.ws-chiprow {
+  position: fixed; z-index: var(--atlas-z-panel); top: calc(12px + 52px + 8px); left: calc(var(--atlas-safe-left) + 4px);
+  display: flex; gap: 6px; padding: 4px; border-radius: var(--atlas-r-pill); max-width: calc(100vw - var(--atlas-safe-left) - var(--atlas-safe-right) - 12px);
+  overflow-x: auto; scrollbar-width: none;
+}
+.ws-chiprow .atlas-chip { height: 30px; padding: 0 12px; border-color: transparent; background: transparent; flex: 0 0 auto; white-space: nowrap; }
+.ws-chiprow .atlas-chip:hover { background: rgba(18,61,50,0.05); }
+.ws-chiprow .atlas-chip[aria-pressed="true"] { background: var(--atlas-mint); border-color: rgba(24,121,78,0.35); }
+.ws-chiprow svg { color: var(--atlas-ink-soft); }
+
+/* Map controls: layer tile + pill, bottom-left, beside any left document panel */
+.ws-mapdock {
+  position: fixed; z-index: var(--atlas-z-dock); bottom: calc(26px + 12px + var(--atlas-tray-h, 0px));
+  left: calc(max(var(--atlas-safe-left), var(--atlas-doc-right, 0px) + 12px));
+  display: flex; align-items: flex-end; gap: 8px;
+}
+.ws-mapdock__tile {
+  width: 64px; height: 64px; padding: 3px; border-radius: var(--atlas-r-panel); cursor: pointer; display: grid; gap: 2px;
+  font: 600 12px/1 var(--atlas-font-sans), sans-serif; letter-spacing: 0; color: var(--atlas-ink);
+}
+.ws-mapdock__tile img { width: 100%; height: 44px; object-fit: cover; border-radius: 7px; display: block; }
+.ws-mapdock__tile[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--atlas-emerald), var(--atlas-surface-panel-shadow); }
+.ws-mapdock__pill { display: flex; align-items: center; height: 40px; padding: 0 4px; border-radius: var(--atlas-r-pill); gap: 2px; }
+.ws-mapdock__pill button {
+  height: 32px; min-width: 32px; padding: 0 10px; border: 0; border-radius: var(--atlas-r-pill); background: transparent;
+  font: 550 13px/1 var(--atlas-font-sans), sans-serif; color: var(--atlas-forest); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.ws-mapdock__pill button:hover { background: rgba(18,61,50,0.06); }
+.ws-mapdock__sep { width: 1px; height: 20px; background: rgba(18,61,50,0.12); }
+.ws-mapdock__pop { position: absolute; bottom: calc(100% + 8px); left: 0; min-width: 260px; padding: 4px 0; }
+.ws-map .leaflet-bottom.leaflet-right .leaflet-control-scale { margin: 0 12px 4px 0 !important; }
+
+/* List cards (Design Update 2): each card is its own box, 8 px apart.
+ * Content: class mark · name · ID · ONE key number · ONE small visual. */
+.lc {
+  position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px;
+  align-items: center; padding: 8px 12px; min-height: 52px;
+  border-radius: var(--atlas-box-r); background: var(--atlas-box-bg); border: 1px solid var(--atlas-box-border);
+  cursor: pointer; text-align: left; font: inherit; color: var(--atlas-ink); width: 100%;
+}
+.lc:hover { background: rgba(18,61,50,0.07); }
+/* Selected card: a full emerald edge and a mint wash (no one-sided bar). */
+.lc[aria-current="true"], .lc[aria-selected="true"] { background: rgba(221,243,229,0.85); border-color: var(--atlas-emerald); box-shadow: inset 0 0 0 1px rgba(24,121,78,0.35); }
+.lc[aria-current="true"] .lc__name, .lc[aria-selected="true"] .lc__name { font-weight: 700; }
+.lc[aria-current="true"] .lc__value, .lc[aria-selected="true"] .lc__value { color: var(--atlas-emerald); }
+/* Route stop picker: a check on the card's corner marks a stop (an empty ring otherwise), so selection never rests on tint alone. */
+.stop-pick { position: relative; }
+.stop-pick__check {
+  position: absolute; left: 4px; top: 4px; z-index: 1; width: 18px; height: 18px; border-radius: 50%; pointer-events: none;
+  display: grid; place-items: center; background: #FFFFFF; border: 1.5px solid var(--atlas-line-strong); color: #FFFFFF;
+}
+.stop-pick[data-on] .stop-pick__check { background: var(--atlas-emerald); border-color: var(--atlas-emerald); }
+.lc__mono {
+  grid-row: span 2; position: relative; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font: 700 12px/1 var(--atlas-font-sans), sans-serif; letter-spacing: 0.02em;
+}
+.lc__mono svg { position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; padding: 2.5px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(18,61,50,0.10); }
+.lc__top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.lc__name { flex: 1; min-width: 0; font-size: var(--atlas-t-item-size); font-weight: 600; line-height: var(--atlas-t-item-lh); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lc__id { grid-column: 2; font-family: var(--atlas-font-mono), monospace; font-size: var(--atlas-t-mono-sm-size); font-weight: 500; color: var(--atlas-ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Right column: the key number over its visual. */
+.lc__side { grid-column: 3; grid-row: 1 / span 2; display: grid; justify-items: end; gap: 4px; min-width: 64px; }
+.lc__bottom { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; margin-top: 4px; }
+.lc__value { font-family: var(--atlas-font-mono), monospace; font-weight: 600; font-size: var(--atlas-t-body-size); white-space: nowrap; }
+.lc__bottom .lc__value { margin-left: auto; }
+.lc__viz { width: 64px; display: flex; justify-content: flex-end; }
+.lc__status { margin-left: auto; font-size: var(--atlas-t-label-size); font-weight: 700; letter-spacing: var(--atlas-t-label-tracking); text-transform: uppercase; }
+.lc__star { margin: -4px -6px -4px 0; flex-shrink: 0; }
+.lc__star[aria-pressed="true"] svg { fill: var(--atlas-amber); color: var(--atlas-amber); }
+.lc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+
+/* Inspector: header band · body of groups · footer actions, separated by hairlines. */
+.insp { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.insp__body { flex: 1; min-height: 0; overflow: auto; padding: 16px; display: grid; gap: 16px; align-content: start; }
+.insp__hero { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; align-items: center; }
+.insp__hero .lc__mono { width: 40px; height: 40px; font-size: 13px; border-radius: 10px; grid-row: span 2; }
+.insp__hero .t-display { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.insp__foot {
+  position: sticky; bottom: 0; display: flex; gap: 8px; padding: 12px 16px; flex-shrink: 0;
+  background: var(--atlas-surface-head-band); border-top: 1px solid rgba(18,61,50,0.08);
+}
+.insp__foot > * { flex: 1; }
+.insp__foot { flex-wrap: wrap; row-gap: 6px; }
+.insp__foot > .insp__foot-note { flex-basis: 100%; margin: 0; }
+.status-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--atlas-r-pill);
+  background: rgba(18,61,50,0.06); font: 500 var(--atlas-t-mono-sm-size)/1 var(--atlas-font-mono), monospace; color: var(--atlas-ink); white-space: nowrap;
+}
+.status-chip__dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* Resize handles (FloatingPanel, DocPanel) */
+.rz { position: absolute; z-index: 3; touch-action: none; }
+.rz--e, .rz--w { top: 8px; bottom: 8px; width: 8px; cursor: ew-resize; }
+.rz--e { right: 0; } .rz--w { left: 0; }
+.rz--s { left: 8px; right: 8px; height: 8px; bottom: 0; cursor: ns-resize; }
+.rz--se, .rz--sw { width: 14px; height: 14px; bottom: 0; }
+.rz--se { right: 0; cursor: nwse-resize; } .rz--sw { left: 0; cursor: nesw-resize; }
+.rz::after { content: ""; position: absolute; opacity: 0; background: var(--atlas-emerald); border-radius: 2px; transition: opacity 120ms ease-out; }
+.rz--e::after, .rz--w::after { top: 0; bottom: 0; left: 3px; width: 2px; }
+.rz--s::after { left: 0; right: 0; top: 3px; height: 2px; }
+.rz:hover::after, .rz[data-active="true"]::after, .rz:focus-visible::after { opacity: 1; }
+.rz:focus-visible { outline: none; }
+body[data-resizing="ew"], body[data-resizing="ew"] * { cursor: ew-resize !important; user-select: none !important; }
+body[data-resizing="ns"], body[data-resizing="ns"] * { cursor: ns-resize !important; user-select: none !important; }
+body[data-resizing="nwse"], body[data-resizing="nwse"] * { cursor: nwse-resize !important; user-select: none !important; }
+body[data-resizing="nesw"], body[data-resizing="nesw"] * { cursor: nesw-resize !important; user-select: none !important; }
+.sheet-grab { display: none; }
+
+/* Info tip (i) */
+.infotip { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--atlas-ink-soft); cursor: help; vertical-align: middle; }
+.infotip:hover, .infotip[aria-expanded="true"] { color: var(--atlas-emerald); background: rgba(18,61,50,0.06); }
+.infotip__pop { position: fixed; z-index: var(--atlas-z-menu); max-width: 300px; padding: 10px 12px; border-radius: var(--atlas-r-panel);
+  font-size: var(--atlas-t-meta-size); line-height: 1.45; color: var(--atlas-ink); text-transform: none; letter-spacing: 0; font-weight: 450; }
+
+/* ── Tablet ──────────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .ws-cmd__chip--classes, .ws-cmd__searchlabel { display: none; }
+  .ws-cmd__crumbs .ws-cmd__crumb-sel { display: none; }
+  .ws-cmd__crumbs[data-sel] .ws-cmd__crumb-module { display: block; }
+  .ws-cmd__search { flex-basis: 300px; }
+  .ws-cmd__results { min-width: 320px; }
+}
+
+/* ── Phones: map first, dock becomes a bottom tab bar ────────────────────── */
+@media (max-width: 767px) {
+  :root { --atlas-safe-left: 12px !important; --atlas-safe-top: 72px !important; --atlas-safe-bottom: 96px !important; }
+  .ws-map { bottom: calc(26px + 58px); }
+  .ws-dock, .ws-dock[data-expanded="true"] {
+    left: 0; right: 0; top: auto; bottom: 26px; width: auto; height: 58px; border-radius: 0; padding: 0 4px;
+    flex-direction: row; justify-content: center;
+  }
+  .ws-dock__list { flex-direction: row; justify-content: space-around; width: 100%; gap: 0; }
+  .ws-dock__list li { flex: 1; }
+  .ws-dock__item { flex-direction: column; justify-content: center; gap: 2px; height: 58px; padding: 0 2px; border-radius: 0; font-size: 12px; }
+  .ws-dock__label { opacity: 1 !important; max-width: 100%; text-transform: none; letter-spacing: 0; }
+  .ws-dock__item[aria-current="page"]::before { left: 20%; right: 20%; top: 0; bottom: auto; width: auto; height: 3px; border-radius: 0 0 3px 3px; }
+  .ws-dock__foot { display: none; }
+  .ws-dock__secondary { display: none; }
+  .ws-dock__more { display: block; }
+  /* Short tab labels (Explorer, Sites, Routes) so no tab is cut to an ellipsis. */
+  .ws-dock__full { display: none; }
+  .ws-dock__short { display: inline; }
+  .insp__pin-hint { display: none; }   /* no pin tool on phones */
+  .ws-cmd { left: 8px; right: 8px; top: 8px; padding-left: 12px; }
+  /* The module name stays visible (the tab bar labels are short); it gives way to the open search field. */
+  .ws-cmd__crumbs { flex: 1 1 auto; font-size: 14px; }
+  .ws-cmd[data-search-open="true"] .ws-cmd__crumbs { display: none; }
+  .ws-cmd__search { display: none; }
+  .ws-cmd[data-search-open="true"] .ws-cmd__search { display: block; flex: 1; min-width: 0; }
+  .ws-cmd[data-search-open="true"] .ws-cmd__brand { display: none; }
+  .ws-cmd__results { min-width: 0; position: fixed; left: 8px; right: 8px; top: 64px; }
+  .ws-cmd__mobile-search { display: inline-flex !important; margin-left: auto; }
+  .ws-cmd__slash, .ws-cmd__palette { display: none !important; }
+  .ws-mapctl { top: 72px; }
+  .ws-status__hide-sm, .ws-status__coords { display: none; }
+  .ws-map .leaflet-bottom.leaflet-left { left: 12px; }
+  /* Tool dock: only Select / Measure / Layers, above the tab bar. */
+  .ws-tool--desk, .ws-tooldock__sep { display: none !important; }
+  .ws-tooldock-wrap { bottom: calc(26px + 58px + 10px + var(--atlas-tray-h, 0px)); }
+  .ws-tool { width: 44px; height: 44px; }
+  .ws-compare { left: 8px; right: 8px; bottom: calc(26px + 58px + 6px); }
+  /* Document panels fill the screen above the tab bar; split/side become full. */
+  .ws-doc, .ws-doc[data-mode] { left: 8px; right: 8px; width: auto; top: 68px; bottom: calc(26px + 58px + 8px); }
+  .ws-doc__collapse { display: inline-flex !important; }
+  .ws-doc[data-collapsed="true"] { top: auto; }
+  .ws-doc[data-collapsed="true"] .ws-doc__body { display: none; }
+  /* Map controls only when the map is actually visible (document panel folded). */
+  body:has(.ws-doc:not([data-collapsed="true"])) .ws-mapctl { display: none; }
+  /* Bottom sheets sit above the tab bar and status bar, not under them. */
+  .atlas-panel { bottom: calc(26px + 58px) !important; max-height: calc(100vh - 72px - 26px - 58px) !important; }
+  /* While a sheet is open the tool dock and summary strip step aside (the sheet has its own close). */
+  body:has(.atlas-panel) .ws-tooldock-wrap, body:has(.atlas-panel) .ws-strip { display: none; }
+  /* Touch targets: at least 44 px on phones. */
+  .ws-zoom button { width: 44px; height: 44px; }
+  .ws-cmd .atlas-btn--icon, .ws-cmd__avatar { min-width: 44px; min-height: 44px; }
+  .ws-cmd__brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .atlas .atlas-btn, .atlas .atlas-btn--sm { min-height: 44px; }
+  .atlas .atlas-btn--icon { min-width: 44px; }
+  .atlas .atlas-tab { min-height: 44px; }
+  .atlas .atlas-chip[role="button"], .atlas button.atlas-chip { min-height: 44px; }
+  .ws-menu__item, .ws-linkbtn, .ws-legend-row { min-height: 44px; }
+  .ws-select, .ws-input { min-height: 44px; }
+  .atlas .atlas-chip { min-width: 44px; justify-content: center; }
+  .atlas-table th button { min-height: 44px; }
+  .atlas-check-hit { min-width: 44px; min-height: 44px; }
+  .atlas label:has(> input[type="checkbox"]), .atlas label:has(> input[type="radio"]) { min-height: 44px; display: flex; align-items: center; }
+  .ws-mapbar { left: 8px; right: 8px; top: 68px; flex-wrap: wrap; }
+  .ws-strip { left: 8px; right: 8px; bottom: calc(26px + 58px + 8px); max-height: 42vh; overflow: auto; }
+  .ws-fig { flex-basis: 100%; }
+  .ws-fig + .ws-fig { box-shadow: 0 -1px 0 var(--atlas-line); }
+  .ws-summary { left: 8px; right: 8px; width: auto; bottom: calc(26px + 58px + 8px); max-height: 40vh; }
+  /* Refinement on phones: no side resizing; sheets snap by dragging the grab bar. */
+  .rz { display: none !important; }
+  .sheet-grab { display: flex; justify-content: center; align-items: center; height: 20px; cursor: ns-resize; touch-action: none; flex-shrink: 0; }
+  .sheet-grab::before { content: ""; width: 40px; height: 4px; border-radius: 2px; background: rgba(18,61,50,0.25); }
+  .atlas-panel[data-snap="peek"] { height: 32vh !important; }
+  .atlas-panel[data-snap="half"] { height: 56vh !important; }
+  .atlas-panel[data-snap="full"] { height: calc(100vh - 72px - 26px - 58px) !important; }
+  .ws-cmd { border-radius: var(--atlas-r-panel); }
+  .ws-cmd__chip, .ws-cmd__disc + .ws-cmd__brand { display: none; }
+  .ws-cmd__chip--count { display: none; }
+  .ws-chiprow { top: 68px; left: 8px; right: 8px; max-width: none; }
+  .ws-mapdock { left: 8px; bottom: calc(26px + 58px + 8px + var(--atlas-tray-h, 0px)); }
+  body:has(.atlas-panel) .ws-mapdock, body:has(.ws-doc:not([data-collapsed="true"])) .ws-mapdock { display: none; }
+  .ws-mapdock__pill .ws-mapdock__txt { display: none; }
+  /* Touch targets (Update 2 re-check): 36 px nav items and small (i) buttons are desktop sizes. */
+  .ws-dock__item { min-height: 44px; min-width: 44px; }
+  .ws-cmd__disc { min-width: 44px; min-height: 44px; }
+  .ws-mapdock__pill button { min-width: 44px; min-height: 44px; }
+  /* (i) buttons and the sheet grab bar keep their look; an invisible margin makes the hit area 44 px. */
+  .infotip { position: relative; }
+  .infotip::after { content: ""; position: absolute; inset: -13px; }
+  .sheet-grab { position: relative; }
+  .sheet-grab::after { content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -16px; }
+}
+
+/* Overview indicators (Update 5): four separate surface-raised tiles over the map, each a map filter. */
+.ws-strip { background: none; border: 0; box-shadow: none; padding: 0; gap: 8px; }
+.ws-strip > .ws-fig {
+  background: var(--atlas-s-raised); border: 1px solid rgba(18,61,50,0.10); border-radius: var(--atlas-r-panel);
+  box-shadow: var(--atlas-shadow-float); padding: 12px 16px; gap: 4px;
+}
+.ws-strip > .ws-fig + .ws-fig { box-shadow: var(--atlas-shadow-float); }
+.ws-strip > .ws-fig:hover { background: var(--atlas-s-raised); border-color: var(--atlas-emerald); }
+.ws-strip > .ws-fig[aria-pressed="true"] { background: var(--atlas-mint); border-color: var(--atlas-emerald); box-shadow: inset 0 0 0 1px var(--atlas-emerald), var(--atlas-shadow-float); }
+.ws-strip > .atlas-state, .ws-strip > div:first-child:not(.ws-fig) { background: #FFFFFF; border-radius: var(--atlas-r-panel); padding: 12px 16px; }
+/* Overview indicators as StatTiles (Update 6): equal width and height, whole tile clickable. */
+.ws-strip { align-items: stretch; }
+.ws-strip > .stat { flex: 1 1 0; min-width: 0; box-shadow: var(--atlas-shadow-float); }
+@media (max-width: 1100px) { .ws-strip > .stat { flex-basis: 45%; } }/* List card row action sits under the value in the right column. */
+.lc__act { display: inline-flex; justify-content: flex-end; margin: -2px -6px -4px 0; }
+.lc__side { align-content: center; }
+
+/* ═══ Declutter (Update 8): every floating surface can be minimized to one small pill ═══ */
+.fold-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; flex-shrink: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--atlas-ink-soft); cursor: pointer;
+}
+.fold-btn:hover { background: rgba(18,61,50,0.07); color: var(--atlas-ink); }
+.fold-btn:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 1px; }
+.fold-pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 12px; width: auto;
+  border: 1px solid rgba(18,61,50,0.12); border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: var(--atlas-s-float, rgba(255,255,255,0.9)); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: var(--atlas-shadow-float); color: var(--atlas-ink);
+  font: 600 11px/1 var(--atlas-font-sans), system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.fold-pill:hover { border-color: var(--atlas-emerald); }
+.fold-pill:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 2px; }
+.fold-pill__chev { color: var(--atlas-ink-soft); }
+.fold-pill__dots { display: inline-flex; }
+.fold-pill__dots > span { width: 8px; height: 8px; border-radius: 50%; margin-right: -2px; box-shadow: 0 0 0 1.5px #FFFFFF; }
+.fold-pill__dots > span:last-child { margin-right: 0; }
+/* Legend chip keeps the legend's place above the layer tile. */
+.ws-legend.ws-legend--pill { width: auto; padding: 0 10px 0 12px; display: inline-flex; gap: 8px; }
+/* Map controls are icon-only (names stay in tooltips and for screen readers). */
+.ws-mapdock__pill .ws-mapdock__txt { display: none; }
+.ws-mapdock__pill button { min-width: 36px; justify-content: center; }
+/* Overview summary strip: controls sit just above its top-right corner; minimized it is one pill. */
+.ws-strip__ctl { position: absolute; right: 0; bottom: calc(100% + 6px); display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px; border-radius: 999px; background: var(--atlas-s-float, rgba(255,255,255,0.9)); box-shadow: var(--atlas-shadow-float); }
+.ws-strip.ws-strip--folded { right: auto; display: flex; gap: 8px; align-items: center; }
+/* A minimized module panel: one tab at the panel's top-left corner. */
+.ws-doc[data-folded] { display: none !important; }
+.fold-pill.ws-doc-tab { position: fixed; z-index: var(--atlas-z-panel); top: var(--atlas-safe-top); left: var(--atlas-safe-left); }
+.ws-doc__head .fold-btn { align-self: flex-start; margin-top: 2px; }
+@media (max-width: 767px) { .ws-doc__head > .fold-btn { display: none; } }
+/* Route summary card: minimize keeps only its title row. */
+.ws-summary__ctl { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.ws-summary[data-folded] > :not(:first-child) { display: none; }
+.ws-summary[data-folded] { padding-top: 10px; padding-bottom: 10px; }
+/* Explorer: minimized filter row keeps its place under the command bar. */
+.fold-pill.ws-chiprow-pill { position: fixed; z-index: var(--atlas-z-dock); top: calc(12px + 52px + 8px); left: var(--atlas-safe-left, 88px); }
+.ws-chiprow > .fold-btn { align-self: center; margin-left: 2px; }
+.ws-tooldock > .fold-btn { align-self: center; }
+.ws-strip__ctl { background: none; box-shadow: none; padding: 0; gap: 6px; }
+.ws-strip__ctl .fold-pill { height: 28px; }
+.ws-strip__ctl > .atlas-btn { height: 28px; background: var(--atlas-s-float, rgba(255,255,255,0.9)); box-shadow: var(--atlas-shadow-float); border-radius: 999px; }
+.ws-strip > div.ws-strip__ctl:first-child { background: none; padding: 0; border-radius: 0; }
+
+/* ── Explorer tools with names (F25): from tablet width up, each tool shows its name under the icon, so a
+   tool is found by reading rather than by hovering. Phones keep the three icon buttons (labelled for AT). ── */
+.ws-tool__name { display: none; }
+@media (min-width: 768px) and (min-height: 501px) {
+  .ws-tooldock { height: auto; border-radius: 16px; }
+  .ws-tool { width: auto; min-width: 54px; height: 50px; padding: 5px 8px 4px; border-radius: 11px; flex-direction: column; gap: 4px; }
+  .ws-tool__name { display: block; font: 500 12px/1 var(--atlas-font-sans), system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; }
+  .ws-tool[aria-pressed="true"] .ws-tool__name { font-weight: 650; }
+  .ws-tooldock__sep { height: 34px; }
+}
+
+/* ── Help & labels drawer: reading text, definition rows, key lists ── */
+/* Topic tabs sit in the drawer's fixed bar, so they stay in reach while a long topic scrolls. The drawer sits
+   above the map controls and Explorer tools (which would otherwise float over it on phones). */
+.drawer__bar { flex-shrink: 0; padding: 2px 12px 0; background: var(--atlas-white); }
+.drawer--help { z-index: var(--atlas-z-menu); }
+.help { display: grid; gap: 24px; padding-top: 4px; }
+.help__sec { display: grid; gap: 8px; }
+.help__h { margin: 0; font-size: var(--ds-fs-section, 14px); font-weight: 650; line-height: 1.3; color: var(--atlas-forest); }
+.help__p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--atlas-ink); max-width: 62ch; text-wrap: pretty; }
+.help__defs, .help__keys { margin: 0; display: grid; }
+.help__defs > div, .help__keys > div {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: baseline;
+  padding: 9px 0; border-top: 1px solid var(--ds-border-soft, var(--atlas-line));
+}
+.help__defs > div:first-child, .help__keys > div:first-child { border-top: 0; padding-top: 2px; }
+.help__defs dt, .help__keys dt { margin: 0; min-width: 0; }
+.help__defs--text dt { font-size: 13px; font-weight: 600; color: var(--atlas-ink); }
+.help__defs dd, .help__keys dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--atlas-ink); text-wrap: pretty; }
+.help__keys dt { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 12px; color: var(--atlas-ink-soft); }
+.help .statusdot-l { font-size: 13px; font-weight: 600; color: var(--atlas-ink); white-space: normal; }
+.help .atlas-prov { cursor: default; }
+@media (max-width: 767px) {
+  .help__defs > div, .help__keys > div { grid-template-columns: 112px minmax(0, 1fr); gap: 10px; }
+}

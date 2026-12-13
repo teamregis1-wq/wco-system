@@ -2,7 +2,7 @@
  * WCO Atlas brand mark — an oil droplet with a location-pin core,
  * representing waste cooking oil mapped across the city.
  */
-import { brandFont } from "@/lib/fonts";
+import { brandFont } from "@/lib/ui/fonts";
 
 interface LogoProps {
   size?: number;

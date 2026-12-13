@@ -1,0 +1,177 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { color: var(--atlas-ink, #202A25); background: #fff; -webkit-text-size-adjust: 100%; }
+
+/* Flat ATLAS background for the few non-workspace surfaces (PageShell). */
+.wco-app-bg {
+  background: var(--atlas-bg, #F4F8F5);
+  font-family: var(--atlas-font-sans), system-ui, sans-serif;
+}
+
+/* ── Phone layout for legacy dialogs and PageShell ──────────────────────── */
+@media (max-width: 768px) {
+  .wco-page-pad { padding: 14px !important; }
+  .wco-page-head { flex-wrap: wrap; gap: 12px !important; margin-bottom: 16px !important; }
+  .wco-page-head h1 { font-size: 21px !important; }
+  .wco-modal { width: calc(100vw - 24px) !important; max-width: none !important;
+               max-height: calc(100vh - 24px) !important; padding: 18px !important; }
+}
+
+/* ── Collector Finder ranked list ───────────────────────────────────────── */
+/* A table-like grid on wide screens, two-line cards on phones. */
+.wco-rank-row {
+  display: grid; align-items: center; gap: 8px; padding: 8px 12px;
+  grid-template-columns: var(--rank-cols, 26px minmax(0, 1fr) 62px 50px 60px 48px 92px 30px);
+  border-bottom: 1px solid var(--atlas-line); background: #fff; cursor: pointer; outline: none;
+  font-family: var(--atlas-font-sans), system-ui, sans-serif;
+}
+.wco-rank-row:hover { background: var(--atlas-surface-alt); }
+.wco-rank-row:focus-visible { box-shadow: inset 0 0 0 2px var(--atlas-emerald); }
+.wco-rank-row.selected { background: var(--atlas-mint); }
+.wco-rank-head {
+  position: sticky; top: 0; z-index: 1; cursor: default; background: var(--atlas-surface-alt);
+  font-size: 12px; font-weight: 600; color: var(--atlas-ink-soft); text-transform: uppercase; letter-spacing: .05em;
+}
+.wco-rank-head:hover { background: var(--atlas-surface-alt); }
+.wco-rank-num { text-align: right; font-size: 12px; color: var(--atlas-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wco-rank-badge {
+  width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.wco-rank-name { min-width: 0; }
+.wco-rank-score { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.wco-rank-check { display: flex; justify-content: center; }
+@media (max-width: 560px) {
+  .wco-rank-head { display: none; }
+  .wco-rank-row {
+    grid-template-columns: 26px repeat(4, minmax(0, 1fr)) 30px;
+    grid-template-areas: "b n n n n c" "b w k e l ." "b s s s s s";
+    row-gap: 5px; padding: 10px 12px;
+  }
+  .wco-rank-badge { grid-area: b; align-self: start; }
+  .wco-rank-name  { grid-area: n; }
+  .wco-rank-check { grid-area: c; align-self: start; }
+  .wco-rank-score { grid-area: s; }
+  .wco-rank-row [data-label="WCO"]  { grid-area: w; }
+  .wco-rank-row [data-label="km"]   { grid-area: k; }
+  .wco-rank-row [data-label="ETA"]  { grid-area: e; }
+  .wco-rank-row [data-label="L/week per km"] { grid-area: l; }
+  .wco-rank-row .wco-rank-num { text-align: left; font-size: 12.5px; }
+  .wco-rank-row .wco-rank-num::before {
+    content: attr(data-label); display: block; font-size: 12px; font-weight: 600; color: var(--atlas-ink-soft);
+    text-transform: uppercase; letter-spacing: .05em;
+  }
+  .wco-rank-check input { width: 22px !important; height: 22px !important; }
+}
+
+/* ── Live navigation (compact pop-up; bottom card on phones) ─────────────── */
+.wco-nav-root {
+  position: fixed; z-index: 13000; right: 16px; bottom: calc(26px + 14px);
+  width: min(380px, calc(100vw - 32px)); max-height: calc(100dvh - 96px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border: 1px solid rgba(18,61,50,.14); border-radius: 14px;
+  box-shadow: 0 18px 48px -12px rgba(18,61,50,.38), 0 2px 6px rgba(18,61,50,.10);
+  font-family: var(--atlas-font-sans), system-ui, sans-serif; color: var(--atlas-ink);
+}
+.wco-nav-head { display: flex; align-items: center; gap: 4px; padding: 10px 8px 8px 14px; }
+.wco-nav-eyebrow {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--atlas-ink-soft);
+}
+.wco-nav-live {
+  display: inline-flex; align-items: center; gap: 3px; letter-spacing: .04em; text-transform: none;
+  color: var(--atlas-emerald, #18794E); font-weight: 700;
+}
+.wco-nav-dest-name { font-size: 15px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wco-nav-icon {
+  width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  border: none; border-radius: 8px; background: transparent; color: var(--atlas-ink-soft); cursor: pointer;
+}
+.wco-nav-icon:hover { background: rgba(18,61,50,.06); color: var(--atlas-ink); }
+.wco-nav-banner {
+  display: flex; align-items: center; gap: 10px; margin: 0 10px; padding: 10px 12px; border-radius: 10px;
+  background: var(--atlas-forest, #123D32); color: #fff;
+}
+.wco-nav-mini { display: flex; align-items: baseline; gap: 8px; padding: 8px 14px 12px; font-size: 12.5px; color: var(--atlas-ink-soft); }
+.wco-nav-eta { font-size: 17px; font-weight: 800; color: #18794E; font-variant-numeric: tabular-nums; }
+.wco-nav-body { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.wco-nav-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 10px 0; }
+.wco-nav-chip {
+  font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(18,61,50,.12);
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wco-nav-alert {
+  margin: 8px 10px 0; padding: 9px 11px; border-radius: 8px; background: #FBF3E4; color: #8A5A12;
+  border: 1px solid #EBD3A8; font-size: 12.5px; line-height: 1.45;
+}
+.wco-nav-consent {
+  display: grid; gap: 8px; margin: 8px 10px 0; padding: 11px 12px; border-radius: 10px; font-size: 13px;
+  background: var(--atlas-mint, #DDF3E5); border: 1px solid rgba(24,121,78,.25); color: var(--atlas-forest, #123D32);
+}
+.wco-nav-consent__text { font-size: 12px; line-height: 1.45; color: var(--atlas-ink-soft); }
+.wco-nav-map { position: relative; height: 210px; flex-shrink: 0; margin: 8px 10px 0; border-radius: 10px; overflow: hidden; background: #E5ECE7; }
+.wco-nav-bottom { padding: 10px 12px 12px; }
+.wco-nav-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.wco-nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 12.5px var(--atlas-font-sans), system-ui, sans-serif; padding: 6px 11px; border-radius: 8px; cursor: pointer;
+  border: 1px solid #CBD6CF; background: #fff; color: var(--atlas-ink); min-height: 36px;
+}
+.wco-nav-btn[aria-pressed="true"] { background: var(--atlas-mint); border-color: var(--atlas-emerald); color: var(--atlas-forest); }
+.wco-nav-btn--primary { background: var(--atlas-emerald, #18794E); border-color: var(--atlas-emerald, #18794E); color: #fff; font-weight: 600; }
+.wco-nav-btn:disabled { opacity: .5; cursor: not-allowed; }
+.wco-nav-end {
+  font: 600 14px var(--atlas-font-sans), system-ui, sans-serif; padding: 9px 18px; border-radius: 8px; border: none;
+  background: #A8423A; color: #fff; cursor: pointer; min-height: 40px;
+}
+.wco-nav-recenter {
+  position: absolute; z-index: 1000; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px;
+  font: 600 12.5px var(--atlas-font-sans), system-ui, sans-serif; padding: 7px 12px; border-radius: 99px; border: none;
+  background: var(--atlas-forest, #123D32); color: #fff; box-shadow: 0 3px 10px rgba(18,61,50,.3); cursor: pointer; min-height: 34px;
+}
+.wco-nav-arrival { margin: 10px 10px 0; padding: 14px; border-radius: 10px; background: #F4F8F5; border: 1px solid var(--atlas-line); }
+.wco-nav-primary, .wco-nav-secondary {
+  width: 100%; font: 600 14px var(--atlas-font-sans), system-ui, sans-serif; padding: 11px 14px; border-radius: 8px; cursor: pointer; min-height: 44px;
+}
+.wco-nav-primary { border: none; background: var(--atlas-emerald, #18794E); color: #fff; }
+.wco-nav-secondary { border: 1px solid var(--atlas-emerald, #18794E); background: #fff; color: var(--atlas-emerald, #18794E); }
+/* Phones: a card along the bottom edge, above the tab bar; 44 px touch targets. */
+@media (max-width: 767px) {
+  .wco-nav-root {
+    left: 8px; right: 8px; width: auto; bottom: calc(env(safe-area-inset-bottom) + 26px + 58px + 8px);
+    max-height: 58dvh;
+  }
+  .wco-nav-map { height: 150px; }
+  .wco-nav-icon { width: 44px; height: 44px; }
+  .wco-nav-btn { min-height: 44px; }
+  .wco-nav-end { min-height: 44px; }
+  .wco-nav-recenter { min-height: 44px; }
+}
+@media print { .wco-nav-root { display: none !important; } }
+.wco-nav-user { background: none; border: none; }
+.wco-nav-user-wrap { position: relative; width: 44px; height: 44px; }
+.wco-nav-arrow { position: absolute; inset: 0; transform-origin: 22px 22px; transition: transform .4s ease; }
+.wco-nav-dot {
+  position: absolute; left: 13px; top: 13px; width: 18px; height: 18px; border-radius: 50%;
+  background: #3D6690; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(37,99,235,.35), 0 2px 6px rgba(0,0,0,.35);
+}
+.wco-nav-dest { background: none; border: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wco-nav-arrow { transition: none; }
+}
+
+/* ── Off-screen print copies: PDFs are drawn from these, never from the
+      on-screen maps, so nothing visibly resizes during export. ───────────── */
+.wco-print-sheet { position: fixed; left: -10000px; top: 0; width: 7.27in; background: #fff;
+                   color: #202A25; pointer-events: none; }
+.wco-print-copy  { position: fixed; left: -10000px; top: 0; width: 6.27in; pointer-events: none; }
+
+@media print {
+  .wco-app-bg { background: #fff !important; }
+  /* Map PDF: print only the prepared A4 sheet. */
+  body.wco-sheet-printing > *:not(.wco-print-sheet) { display: none !important; }
+  body.wco-sheet-printing .wco-print-sheet { position: static !important; left: auto !important; }
+  .wco-print-sheet, .wco-print-sheet * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  /* Route and overview PDFs: the print-sized copy takes the on-screen map's place in the flow. */
+  .wco-print-copy { position: static !important; left: auto !important; width: 100% !important; }
+}

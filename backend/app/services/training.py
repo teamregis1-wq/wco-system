@@ -48,6 +48,115 @@ NUM_LAYERS = 2
 
 MIN_TRAIN_SAMPLES = 32
 
+# Calendar inputs. Besides its WCO volume, every input week can carry its position in
+# the year as (sin, cos), so the LSTM can learn the yearly pattern (Christmas season,
+# Holy Week, ...) that a 12-week window of volumes alone cannot reveal. Models trained
+# without them have one input per week and keep working: inference reads the input
+# size from the weights (see model_input_size).
+CALENDAR_FEATURES = ("week_of_year_sin", "week_of_year_cos")
+
+
+def calendar_features(d: date) -> tuple[float, float]:
+    """(sin, cos) of a week's position in its year: 0 at 1 January, one full turn per year."""
+    days_in_year = 366 if date(d.year, 12, 31).timetuple().tm_yday == 366 else 365
+    phase = 2.0 * math.pi * (d.toordinal() - date(d.year, 1, 1).toordinal()) / days_in_year
+    return math.sin(phase), math.cos(phase)
+
+
+def window_inputs(values_scaled: np.ndarray, origins: list[date]) -> np.ndarray:
+    """(n, T) scaled volumes + each window's last week → (n, T, 3) model inputs.
+
+    Step t of window r is the week ``origins[r] - (T - 1 - t)`` weeks.
+    """
+    v = np.asarray(values_scaled, dtype=np.float64)
+    n, T = v.shape
+    cal = np.array([[calendar_features(o - timedelta(weeks=T - 1 - t)) for t in range(T)] for o in origins],
+                   dtype=np.float64).reshape(n, T, len(CALENDAR_FEATURES))
+    return np.concatenate([v[:, :, None], cal], axis=2)
+
+
+# Seasonal adjustment. A city-wide multiplicative index per ISO week (1-53) is estimated
+# from the training period, divided out of every series before the LSTM sees it and
+# multiplied back onto its forecasts. The LSTM then only has to learn the short-term
+# dynamics, and the yearly pattern (Christmas peak, January lull, ...) comes from all
+# establishments pooled, so it needs about one year of city data, not one per series.
+SEASON_MIN_SPAN_WEEKS = 52          # training weeks needed before an index is estimated
+SEASON_CLIP = (0.5, 2.0)            # guard against degenerate weeks
+
+
+# Window normalisation. Each 12-week input window (and its target) is divided by the
+# window's own mean before min-max scaling, so the LSTM predicts next week RELATIVE to
+# recent volume (a ratio near 1) instead of an absolute scaled litre value. A model that
+# predicts levels in one global scale tends to pull every series toward the middle of that
+# scale; feeding those predictions back in makes 13-week forecasts drift.
+WINDOW_LEVEL_FLOOR = 0.1            # litres: windows averaging less are divided by this
+WINDOW_RATIO_CLIP = 5.0             # training targets above 5x the window mean are capped
+
+
+def window_levels(windows: np.ndarray) -> np.ndarray:
+    """(n, T) → (n,) divisor of each window: its mean, floored at WINDOW_LEVEL_FLOOR."""
+    return np.maximum(np.asarray(windows, dtype=np.float64).mean(axis=1), WINDOW_LEVEL_FLOOR)
+
+
+def iso_week(d: date) -> int:
+    return d.isocalendar()[1]
+
+
+def fit_seasonal_index(segments: list["Segment"], before: date) -> list[float] | None:
+    """Week-of-year index from weeks dated before ``before``; None if under a year of data.
+
+    Each series' level is a straight-line fit over its training weeks (so growth is not
+    mistaken for season). For ISO week w the index is Σ actual / Σ fitted level over all
+    establishments and years (a volume-weighted ratio, robust to very small generators),
+    then normalised to average 1 over weeks 1-52. Week 53 (some years only) takes week 1's
+    value when it has no data of its own: both contain New Year.
+    """
+    num, den = np.zeros(54), np.zeros(54)
+    first = last = None
+    for seg in segments:
+        mask = np.array([d < before for d in seg.dates])
+        v = seg.values[mask]
+        if v.size < 2 or v.mean() <= 0:
+            continue
+        dates = [d for d, m in zip(seg.dates, mask) if m]
+        first = min(first or dates[0], dates[0])
+        last = max(last or dates[-1], dates[-1])
+        if v.size >= 26:
+            t = np.array([d.toordinal() for d in dates], dtype=np.float64) / 7.0
+            slope, intercept = np.polyfit(t - t.mean(), v, 1)
+            level = np.maximum(intercept + slope * (t - t.mean()), 0.1 * v.mean())
+        else:
+            level = np.full(v.size, v.mean())
+        for d, a, b in zip(dates, v, level):
+            w = iso_week(d)
+            num[w] += a
+            den[w] += b
+    if first is None or (last - first).days // 7 + 1 < SEASON_MIN_SPAN_WEEKS:
+        return None
+    idx = np.ones(54)
+    have = den > 0
+    idx[have] = num[have] / den[have]
+    if not have[53]:
+        idx[53] = idx[1]
+    idx[1:] /= idx[1:53].mean()
+    idx = np.clip(idx, *SEASON_CLIP)
+    return [round(float(x), 5) for x in idx[1:]]          # position k-1 = ISO week k
+
+
+def seasonal_factors(index: list[float] | None, weeks: Iterable[date]) -> np.ndarray:
+    """Index value of each week (all ones when the model has no seasonal index)."""
+    weeks = list(weeks)
+    if not index:
+        return np.ones(len(weeks))
+    return np.array([index[iso_week(d) - 1] for d in weeks], dtype=np.float64)
+
+
+def model_input_size(model) -> int:
+    """Inputs per week the model was trained with: 1 (volume only) or 3 (volume + calendar)."""
+    if hasattr(model, "input_size"):
+        return int(model.input_size)
+    return int(model.lstm.input_size)   # PyTorch module
+
 
 class DataValidationError(ValueError):
     """The dataset cannot support a sound training run. Carries the report."""
@@ -71,6 +180,13 @@ class TrainingConfig:
     val_weeks: int = 6
     test_weeks: int = 16
     seed: int = 42
+    calendar_inputs: bool = False  # add week-of-year (sin, cos) to every input week
+    seasonal_adjustment: bool = True   # divide out a week-of-year index before the LSTM
+    window_normalization: bool = True   # divide each input window by its own mean
+
+    @property
+    def input_size(self) -> int:
+        return 1 + (len(CALENDAR_FEATURES) if self.calendar_inputs else 0)
 
     @classmethod
     def from_settings(cls, s) -> "TrainingConfig":
@@ -80,6 +196,9 @@ class TrainingConfig:
             val_weeks=s.ml_val_weeks,
             test_weeks=s.ml_test_weeks,
             seed=s.ml_random_seed,
+            calendar_inputs=s.ml_calendar_inputs,
+            seasonal_adjustment=s.ml_seasonal_adjustment,
+            window_normalization=s.ml_window_normalization,
         )
 
     def as_dict(self) -> dict:
@@ -121,14 +240,14 @@ class TrainingResult:
 
 # ── Model definition (shared by training and inference) ───────────────────────
 
-def build_model(hidden_size: int = HIDDEN_SIZE, num_layers: int = NUM_LAYERS):
+def build_model(hidden_size: int = HIDDEN_SIZE, num_layers: int = NUM_LAYERS, input_size: int = 1):
     import torch  # noqa: F401  (imported lazily: torch is slow to import)
     from torch import nn
 
     class WCOLSTM(nn.Module):
         def __init__(self):
             super().__init__()
-            self.lstm = nn.LSTM(1, hidden_size, num_layers, batch_first=True)
+            self.lstm = nn.LSTM(input_size, hidden_size, num_layers, batch_first=True)
             self.fc = nn.Linear(hidden_size, 1)
 
         def forward(self, x):
@@ -150,10 +269,13 @@ def deserialize_state_dict(data: bytes) -> dict:
     return deserialize_weights(data)
 
 
-def recursive_forecast(model, windows_scaled: np.ndarray, horizon: int) -> np.ndarray:
+def recursive_forecast(model, windows_scaled: np.ndarray, horizon: int,
+                       origins: list[date] | None = None) -> np.ndarray:
     """Recursive multi-step forecast in SCALED units.
 
     windows_scaled: (n, seq_len) — the most recent seq_len observations.
+    origins: the week (Monday) of each window's last observation. Required when the
+    model uses calendar inputs; ignored by volume-only models.
     Returns (n, horizon). Step k uses predictions 1..k-1 as inputs. The API
     and the held-out backtest both call this with the same NumpyLSTM, so the
     evaluated forecasts are produced by exactly the deployed code path.
@@ -162,6 +284,9 @@ def recursive_forecast(model, windows_scaled: np.ndarray, horizon: int) -> np.nd
     window = np.asarray(windows_scaled, dtype=np.float64)
     seq_len = window.shape[1]
     out = np.empty((window.shape[0], horizon), dtype=np.float64)
+    calendar = model_input_size(model) > 1
+    if calendar and (origins is None or len(origins) != window.shape[0]):
+        raise ValueError("this model uses calendar inputs: pass the last input week of every window")
     if hasattr(model, "predict_next"):
         step = model.predict_next
     else:
@@ -169,13 +294,51 @@ def recursive_forecast(model, windows_scaled: np.ndarray, horizon: int) -> np.nd
 
         def step(w):
             model.eval()
+            x = torch.tensor(w, dtype=torch.float32)
             with torch.no_grad():
-                return model(torch.tensor(w, dtype=torch.float32).unsqueeze(-1))[:, 0].numpy()
+                return model(x if x.dim() == 3 else x.unsqueeze(-1))[:, 0].numpy()
     for k in range(horizon):
-        yhat = np.asarray(step(window[:, -seq_len:]), dtype=np.float64)
+        vals = window[:, -seq_len:]
+        x = window_inputs(vals, [o + timedelta(weeks=k) for o in origins]) if calendar else vals
+        yhat = np.asarray(step(x), dtype=np.float64)
         out[:, k] = yhat
         window = np.concatenate([window, yhat[:, None]], axis=1)
     return out
+
+
+def forecast_liters(model, windows_liters: np.ndarray, origins: list[date], horizon: int,
+                    scaler_min: float, scaler_max: float,
+                    seasonal_index: list[float] | None = None,
+                    window_normalization: bool = False) -> np.ndarray:
+    """Recursive forecast in LITRES from raw input windows (the single inference path).
+
+    windows_liters: (n, seq_len) weekly litres ending at each origin week. With a seasonal
+    index, inputs are divided by their weeks' index values and forecasts multiplied by the
+    forecast weeks' values. With window normalisation, every step's 12-week window
+    (observations and earlier predictions) is divided by its own mean and the predicted
+    ratio multiplied back. Returns (n, horizon), clipped at 0.
+    """
+    w = np.asarray(windows_liters, dtype=np.float64)
+    n, L = w.shape
+    if seasonal_index:
+        w = w / np.array([seasonal_factors(seasonal_index, [o - timedelta(weeks=L - 1 - t) for t in range(L)])
+                          for o in origins])
+    span = (scaler_max - scaler_min) or 1.0
+    if window_normalization:
+        hist = w
+        for k in range(horizon):
+            win = hist[:, -L:]
+            lvl = window_levels(win)
+            x = (win / lvl[:, None] - scaler_min) / span
+            ratio = recursive_forecast(model, x, 1, [o + timedelta(weeks=k) for o in origins])[:, 0]
+            hist = np.concatenate([hist, ((ratio * span + scaler_min) * lvl)[:, None]], axis=1)
+        out = hist[:, L:]
+    else:
+        out = recursive_forecast(model, (w - scaler_min) / span, horizon, list(origins)) * span + scaler_min
+    if seasonal_index:
+        out = out * np.array([seasonal_factors(seasonal_index, [o + timedelta(weeks=h) for h in range(1, horizon + 1)])
+                              for o in origins])
+    return np.maximum(out, 0.0)
 
 
 # ── Data validation and segmentation ──────────────────────────────────────────
@@ -357,38 +520,44 @@ def run_training_pipeline(
         "test_weeks_count": cfg.test_weeks,
     }
 
-    # ── Scaler fitted on training-period values only ───────────────────────────
-    train_vals = np.concatenate([
-        seg.values[[d < val_start for d in seg.dates]] for seg in segments
-    ])
-    if train_vals.size == 0:
-        raise DataValidationError(
-            "No observations fall in the training period. The dataset needs more "
-            f"weeks than the {cfg.val_weeks} validation + {cfg.test_weeks} test weeks.", report)
-    scaler_min = float(train_vals.min())
-    scaler_max = float(train_vals.max())
-    span = (scaler_max - scaler_min) or 1.0
-
-    def scale(x):
-        return (np.asarray(x, dtype=np.float64) - scaler_min) / span
-
-    def unscale(x):
-        return np.asarray(x, dtype=np.float64) * span + scaler_min
+    # ── Seasonal index (training period only), then the series the LSTM sees ───
+    season = fit_seasonal_index(segments, val_start) if cfg.seasonal_adjustment else None
+    if cfg.seasonal_adjustment:
+        report["seasonal_adjustment"] = (
+            {"applied": True, "basis": "ISO week", "estimated_from": f"weeks before {val_start.isoformat()}"}
+            if season else
+            {"applied": False, "reason": f"the training period spans under {SEASON_MIN_SPAN_WEEKS} weeks"})
+    adjusted = {id(seg): seg.values / seasonal_factors(season, seg.dates) for seg in segments}
 
     # ── Windows (never crossing a gap or an establishment boundary) ───────────
-    buckets = {k: {"X": [], "y": [], "naive": [], "ma": [], "snaive": []}
+    # X / y hold the series the LSTM sees, in litres (seasonally adjusted when enabled);
+    # "level" is the window divisor (its mean with window normalisation, else 1).
+    buckets = {k: {"X": [], "origin": [], "y": [], "level": [], "y_liters": [], "factor": [],
+                   "naive": [], "ma": [], "snaive": []}
                for k in ("train", "val", "test")}
     for seg in segments:
-        sv = scale(seg.values)
+        av = adjusted[id(seg)]
+        factors = seasonal_factors(season, seg.dates)
         for i in range(cfg.seq_len, len(seg.values)):
             d = seg.dates[i]
             key = "train" if d < val_start else ("val" if d < test_start else "test")
             b = buckets[key]
-            b["X"].append(sv[i - cfg.seq_len:i])
-            b["y"].append(sv[i])
+            b["X"].append(av[i - cfg.seq_len:i])
+            b["origin"].append(seg.dates[i - 1])
+            b["y"].append(av[i])
+            b["y_liters"].append(seg.values[i])
+            b["factor"].append(factors[i])
             b["naive"].append(seg.values[i - 1])
             b["ma"].append(seg.values[i - cfg.seq_len:i].mean())
             b["snaive"].append(seg.values[i - 13] if i - 13 >= 0 else np.nan)
+    for b in buckets.values():
+        b["X"] = np.asarray(b["X"], dtype=np.float64).reshape(-1, cfg.seq_len)
+        b["y"] = np.asarray(b["y"], dtype=np.float64)
+        b["level"] = window_levels(b["X"]) if cfg.window_normalization else np.ones(len(b["y"]))
+        b["X"] = b["X"] / b["level"][:, None]
+        b["y"] = b["y"] / b["level"]
+        if cfg.window_normalization:
+            b["y"] = np.minimum(b["y"], WINDOW_RATIO_CLIP)
 
     n_train, n_val, n_test = (len(buckets[k]["y"]) for k in ("train", "val", "test"))
     report["samples"] = {"train": n_train, "validation": n_val, "test": n_test}
@@ -399,19 +568,46 @@ def run_training_pipeline(
             f"(train={n_train}, validation={n_val}, test={n_test} windows). Each series "
             f"needs roughly {need}+ consecutive weeks.", report)
 
+    # ── Scaler fitted on training-period values only ───────────────────────────
+    if cfg.window_normalization:
+        # the values the LSTM sees are window ratios: fit on training windows' inputs and targets
+        train_vals = np.concatenate([buckets["train"]["X"].ravel(), buckets["train"]["y"]])
+    else:
+        train_vals = np.concatenate([
+            adjusted[id(seg)][[d < val_start for d in seg.dates]] for seg in segments
+        ])
+    scaler_min = float(train_vals.min())
+    scaler_max = float(train_vals.max())
+    span = (scaler_max - scaler_min) or 1.0
+
+    def scale(x):
+        return (np.asarray(x, dtype=np.float64) - scaler_min) / span
+
+    def unscale(x):
+        return np.asarray(x, dtype=np.float64) * span + scaler_min
+
+    for b in buckets.values():
+        b["X"], b["y"] = scale(b["X"]), scale(b["y"])
+
     def arr(key, part):
         return np.asarray(buckets[key][part], dtype=np.float32)
 
-    X_train, y_train = arr("train", "X")[..., None], arr("train", "y")[..., None]
-    X_val, y_val = arr("val", "X")[..., None], arr("val", "y")[..., None]
-    X_test, y_test = arr("test", "X")[..., None], arr("test", "y")
+    def inputs(key):
+        """(n, T, F) model inputs: scaled volume, plus week-of-year (sin, cos) when enabled."""
+        if cfg.calendar_inputs:
+            return window_inputs(arr(key, "X"), buckets[key]["origin"]).astype(np.float32)
+        return arr(key, "X")[..., None]
+
+    X_train, y_train = inputs("train"), arr("train", "y")[..., None]
+    X_val, y_val = inputs("val"), arr("val", "y")[..., None]
+    X_test, y_test = inputs("test"), arr("test", "y")
 
     # ── Train with early stopping on the validation period ─────────────────────
     _seed_everything(cfg.seed)
     gen = torch.Generator().manual_seed(cfg.seed)
     train_dl = DataLoader(TensorDataset(torch.tensor(X_train), torch.tensor(y_train)),
                           batch_size=cfg.batch_size, shuffle=True, generator=gen)
-    model = build_model(cfg.hidden_size, cfg.num_layers)
+    model = build_model(cfg.hidden_size, cfg.num_layers, cfg.input_size)
     criterion = nn.MSELoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg.learning_rate)
     Xv, yv = torch.tensor(X_val), torch.tensor(y_val)
@@ -452,8 +648,9 @@ def run_training_pipeline(
     model = NumpyLSTM({k: v.numpy() for k, v in best_state.items()})
 
     # ── One-step (1-week-ahead) evaluation on held-out test weeks ──────────────
-    pred_test = unscale(model.predict_next(X_test[..., 0]))
-    true_test = unscale(y_test)
+    pred_test = (unscale(model.predict_next(X_test)) * buckets["test"]["level"]
+                 * np.asarray(buckets["test"]["factor"]))
+    true_test = np.asarray(buckets["test"]["y_liters"], dtype=np.float64)
     pred_test = np.maximum(pred_test, 0.0)
     snaive = np.asarray(buckets["test"]["snaive"], dtype=np.float64)
     sn_mask = np.isfinite(snaive)
@@ -466,7 +663,8 @@ def run_training_pipeline(
     }
 
     # ── Rolling-origin, recursive 13-week backtest ─────────────────────────────
-    multi_step = _rolling_origin_backtest(model, segments, cfg, test_start, scale, unscale)
+    multi_step = _rolling_origin_backtest(model, segments, cfg, test_start, scaler_min, scaler_max, season,
+                                          cfg.window_normalization)
 
     metrics = {
         "units": {
@@ -495,9 +693,18 @@ def run_training_pipeline(
     _assert_finite_metrics(metrics)
 
     hyperparams = cfg.as_dict()
-    hyperparams.update({"architecture": "LSTM(1→64, 2 layers) + Linear(64→1)",
+    hyperparams.update({"architecture": f"LSTM({cfg.input_size}→{cfg.hidden_size}, {cfg.num_layers} layers)"
+                                        f" + Linear({cfg.hidden_size}→1)",
+                        "input_features": ["wco_liters_scaled"]
+                        + (list(CALENDAR_FEATURES) if cfg.calendar_inputs else []),
                         "loss": "MSE", "optimizer": "Adam", "scaler": "min-max (train period)",
-                        "weights_format": "npz-v1", "inference": "NumPy forward pass"})
+                        "weights_format": "npz-v1", "inference": "NumPy forward pass",
+                        # Inference reads the index from here; absent/None = no adjustment.
+                        "seasonal_adjustment": season is not None,
+                        "seasonal_index": season,
+                        "window_normalization": cfg.window_normalization})
+    if cfg.window_normalization:
+        hyperparams["scaler"] = "min-max of window-mean ratios (train period)"
     eligible_ids = {s.establishment_id for s in segments}
     return TrainingResult(
         state_dict=best_state,
@@ -517,12 +724,14 @@ def run_training_pipeline(
     )
 
 
-def _rolling_origin_backtest(model, segments, cfg, test_start, scale, unscale) -> dict:
+def _rolling_origin_backtest(model, segments, cfg, test_start, scaler_min, scaler_max,
+                             season=None, window_normalization=False) -> dict:
     """Recursive H-step forecasts from every origin whose targets are all held out.
 
     Origin = the last observed week before the forecast. For each series and
     each origin j with dates[j+1] >= test_start and j+H within the run, the
-    model forecasts H weeks recursively from the 12 weeks ending at j.
+    model forecasts H weeks recursively from the 12 weeks ending at j, through
+    forecast_liters (the same function the API uses).
     """
     H, L = cfg.horizon, cfg.seq_len
     windows, actual, naive, snaive, ma, origin_dates = [], [], [], [], [], []
@@ -531,7 +740,7 @@ def _rolling_origin_backtest(model, segments, cfg, test_start, scale, unscale) -
         for j in range(L - 1, len(v) - H):
             if seg.dates[j + 1] < test_start:
                 continue
-            windows.append(scale(v[j - L + 1:j + 1]))
+            windows.append(v[j - L + 1:j + 1])
             actual.append(v[j + 1:j + 1 + H])
             naive.append(np.repeat(v[j], H))
             ma.append(np.repeat(v[j - L + 1:j + 1].mean(), H))
@@ -542,7 +751,8 @@ def _rolling_origin_backtest(model, segments, cfg, test_start, scale, unscale) -
     if not windows:
         return {"description": "not enough held-out weeks for a full horizon", "origins": 0}
 
-    pred = np.maximum(unscale(recursive_forecast(model, np.asarray(windows), H)), 0.0)
+    pred = forecast_liters(model, np.asarray(windows), origin_dates, H, scaler_min, scaler_max, season,
+                           window_normalization)
     actual = np.asarray(actual)
     naive, ma, snaive = np.asarray(naive), np.asarray(ma), np.asarray(snaive)
     sn_mask = np.isfinite(snaive)

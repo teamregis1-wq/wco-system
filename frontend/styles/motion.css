@@ -1,0 +1,253 @@
+/* ═══ ATLAS motion ═════════════════════════════════════════════════════════════════════════════════
+   Motion explains state, place and cause; it never decorates. Loaded last (app/(workspace)/layout.tsx).
+
+   Thesis
+     Focal moment  the living map: when the data changes, the establishments settle in from the centre of
+                   the view outward and re-colour in place; a planned route draws itself from the depot,
+                   stop by stop, then keeps a slow flow along the road to show the direction of travel.
+                   (lib/map/living-map.ts, components/workspace/RouteLayers.tsx)
+     Continuity    panels arrive from the edge they belong to; popovers open from their trigger; the
+                   summary sheet rises from its tab; a figure, meter or column that CHANGES settles in or
+                   resizes from its old value (components/ui/SettleValue.tsx, Sheet.tsx). Nothing replays
+                   on first show or when a panel re-opens.
+     Feedback      buttons and chips give under the press (100–150 ms); hover answers with edge and shadow.
+     Budget        transform, opacity and clip-path, with one named exception: the route draw and its flow
+                   animate stroke-dashoffset on one SVG path. The marker sweep, morph and exits run only on a
+                   data change; during pan / zoom newly shown markers get a 220 ms opacity fade and nothing
+                   else. Capped by markers in view, one layout read per batch.
+
+     Play          (added on request: the workspace should feel lively under the hand) controls lift on hover and
+                   sink on press, a ripple spreads from the press point, icons act out their verb (× turns, download
+                   dips, refresh spins), the tab underline and toggle thumb glide to the new choice, a choice that
+                   turns on pops once, and lists and figure tiles rise in one after another. All of it is transform
+                   and opacity, springs settle in under 450 ms, and none of it runs under reduced motion.
+
+   Timing: 120 ms feedback · 200 ms state · 300–360 ms panels · 900–1800 ms the route draw (by length).
+   Easing: exponential ease-out for arrivals; exits are shorter and ease in.
+   Reduced motion: no movement; colour and opacity still change (short fades, markers included), and loading
+   indicators keep pulsing (opacity) so a load in progress still reads as one. */
+
+:root {
+  --m-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --m-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --m-fast: 120ms;
+  --m-base: 200ms;
+  --m-panel: 320ms;
+}
+
+/* ── Feedback: controls give under the press ───────────────────────────────────────────────────── */
+.atlas :is(.atlas-btn, .atlas-chip, .seg__btn, .ws-cmd__chip, .ws-mapdock__pill button, .isheet__toggle, .ws-dock__item, .lc) {
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: var(--m-base), var(--m-base), var(--m-base), var(--m-base), var(--m-base), var(--m-fast);
+  transition-timing-function: var(--m-out);
+}
+.atlas :is(.atlas-btn, .atlas-chip, .seg__btn, .ws-cmd__chip, .ws-mapdock__pill button, .isheet__toggle):active:not(:disabled) { transform: scale(0.97); }
+.atlas .lc:active { transform: scale(0.995); }
+.stat-grid > .stat--link:has(> .stat__hit:active) { transform: scale(0.985); transition: transform var(--m-fast) var(--m-out); }
+/* Rows in menus, result lists and option groups answer the pointer at feedback speed (no movement). */
+.atlas :is(.ws-menu__item, .place-results button, .ws-results__row, .ws-option, .ws-legend-row) { transition: background-color var(--m-fast) var(--m-out), color var(--m-fast) var(--m-out), border-color var(--m-fast) var(--m-out), box-shadow var(--m-fast) var(--m-out); }
+
+/* ── Continuity: panels arrive from their edge ─────────────────────────────────────────────────── */
+@keyframes m-from-left  { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes m-from-right { from { opacity: 0; transform: translateX(14px); } }
+@keyframes m-settle     { from { opacity: 0; transform: scale(0.985); } }
+@keyframes m-pop        { from { opacity: 0; transform: translateY(4px) scale(0.98); } }
+@keyframes m-rise       { from { opacity: 0; transform: translateY(6px); } }
+@keyframes m-fade       { from { opacity: 0; } }
+
+/* Document panels sit on the left: they slide in from it. Full documents settle in place. */
+.ws-doc { animation: m-from-left var(--m-panel) var(--m-out) backwards; }
+.ws-doc[data-mode="full"] { animation-name: m-settle; }
+.ws-doc-dim { animation: m-fade var(--m-panel) var(--m-out) backwards; }
+/* Floating panels come from the side they are docked to. */
+.atlas-panel { animation: m-from-right var(--m-panel) var(--m-out) backwards; }
+.atlas-panel[data-anchor="left"] { animation-name: m-from-left; }
+.atlas-panel[data-dragging="true"] { animation: none; }
+/* Dialogs settle; their backdrop fades. */
+.ws-dialog { animation: m-pop 240ms var(--m-out) backwards; }
+.ws-dialog-backdrop { animation: m-fade var(--m-base) var(--m-out) backwards; }
+/* Popovers and menus open from their trigger. */
+.ws-pop, .ws-menu, .infotip__pop, .ws-mapdock__pop, .ws-results { animation: m-pop 180ms var(--m-out) backwards; transform-origin: top left; }
+.ws-mapdock__pop { transform-origin: bottom right; }
+
+/* The summary sheet rises out of its tab when it unfolds (and when the module opens). */
+@keyframes m-sheet-in { from { opacity: 0; clip-path: inset(36% 0 0 0 round 16px); transform: translateY(10px); } to { clip-path: inset(0 0 0 0 round 16px); } }
+.isheet:not([data-folded]) > .isheet__body { animation: m-sheet-in 360ms var(--m-out) backwards; }
+.isheet__chev { transition: transform 260ms var(--m-out); }
+
+/* A key figure, meter or column that changes (filter, week, target) settles in or resizes from its old value;
+   the animation itself runs from JS on a real change (SettleValue.tsx, Sheet.tsx useResizeFrom). These set
+   only the geometry it needs. */
+.stat__value > .atlas-mono { display: inline-block; }
+.sv-meter > span { transform-origin: left center; }
+.sv-cols > span { transform-origin: bottom; }
+
+/* Empty states: the drop settles onto the map once (its shadow firms up under it). */
+@keyframes m-drop { from { opacity: 0; transform: translateY(-9px); } }
+@keyframes m-shadow { from { opacity: 0; transform: scaleX(0.4); } }
+.atlas-state__drop { transform-box: fill-box; transform-origin: 50% 100%; animation: m-drop 620ms var(--m-out) 80ms backwards; }
+.atlas-state__shadow { transform-box: fill-box; transform-origin: 50% 50%; animation: m-shadow 620ms var(--m-out) 80ms backwards; }
+
+/* ── The living map ────────────────────────────────────────────────────────────────────────────── */
+/* Leaving establishments (a ghost copy of the marker) shrink and fade; set by lib/map/living-map.ts. */
+.lm-ghost { pointer-events: none !important; }
+
+/* Route draw: the road line is drawn from the depot to the last stop (stroke-dashoffset, set in JS) and
+   each stop pops in as the line reaches it (RouteLayers.tsx). Then a dotted flow runs along the road in the
+   direction of travel: only once the draw is done, paused while the map is dragged or zoomed, and for five
+   passes (8 s) before it rests as a still dotted line (the numbered stops keep the order readable). A new
+   route turns it off and on again, so it runs again for every new route. */
+.lm-route-flow { stroke-dasharray: 1 16; stroke-linecap: round; opacity: 0; transition: opacity 400ms var(--m-out); }
+.lm-route-flow[data-on="true"] { opacity: 1; animation: lm-flow 1.6s linear 5; }
+.leaflet-dragging .lm-route-flow, .leaflet-zoom-anim .lm-route-flow { animation-play-state: paused; }
+@keyframes lm-flow { to { stroke-dashoffset: -34; } }
+
+/* Phones: panels are bottom sheets, so they rise from the bottom edge. */
+@media (max-width: 767px) {
+  .ws-doc, .ws-doc[data-mode="full"], .atlas-panel, .atlas-panel[data-anchor="left"] { animation-name: m-rise; }
+}
+
+/* ── Reduced motion: nothing moves, colour and opacity still answer ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ws-doc, .ws-doc[data-mode="full"], .atlas-panel, .atlas-panel[data-anchor="left"], .ws-dialog,
+  .ws-pop, .ws-menu, .infotip__pop, .ws-mapdock__pop, .ws-results { animation: m-fade 140ms linear backwards; }
+  .isheet:not([data-folded]) > .isheet__body { animation: m-fade 140ms linear backwards; }
+  .atlas-state__drop, .atlas-state__shadow { animation: m-fade 140ms linear backwards; }
+  .lm-route-flow, .lm-route-flow[data-on="true"] { animation: none; stroke-dasharray: none; opacity: 0 !important; }
+  .atlas :is(.atlas-btn, .atlas-chip, .seg__btn, .ws-cmd__chip, .ws-mapdock__pill button, .isheet__toggle, .lc):active:not(:disabled),
+  .stat-grid > .stat--link:has(> .stat__hit:active) { transform: none; }
+}
+
+/* Print: everything at rest. */
+@media print {
+  .atlas *, .atlas *::before, .atlas *::after { animation: none !important; transition: none !important; }
+  .lm-route-flow { display: none; }
+}
+
+/* ══ Play: hover, press and selection motion across the workspace ════════════════════════════════════
+   Structure (always on): the tab underline and the segmented thumb are drawn from the selected option's box
+   (components/ui/slide-indicator.ts). Movement (no-preference only): everything below the media query. */
+:root {
+  --fx-spring: cubic-bezier(0.34, 1.56, 0.64, 1);   /* icons and pops: a small overshoot */
+  --fx-lift: cubic-bezier(0.3, 1.35, 0.5, 1);        /* lifts and slides: a softer settle */
+}
+
+/* Tab strip: one underline for the strip, placed under the selected tab. */
+.atlas-tabs { position: relative; }
+.atlas-tabs[data-slide] > .atlas-tab[aria-selected="true"]::after { opacity: 0; }
+.atlas-tabs[data-slide]::before {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; pointer-events: none; z-index: 1;
+  width: calc(var(--ind-w, 0px) - 16px); transform: translateX(calc(var(--ind-x, 0px) + 8px));
+  border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--atlas-grove-500), var(--atlas-emerald));
+}
+/* Segmented control: the raised white segment is a thumb under the buttons. */
+.seg { position: relative; isolation: isolate; }
+.seg[data-slide]::before {
+  content: ""; position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
+  width: var(--ind-w, 0px); height: var(--ind-h, 0px); transform: translate(var(--ind-x, 0px), var(--ind-y, 0px));
+  border-radius: var(--ds-radius-xs, 6px); background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(18, 61, 50, 0.12), 0 0 0 1px rgba(24, 121, 78, 0.18), 0 4px 10px -6px rgba(18, 61, 50, 0.35);
+}
+.seg[data-slide] > .seg__btn { position: relative; z-index: 1; }
+.seg[data-slide] > .seg__btn[aria-checked="true"] { background: transparent; box-shadow: none; }
+
+/* Click ripple (components/ui/MotionFx.tsx): a disc of the control's text colour spreads from the press point. */
+.fx-ripple { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 2; }
+.fx-ripple > i {
+  position: absolute; border-radius: 50%; background: currentColor; opacity: 0.2; pointer-events: none;
+  transform: translate(-50%, -50%) scale(0); animation: fx-ripple 540ms var(--m-out) forwards;
+}
+@keyframes fx-ripple { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+
+@keyframes fx-pop    { 0% { transform: scale(0.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes fx-bounce { 0% { transform: translateY(0); } 35% { transform: translateY(-4px) scale(1.08); } 70% { transform: translateY(1px); } 100% { transform: none; } }
+@keyframes fx-rise   { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fx-toast  { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Indicators glide to the new choice. */
+  .atlas-tabs[data-slide]::before { transition: transform 380ms var(--fx-lift), width 380ms var(--fx-lift); }
+  .seg[data-slide]::before { transition: transform 340ms var(--fx-lift), width 340ms var(--fx-lift), height 340ms var(--fx-lift); }
+
+  /* Buttons and chips lift on hover and sink under the press. */
+  .atlas :is(.atlas-btn, .atlas-chip, .ws-cmd__chip, .type-card, .ws-option) {
+    transition-property: background-color, background, border-color, color, box-shadow, opacity, transform;
+    transition-duration: var(--m-base), var(--m-base), var(--m-base), var(--m-base), var(--m-base), var(--m-base), 260ms;
+    transition-timing-function: var(--m-out), var(--m-out), var(--m-out), var(--m-out), var(--m-out), var(--m-out), var(--fx-lift);
+  }
+  .atlas .atlas-btn:not(.atlas-btn--ghost):not([role="radio"]):hover:not(:disabled) { transform: translateY(-1.5px); }
+  .atlas .atlas-btn:not(.atlas-btn--ghost):not(.atlas-btn--primary):not([role="radio"]):hover:not(:disabled) { box-shadow: 0 6px 14px -8px rgba(18, 61, 50, 0.45); }
+  .atlas :is(.atlas-chip, .ws-cmd__chip):hover:not(:disabled) { transform: translateY(-1px); }
+  .atlas :is(.type-card, .ws-option):hover:not([aria-checked="true"]) { transform: translateY(-2px); box-shadow: 0 10px 20px -14px rgba(18, 61, 50, 0.5); }
+  .atlas :is(.atlas-btn, .atlas-chip, .ws-cmd__chip, .type-card, .ws-option):active:not(:disabled) { transform: translateY(0) scale(0.96); transition-duration: 80ms; }
+  /* (the lifted button's press needs the hover rule's weight to win) */
+  .atlas .atlas-btn:not(.atlas-btn--ghost):not([role="radio"]):hover:active:not(:disabled) { transform: translateY(0) scale(0.96); transition-duration: 80ms; }
+
+  /* Cards and figure tiles that open something float up under the pointer. */
+  .atlas .lc { transition-property: background-color, border-color, box-shadow, transform; transition-duration: var(--m-base), var(--m-base), var(--m-base), 280ms; transition-timing-function: var(--m-out), var(--m-out), var(--m-out), var(--fx-lift); }
+  .atlas .lc:hover { transform: translateY(-2px); }
+  .atlas .lc:active { transform: translateY(0) scale(0.99); transition-duration: 80ms; }
+  .stat-grid > .stat--link { transition: transform 280ms var(--fx-lift), box-shadow var(--m-base) var(--m-out), border-color var(--m-base) var(--m-out); }
+  .stat-grid > .stat--link:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -18px rgba(18, 61, 50, 0.55); }
+  .stat-grid > .stat--link:has(> .stat__hit:active) { transform: translateY(0) scale(0.985); transition-duration: 80ms; }
+
+  /* Map tiles and Explorer tools. */
+  .ws-mapdock__tile, .ws-tool { transition: transform 260ms var(--fx-lift), background-color var(--m-base) var(--m-out), color var(--m-base) var(--m-out), box-shadow var(--m-base) var(--m-out); }
+  .ws-mapdock__tile:hover, .ws-tool:hover { transform: translateY(-2px); }
+  .ws-mapdock__tile:active, .ws-tool:active { transform: scale(0.94); transition-duration: 80ms; }
+
+  /* Navigation: the icon leans toward the pointer; the module you open bounces once when it becomes current. */
+  .ws-dock__item > svg { transition: transform 320ms var(--fx-spring); }
+  .ws-dock__item:hover > svg { transform: scale(1.14); }
+  .ws-dock__item:active > svg { transform: scale(0.9); transition-duration: 80ms; }
+  .ws-dock__item[aria-current="page"] > svg { animation: fx-bounce 520ms var(--fx-lift); }
+
+  /* Icons act out their verb when their control is hovered. */
+  .atlas svg.lucide { transition: transform 320ms var(--fx-spring); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > svg.lucide:not(.adv__chev, .isheet__chev) { transform: scale(1.08); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-x, svg.lucide-plus) { transform: rotate(90deg); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-refresh-cw, svg.lucide-rotate-cw, svg.lucide-refresh-ccw-dot, svg.lucide-repeat) { transform: rotate(180deg); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-refresh-ccw, svg.lucide-rotate-ccw, svg.lucide-undo-2) { transform: rotate(-180deg); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-settings, svg.lucide-settings-2, svg.lucide-cog) { transform: rotate(60deg); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-download, svg.lucide-file-down, svg.lucide-arrow-down-to-line, svg.lucide-chevron-down) { transform: translateY(2px); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-upload, svg.lucide-file-up, svg.lucide-arrow-up-from-line, svg.lucide-chevron-up) { transform: translateY(-2px); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-chevron-right, svg.lucide-chevrons-right, svg.lucide-arrow-right, svg.lucide-external-link, svg.lucide-log-out) { transform: translateX(2px); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-chevron-left, svg.lucide-chevrons-left, svg.lucide-arrow-left) { transform: translateX(-2px); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-search) { transform: scale(1.12) rotate(-10deg); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-star) { transform: rotate(72deg) scale(1.15); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-map-pin, svg.lucide-navigation, svg.lucide-navigation-2, svg.lucide-layers, svg.lucide-route) { transform: translateY(-2px); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-crosshair, svg.lucide-locate, svg.lucide-locate-fixed, svg.lucide-help-circle, svg.lucide-circle-help) { transform: rotate(20deg) scale(1.08); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-trash-2, svg.lucide-trash, svg.lucide-pencil, svg.lucide-pen) { transform: rotate(-12deg); }
+  .atlas :is(button, a, [role="button"], [role="menuitem"]):hover:not(:disabled) > :not(.adv__chev, .isheet__chev):is(svg.lucide-copy, svg.lucide-link-2, svg.lucide-link, svg.lucide-printer, svg.lucide-file-text) { transform: translateY(-1px) scale(1.1); }
+
+  /* A choice that turns on pops once (chips, toggles built from buttons, checkboxes, the chosen tool). */
+  .atlas-chip[aria-pressed="true"], .atlas-chip--selected,
+  [role="radiogroup"] > .atlas-btn[role="radio"][aria-checked="true"],
+  .ws-tool[aria-pressed="true"], .type-card[aria-checked="true"], .ws-option[aria-checked="true"],
+  .atlas input[type="checkbox"]:checked, .atlas input[type="radio"]:checked { animation: fx-pop 320ms var(--fx-spring); }
+  .seg__btn[aria-checked="true"] { animation: fx-pop 320ms var(--fx-spring); }
+  .ws-menu__check > svg { animation: fx-pop 300ms var(--fx-spring); }
+  /* The selected establishment on the map pops as it is chosen. */
+  .fm-disc[data-state="selected"] { animation: fx-pop 380ms var(--fx-spring); }
+
+  /* Lists and figure tiles rise in one after another when they appear (new items too, not re-renders). */
+  .stat-grid > .stat, .lc-list > *, .help__defs > div, .ws-menu > .ws-menu__item, .ws-results > li { animation: fx-rise 420ms var(--m-out) backwards; }
+  :is(.stat-grid > .stat, .lc-list > *, .help__defs > div, .ws-menu > .ws-menu__item, .ws-results > li):nth-child(2) { animation-delay: 35ms; }
+  :is(.stat-grid > .stat, .lc-list > *, .help__defs > div, .ws-menu > .ws-menu__item, .ws-results > li):nth-child(3) { animation-delay: 70ms; }
+  :is(.stat-grid > .stat, .lc-list > *, .help__defs > div, .ws-menu > .ws-menu__item, .ws-results > li):nth-child(4) { animation-delay: 105ms; }
+  :is(.stat-grid > .stat, .lc-list > *, .help__defs > div, .ws-menu > .ws-menu__item, .ws-results > li):nth-child(5) { animation-delay: 140ms; }
+  :is(.stat-grid > .stat, .lc-list > *, .help__defs > div, .ws-menu > .ws-menu__item, .ws-results > li):nth-child(6) { animation-delay: 175ms; }
+  :is(.stat-grid > .stat, .lc-list > *, .help__defs > div, .ws-menu > .ws-menu__item, .ws-results > li):nth-child(7) { animation-delay: 210ms; }
+  :is(.stat-grid > .stat, .lc-list > *, .help__defs > div, .ws-menu > .ws-menu__item, .ws-results > li):nth-child(n+8) { animation-delay: 240ms; }
+
+  /* Toasts spring in from below. */
+  .atlas-toast:not([data-leaving]) { animation: fx-toast 380ms var(--fx-lift); }
+
+  /* Scrolling inside panels glides (keyboard paging, jump links, scroll-into-view). */
+  .ws-doc__body, .atlas-panel__body, .drawer__body, .ws-results, .atlas-table-wrap { scroll-behavior: smooth; }
+}
+
+/* Reduced motion: indicators move instantly, nothing pops, lifts or rises; the ripple never starts (MotionFx). */
+@media (prefers-reduced-motion: reduce) {
+  .fx-ripple { display: none; }
+}

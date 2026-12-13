@@ -1,0 +1,459 @@
+/* ═══ ATLAS design system: one visual language for every module ══════════════════
+   Direction: environmental intelligence × geospatial analytics. App-shell layout, dense
+   (8–32 px spacing), crisp green-tinted hairlines, restrained depth, the ATLAS green
+   identity with the amber accent for what matters most (lib/ui/tokens.ts `palette`).
+
+   Layers, top to bottom:
+     1. Tokens        spacing, radii, control heights, borders, surfaces, shadows, motion, type
+     2. Panels        document panels, floating panels, dialogs, drawers, legacy modals
+     3. Structure     page headers, section titles, group boxes, key–value rows, toolbars
+     4. Controls      inputs, selects, buttons, toggles (segmented), chips, tabs, filters
+     5. Content       list cards, menus and popovers, empty / loading / error states
+   Every rule styles an existing shared class, so all modules change together and no
+   behaviour, data or markup changes. Loaded last; print styles are untouched. */
+
+/* ── 1. Tokens ─────────────────────────────────────────────────────────────── */
+:root {
+  --ds-space-1: 4px;  --ds-space-2: 8px;  --ds-space-3: 12px; --ds-space-4: 16px;
+  --ds-space-5: 20px; --ds-space-6: 24px; --ds-space-8: 32px;
+  --ds-radius-xs: 6px; --ds-radius-sm: 8px; --ds-radius-md: 12px; --ds-radius-lg: 16px;
+  --ds-control-h: 34px; --ds-control-h-sm: 30px;
+  --ds-border: rgba(24, 121, 78, 0.14);          /* hairlines: panels, sections, cards */
+  --ds-border-soft: rgba(24, 121, 78, 0.09);     /* dividers inside a section */
+  --ds-border-control: rgba(18, 61, 50, 0.22);   /* inputs, selects, secondary buttons */
+  --ds-border-hover: rgba(24, 121, 78, 0.45);
+  --ds-ring: 0 0 0 3px rgba(57, 169, 107, 0.24);
+  --ds-surface-panel: linear-gradient(172deg, #FFFFFF 0%, #F5FAF7 100%);   /* opaque: a panel over a panel never ghosts */
+  --ds-surface-head: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 247, 242, 0.92) 100%);
+  --ds-surface-section: linear-gradient(170deg, rgba(255, 255, 255, 0.78) 0%, rgba(238, 247, 241, 0.72) 100%);
+  --ds-surface-card: linear-gradient(170deg, #FFFFFF 0%, #F7FBF8 100%);
+  --ds-surface-track: rgba(18, 61, 50, 0.05);
+  --ds-shadow-1: 0 1px 2px rgba(18, 61, 50, 0.06);
+  --ds-shadow-2: 0 1px 2px rgba(18, 61, 50, 0.06), 0 8px 20px -12px rgba(18, 61, 50, 0.3);
+  --ds-shadow-3: 0 2px 6px rgba(18, 61, 50, 0.07), 0 22px 48px -20px rgba(18, 61, 50, 0.42);
+  --ds-dur: 180ms; --ds-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Two heading levels and one label role: page / panel title, section heading, then 12 px uppercase labels. */
+  --ds-fs-page: 20px; --ds-fs-title: 17px; --ds-fs-section: 14px; --ds-fs-label: 12px; --ds-fs-body: 13px; --ds-fs-meta: 12px;
+}
+
+/* ── 2. Panels ─────────────────────────────────────────────────────────────── */
+.ws-doc, .atlas-panel, .ws-dialog, .drawer {
+  border-radius: var(--ds-radius-lg); border: 1px solid var(--ds-border); box-shadow: var(--ds-shadow-3);
+}
+.ws-doc, .atlas-panel, .drawer { background: var(--ds-surface-panel); }
+.ws-dialog { background: var(--ds-surface-card); }
+
+/* Panel headers: one band, one title style, one eyebrow style. */
+.ws-doc__head, .atlas-panel__head, .ws-dialog__head, .drawer__head {
+  background: var(--ds-surface-head); border-bottom: 1px solid var(--ds-border);
+}
+.ws-doc__head { padding: 14px 18px 12px; gap: var(--ds-space-3); }
+.ws-doc__head .t-label { color: var(--atlas-emerald); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+.ws-doc__head .t-title { font-size: var(--ds-fs-title); font-weight: 700; color: var(--atlas-forest); letter-spacing: -0.01em; margin-top: 2px; }
+.ws-doc__head .t-meta { margin-top: 2px; }
+.ws-dialog__head, .drawer__head { padding: 16px 18px 14px; }
+.ws-dialog__head .atlas-h2, .drawer__head .atlas-h2 { font-size: var(--ds-fs-title); font-weight: 700; color: var(--atlas-forest); letter-spacing: -0.01em; }
+.ws-dialog__body { padding: 18px; gap: var(--ds-space-4); }
+.drawer__body { padding: 18px; gap: var(--ds-space-5); }
+.drawer__foot { padding: 12px 18px; border-top: 1px solid var(--ds-border); background: var(--ds-surface-head); }
+.atlas-panel__head { height: 46px; padding: 0 8px 0 16px; }
+.atlas-panel__title { font-size: 15px; font-weight: 700; color: var(--atlas-forest); letter-spacing: -0.01em; }
+.atlas-panel__sub { color: var(--atlas-ink-soft); font-weight: 500; }
+.ws-dialog-backdrop { background: rgba(12, 42, 34, 0.38); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+
+/* Legacy record / quality dialogs: the same panel treatment. */
+.wco-modal { border-radius: var(--ds-radius-lg) !important; border: 1px solid var(--ds-border) !important;
+  box-shadow: var(--ds-shadow-3) !important; background: var(--ds-surface-card) !important; }
+.wco-modal h2 { color: var(--atlas-forest) !important; letter-spacing: -0.01em; }
+
+/* ── 3. Structure ──────────────────────────────────────────────────────────── */
+/* Page header inside a module: title, context, actions on one baseline. */
+.pg-head { gap: var(--ds-space-3); }
+.pg-head .atlas-h2 { font-size: var(--ds-fs-page); font-weight: 700; color: var(--atlas-forest); letter-spacing: -0.015em; line-height: 1.2; }
+.pg-head__ctx { font-size: var(--ds-fs-meta); color: var(--atlas-ink-soft); }
+.pg-head__actions { gap: var(--ds-space-2); }
+.act-group { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Rhythm between sections. */
+.grps { gap: var(--ds-space-5); }
+.grp { gap: var(--ds-space-2); }
+.ws-section { padding: 18px 20px; gap: var(--ds-space-3); border-bottom-color: var(--ds-border); }
+
+/* Section headings: one style everywhere (group labels, section labels, table titles). Sentence case at 14 px,
+   so a heading never reads like the 12 px uppercase field and column labels under it. */
+.grp__label, h2.atlas-label, h3.atlas-label, .ws-section > .atlas-label, .ws-section__head .atlas-label {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0;
+  font-size: var(--ds-fs-section); font-weight: 650; letter-spacing: -0.005em; line-height: 1.3; text-transform: none; color: var(--atlas-forest);
+}
+.grp__head { min-height: 24px; }
+/* A group label that is a row (title + chips + actions): the title inside it takes the heading style. */
+.grp__label :is(h2.t-label, h3.t-label) {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0;
+  font-size: var(--ds-fs-section); font-weight: 650; letter-spacing: -0.005em; line-height: 1.3; text-transform: none; color: var(--atlas-forest);
+}
+/* Chart cards side by side: equal header heights, so the chart boxes start on one line; titles share a top
+   line too (a one-line title sits level with a neighbour that wraps to two). */
+.ws-charts > .grp > .grp__label { min-height: 44px; align-items: flex-start; }
+/* Major headings that group several sections (Analytics "Composition", "Over time"). */
+.an-sec__title {
+  display: flex; align-items: center; gap: 12px; margin: 0;
+  font-size: var(--ds-fs-title); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; text-transform: none; color: var(--atlas-forest);
+}
+.an-sec__title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--ds-border), transparent); }
+.an-sec + .an-sec { border-top: 0; padding-top: 8px; }
+
+/* Group boxes: one section surface; a box inside a section becomes a plain white card. */
+.box, .gbox { border-radius: var(--ds-radius-md); border: 1px solid var(--ds-border); background: var(--ds-surface-section); padding: 14px 16px; }
+.gbox.s-raised, .gbox.s-tint, .gbox.s-flat { border-color: var(--ds-border); }
+.gbox.s-raised { background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-50) 100%); }
+.gbox.s-flat { background: #FFFFFF; }
+:is(.box, .gbox) :is(.box, .gbox) { background: #FFFFFF; border-color: var(--ds-border-soft); box-shadow: none; }
+.kv.box, .kv.gbox { padding-top: 0; padding-bottom: 0; }
+.grp--flush > .gbox { padding: 0; }
+
+/* Key–value rows: 36 px rows, soft dividers, muted label, firm value. */
+.kv > dt, .kv > dd { min-height: 36px; }
+.kv > dt:not(:first-of-type), .kv > dt:not(:first-of-type) + dd { border-top-color: var(--ds-border-soft); }
+.kv > dt { color: var(--atlas-ink-soft); }
+.kv > dd { color: var(--atlas-ink); }
+
+/* Toolbars and filter containers. */
+.ws-toolbar { padding: 10px 18px; gap: var(--ds-space-2); border-bottom-color: var(--ds-border); }
+.fc { border-radius: var(--ds-radius-md); border: 1px solid var(--ds-border); background: var(--ds-surface-section); padding: 14px 16px; gap: var(--ds-space-3); }
+.fc__row { gap: var(--ds-space-3) var(--ds-space-4); }
+.fc__active { border-top-color: var(--ds-border-soft); }
+.fc__chip { border-radius: 999px; }
+
+/* Field labels: one small-caps style for every form and filter field. */
+.ff { gap: 6px; }
+.ff__label, .fld__label {
+  font-size: var(--ds-fs-label); font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--atlas-ink-soft);
+}
+/* Hints inside a label ("optional", "search, or click a marker") stay in normal case. */
+:is(.ff__label, .fld__label) :is(.t-meta, .atlas-soft) { text-transform: none; letter-spacing: 0; font-weight: 450; font-size: 12px; color: var(--atlas-ink-soft); margin-left: 4px; }
+.fld { gap: 6px; }
+.fld-grid { gap: var(--ds-space-3) var(--ds-space-4); }
+
+/* ── 4. Controls ───────────────────────────────────────────────────────────── */
+/* Text inputs and selects: one height, one border, one focus ring. */
+.ws-input, .ws-select,
+:is(.ws-doc, .atlas-panel, .drawer, .ws-dialog, .ws-strip, .isheet) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select) {
+  height: var(--ds-control-h); border-radius: var(--ds-radius-sm); border: 1px solid var(--ds-border-control);
+  background-color: #FFFFFF; color: var(--atlas-ink); font-size: var(--ds-fs-body);
+  transition: border-color var(--ds-dur) var(--ds-ease), box-shadow var(--ds-dur) var(--ds-ease);
+}
+:is(.ws-doc, .atlas-panel, .drawer, .ws-dialog) textarea {
+  border-radius: var(--ds-radius-sm); border: 1px solid var(--ds-border-control); background-color: #FFFFFF;
+  transition: border-color var(--ds-dur) var(--ds-ease), box-shadow var(--ds-dur) var(--ds-ease);
+}
+.ws-input:hover, .ws-select:hover,
+:is(.ws-doc, .atlas-panel, .drawer, .ws-dialog) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea):hover:not(:disabled):not(:focus) {
+  border-color: var(--ds-border-hover);
+}
+.ws-input:focus, .ws-select:focus,
+:is(.ws-doc, .atlas-panel, .drawer, .ws-dialog) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea):focus {
+  outline: none; border-color: var(--atlas-emerald); box-shadow: var(--ds-ring);
+}
+:is(.ws-doc, .atlas-panel, .drawer, .ws-dialog) :is(input, select, textarea):disabled { background-color: rgba(18, 61, 50, 0.04); color: var(--atlas-ink-soft); cursor: not-allowed; }
+:is(.ws-doc, .atlas-panel, .drawer, .ws-dialog) input::placeholder, :is(.ws-doc, .atlas-panel, .drawer, .ws-dialog) textarea::placeholder { color: #6B7A72; }   /* 4.6:1 on white */
+/* Inputs with a unit or icon: the wrapper is the control. */
+.input-suffix { height: var(--ds-control-h); border-radius: var(--ds-radius-sm); border-color: var(--ds-border-control); }
+.input-suffix > input { height: calc(var(--ds-control-h) - 2px) !important; border: 0 !important; box-shadow: none !important; }
+.input-suffix:focus-within { outline: none; border-color: var(--atlas-emerald); box-shadow: var(--ds-ring); }
+/* Legacy dialogs (inline-styled fields): the same control look. */
+.wco-modal :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select) {
+  min-height: var(--ds-control-h); border-radius: var(--ds-radius-sm) !important; border-color: var(--ds-border-control) !important;
+}
+.wco-modal :is(input, select, textarea):focus { border-color: var(--atlas-emerald) !important; box-shadow: var(--ds-ring); outline: none; }
+
+/* Buttons: two sizes, one radius; primary green, secondary soft, ghost quiet, danger clay. */
+.atlas-btn {
+  height: var(--ds-control-h); padding: 0 14px; border-radius: var(--ds-radius-sm); font-weight: 600; gap: 7px;
+  transition: background var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease),
+              box-shadow var(--ds-dur) var(--ds-ease), color var(--ds-dur) var(--ds-ease), transform var(--ds-dur) var(--ds-ease);
+}
+.atlas-btn--sm { height: var(--ds-control-h-sm); padding: 0 11px; }
+.atlas-btn--icon { width: var(--ds-control-h); padding: 0; }
+.atlas-btn--icon.atlas-btn--sm { width: var(--ds-control-h-sm); }
+.atlas-btn:where(:not(.atlas-btn--primary, .atlas-btn--ghost, .atlas-btn--danger)) { border-color: var(--ds-border-control); color: var(--atlas-forest); }
+.atlas-btn:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 2px; }
+.atlas-btn:disabled { opacity: 0.45; box-shadow: none; }
+.atlas-btn--ghost { color: var(--atlas-ink-soft); }
+.atlas-btn--danger { border-color: rgba(168, 66, 58, 0.45); color: var(--atlas-danger); background: #FFFFFF; }
+.atlas-btn--danger:hover:not(:disabled) { border-color: var(--atlas-danger); }
+.atlas-btn[aria-pressed="true"]:where(:not(.atlas-btn--primary)) { background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-100) 100%); border-color: var(--atlas-emerald); color: var(--atlas-forest); }
+/* Legacy dialog buttons: same radius and height. */
+.wco-modal button:not([role="tab"]) { border-radius: var(--ds-radius-sm) !important; min-height: var(--ds-control-h-sm); }
+
+/* Toggles (segmented): one track with a raised selected segment. Covers the SegmentedControl and the
+   radio groups built from buttons (Rank by, Colour by, Basemap, Marker label …). */
+.seg, [role="radiogroup"]:has(> .atlas-btn[role="radio"]):not(:has(> :not(.atlas-btn))) {
+  display: inline-flex; align-items: center; gap: 2px !important; padding: 3px; height: auto;
+  border-radius: calc(var(--ds-radius-sm) + 2px); background: var(--ds-surface-track); border: 1px solid var(--ds-border);
+}
+[role="radiogroup"]:has(> .atlas-btn[role="radio"]):not(:has(> :not(.atlas-btn))) { display: flex; }
+.seg__btn, [role="radiogroup"] > .atlas-btn[role="radio"] {
+  height: 28px; padding: 0 12px; border: 0; border-radius: var(--ds-radius-xs); background: transparent; box-shadow: none;
+  font-size: 12.5px; font-weight: 600; color: var(--atlas-ink-soft); cursor: pointer;
+  transition: background var(--ds-dur) var(--ds-ease), color var(--ds-dur) var(--ds-ease), box-shadow var(--ds-dur) var(--ds-ease);
+}
+.seg__btn:hover, [role="radiogroup"] > .atlas-btn[role="radio"]:hover:not(:disabled) { color: var(--atlas-forest); background: rgba(255, 255, 255, 0.65); border: 0; }
+.seg__btn[aria-checked="true"], [role="radiogroup"] > .atlas-btn[role="radio"][aria-checked="true"] {
+  background: #FFFFFF; color: var(--atlas-forest); font-weight: 700;
+  box-shadow: 0 1px 2px rgba(18, 61, 50, 0.12), 0 0 0 1px rgba(24, 121, 78, 0.18);
+}
+.seg__btn:focus-visible, [role="radiogroup"] > .atlas-btn[role="radio"]:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 1px; }
+.seg[data-size="sm"] .seg__btn { height: 24px; padding: 0 9px; font-size: 12px; }
+
+/* Chips: one pill size; filter chips show their state clearly. */
+.atlas-chip { height: 28px; padding: 0 11px; gap: 6px; border-color: var(--ds-border-control); background: #FFFFFF; font-weight: 550;
+  transition: border-color var(--ds-dur) var(--ds-ease), background var(--ds-dur) var(--ds-ease), color var(--ds-dur) var(--ds-ease); }
+button.atlas-chip:hover:not([aria-pressed="true"]) { border-color: var(--ds-border-hover); color: var(--atlas-forest); }
+.atlas-chip[aria-pressed="true"], .atlas-chip--selected { border-color: var(--atlas-emerald); color: var(--atlas-forest); font-weight: 700; }
+.atlas-chip:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 2px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Tabs: one underline style with a quiet baseline. */
+.atlas-tabs { border-bottom: 1px solid var(--ds-border); gap: 2px; }
+.atlas-tab { height: 38px; padding: 0 12px; font-weight: 600; color: var(--atlas-ink-soft); transition: color var(--ds-dur) var(--ds-ease); }
+.atlas-tab:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: -2px; border-radius: var(--ds-radius-xs); }
+.atlas-tab__count { font-weight: 600; }
+
+/* Advanced / "Filters and options" disclosure. */
+.adv__toggle { height: 30px; font-weight: 650; color: var(--atlas-forest); border-radius: var(--ds-radius-xs); }
+.adv__toggle:hover { color: var(--atlas-emerald); }
+.adv__count { font-weight: 700; }
+
+/* Steps (drawers). */
+.stepper__btn { border-bottom-color: var(--ds-border); padding: 8px 4px 10px; font-weight: 550; }
+.stepper__item[data-state="current"] .stepper__btn { color: var(--atlas-forest); font-weight: 700; }
+
+/* Checkboxes, radios and sliders use the brand green; switches get a 44 px hit area on phones. */
+.atlas input[type="checkbox"], .atlas input[type="radio"] { width: 15px; height: 15px; accent-color: var(--atlas-emerald); cursor: pointer; }
+.atlas input[type="range"] { accent-color: var(--atlas-emerald); cursor: pointer; }
+
+/* ── 5. Content ────────────────────────────────────────────────────────────── */
+/* List cards: white cards on the section surface, a clear hover and selected state. */
+.lc { border-radius: 10px; border: 1px solid var(--ds-border); background: var(--ds-surface-card); box-shadow: var(--ds-shadow-1);
+  transition: border-color var(--ds-dur) var(--ds-ease), box-shadow var(--ds-dur) var(--ds-ease), background var(--ds-dur) var(--ds-ease); }
+.lc:hover { background: var(--ds-surface-card); border-color: var(--ds-border-hover); box-shadow: var(--ds-shadow-2); }
+.lc:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 2px; }
+.lc-list { gap: var(--ds-space-2); }
+
+/* Menus and popovers: one floating surface. */
+.ws-pop { border-radius: var(--ds-radius-md); border: 1px solid var(--ds-border); box-shadow: var(--ds-shadow-3); background: #FFFFFF; }
+.ws-menu { padding: 4px; }
+.ws-menu__item { min-height: 34px; padding: 6px 10px; border-radius: var(--ds-radius-xs); }
+.ws-menu__item:hover, .ws-menu__item:focus-visible { background: var(--atlas-grove-50); color: var(--atlas-forest); }
+.ws-menu__item[data-danger] { color: var(--atlas-danger); }
+.ws-menu__head { padding: 8px 10px 4px; }
+.infotip__pop { border-radius: var(--ds-radius-md); padding: 10px 12px; font-size: 12.5px; line-height: 1.5; max-width: 300px; }
+
+/* Empty, loading and error states: calm and consistent. */
+.atlas-state { padding: 16px; gap: 6px; }
+.atlas-state__title { font-weight: 650; color: var(--atlas-forest); }
+.atlas-state__body { color: var(--atlas-ink-soft); line-height: 1.5; }
+.atlas-state--error { border-radius: 0 var(--ds-radius-sm) var(--ds-radius-sm) 0; }
+.atlas-state--error .atlas-state__title { color: var(--atlas-danger); }
+
+/* Charts inside group boxes sit on white, like tables. */
+.gbox:has(> .recharts-responsive-container), .box:has(> .recharts-responsive-container) { background: #FFFFFF; }
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .ws-doc__head { padding: 12px 14px 10px; }
+  .ws-section { padding: 14px; }
+  .box, .gbox, .fc { padding: 12px; }
+  .drawer__body, .ws-dialog__body { padding: 14px; }
+  /* Touch: 44 px controls (heights above stay the visual size on desktop). */
+  .seg__btn, [role="radiogroup"] > .atlas-btn[role="radio"] { min-height: 40px; }
+  .atlas-chip { min-height: 36px; }
+  /* Toggles stay one row on phones: segments share the width and long labels wrap inside them. */
+  .seg, [role="radiogroup"]:has(> .atlas-btn[role="radio"]):not(:has(> :not(.atlas-btn))) { flex-wrap: nowrap !important; max-width: 100%; }
+  .seg__btn, [role="radiogroup"] > .atlas-btn[role="radio"] { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; height: auto; padding: 6px 8px; }
+  /* A key–value row whose value is a toggle stacks: label above, toggle full width below. */
+  .kv > dt:has(+ dd > [role="radiogroup"]) { grid-column: 1 / -1; padding-top: 8px; }
+  .kv > dd:has(> [role="radiogroup"]) { grid-column: 1 / -1; justify-content: stretch; padding: 0 0 10px; border-top: 0 !important; }
+  .kv > dd > [role="radiogroup"] { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-btn, .lc, .atlas-chip, .seg__btn, .ws-input, .ws-select { transition: none !important; }
+}
+@media print {
+  .box, .gbox, .fc, .lc { background: #FFFFFF !important; box-shadow: none !important; }
+}
+
+/* ══ Enhance pass: type, colour, layout (Impeccable typeset · colorize · layout) ═══════════════════════
+   Type roles stay the established Geist pair: Geist Sans speaks, Geist Mono measures. Mono is for numbers,
+   codes and coordinates only, never for words. Headings balance their lines; prose wraps "pretty". */
+
+/* Browser surfaces carry the palette too: caret, native checks and radios, selection inside dark frames. */
+.atlas { caret-color: var(--atlas-emerald); accent-color: var(--atlas-emerald); }
+.atlas :is(input, textarea)::placeholder { color: #6B7A72; }   /* 4.6:1 on white */
+/* The command-bar search sits on the dark forest field: a light placeholder, 5.1:1 on #2C554A. */
+.atlas .ws-cmd__search input::placeholder { color: rgba(221, 243, 229, 0.78); }
+
+/* Headings and short titles balance; prose and notes avoid one-word last lines. */
+.atlas :is(h1, h2, h3, .t-title, .t-display, .atlas-panel__title, .atlas-state__title, .pg-head .atlas-h2) { text-wrap: balance; }
+.atlas :is(p, .t-meta, .atlas-state__body, .stat__meta, .ws-fig__ctx, .ws-note, .ws-alert, .infotip__pop) { text-wrap: pretty; }
+
+/* Command bar counts: words in the UI face, only the figures tabular (was all monospace). */
+.ws-cmd__chip { font: 500 13px/1 var(--atlas-font-sans), system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.ws-cmd__chip > :not(.muted):not(svg), .ws-cmd__chip { font-weight: 650; }
+.ws-cmd__chip .muted { font-weight: 450; }
+
+/* List cards: the second line (code or barangay) is a quiet sans line; codes keep tabular figures. */
+.lc__id { font-family: var(--atlas-font-sans), system-ui, sans-serif; font-size: 12px; font-weight: 450; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+/* Names may take two lines before truncating, so similar names stay tell-apart in narrow panels. */
+.lc__name { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+
+/* Floating panel titles wrap to two balanced lines instead of truncating ("What changed / what's next"). */
+.atlas-panel__head { height: auto; min-height: 46px; padding-top: 8px; padding-bottom: 8px; }
+.atlas-panel__title { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+
+/* Empty state: the drawn mark, then the title and the next step, all on one left edge. */
+.atlas-state--empty { gap: 6px; }
+.atlas-state__mark { display: block; margin: 0 0 2px -4px; overflow: visible; }
+.atlas-state--empty .atlas-state__body { max-width: 52ch; }
+
+/* Error state: a full clay edge and wash, not a side bar. */
+.atlas-state--error { border: 1px solid var(--atlas-clay-200); border-radius: var(--ds-radius-sm); }
+
+/* Status bar: part of the frame family (pale grove), figures in ink, labels soft. */
+.ws-status { background: linear-gradient(180deg, #F7FBF8 0%, #EEF6F1 100%); border-top: 1px solid var(--ds-border); color: var(--atlas-ink-soft); }
+.ws-status__cell { border-right-color: var(--ds-border-soft); }
+.ws-status__spacer + .ws-status__cell { border-left-color: var(--ds-border-soft); }
+
+/* Document panels without a title: no empty header band. The minimize button floats in the corner and
+   the module's own page header (inside the body) leaves room for it. */
+.ws-doc__head--bare { position: absolute; top: 10px; right: 10px; z-index: 3; padding: 0; border: 0; background: none; min-height: 0; }
+/* The bare minimize button floats over scrolling content (sticky table headers pass under it): it carries its own
+   surface so it reads as a control on top, not a glyph printed on the header. */
+.ws-doc__head--bare > .fold-btn { background: var(--atlas-white); border: 1px solid var(--ds-border); box-shadow: 0 1px 3px rgba(18, 61, 50, 0.12); }
+/* Once the body scrolls, the bare corner becomes a slim band with the panel's name (DocPanel data-scrolled). */
+.ws-doc__mini { display: none; }
+.ws-doc:has(> .ws-doc__head--bare) > .ws-doc__body { scroll-padding-top: 56px; }
+.ws-doc[data-scrolled] > .ws-doc__head--bare {
+  left: 0; right: 0; top: 0; min-height: 48px; padding: 6px 10px 6px 18px; flex-wrap: nowrap; align-items: center;
+  background: var(--atlas-white); border-bottom: 1px solid var(--ds-border); box-shadow: 0 2px 8px rgba(18, 61, 50, 0.06);
+}
+.ws-doc[data-scrolled] > .ws-doc__head--bare .ws-doc__mini {
+  display: block; font-size: 14px; font-weight: 700; color: var(--atlas-forest); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ws-doc[data-scrolled] > .ws-doc__head--bare > .fold-btn { box-shadow: none; }
+.ws-doc:has(> .ws-doc__head--bare) .ws-doc__body > .est-page > .pg-head:first-child .pg-head__row { padding-right: 40px; }
+
+/* Charts in a row share one box height; a shorter chart sits centred in its box (balanced margins, no void
+   hanging under it or over it). */
+.ws-charts > .grp { display: flex; flex-direction: column; }
+.ws-charts > .grp > .box { flex: 1 1 auto; align-content: center; }
+
+/* Key-figure units never break away from their number. */
+.stat__value .t-unit, .stat-tile .t-unit { white-space: nowrap; }
+
+/* Settings: one 672 px column; on wide screens the four groups pair up in two columns instead of leaving
+   half the document empty. */
+.settings-page { max-width: 672px; }
+@media (min-width: 1280px) {
+  .ws-doc[data-mode="full"] .settings-page { max-width: 1280px; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
+  .ws-doc[data-mode="full"] .settings-page > .pg-head { grid-column: 1 / -1; }
+}
+
+/* No cards in cards (F46). Inside a group box, key-figure tiles become one band divided by hairlines instead of
+   cards on a card; inside a floating panel, a box is a borderless tinted region rather than a second card. */
+:is(.gbox, .box) .stat-grid > .stat { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 4px 16px; }
+:is(.gbox, .box) .stat-grid > .stat:first-child { padding-left: 0; }
+:is(.gbox, .box) .stat-grid > .stat + .stat { box-shadow: inset 1px 0 0 var(--ds-border); }
+.atlas-panel__body .box { border-color: transparent; box-shadow: none; }
+
+/* ══ Polish pass: focus, field contrast, touch, feedback surfaces ═════════════════════════════════════
+   Every interactive surface shows where the keyboard is, every field boundary reads at 3:1, every touch
+   target is reachable on a touch screen, and status surfaces use a full edge (never a side bar). */
+
+/* Fields (text inputs, selects, text areas, unit inputs) are 3.2:1 against white; secondary buttons and chips
+   keep the softer control border (their label carries them). */
+:root { --ds-border-field: rgba(18, 61, 50, 0.55); --ds-border-field-hover: rgba(18, 61, 50, 0.78); }
+.ws-input, .ws-select, .input-suffix,
+:is(.ws-doc, .atlas-panel, .drawer, .ws-dialog, .ws-strip, .isheet) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
+  border-color: var(--ds-border-field);
+}
+.ws-input:hover:not(:focus):not(:disabled), .ws-select:hover:not(:focus):not(:disabled), .input-suffix:hover:not(:focus-within),
+:is(.ws-doc, .atlas-panel, .drawer, .ws-dialog) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea):hover:not(:disabled):not(:focus) {
+  border-color: var(--ds-border-field-hover);
+}
+.wco-modal :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { border-color: var(--ds-border-field) !important; }
+.wco-modal :is(input, select, textarea):focus { border-color: var(--atlas-emerald) !important; }
+/* Fields grow with their text instead of clipping it (zoom, larger system fonts). */
+.ws-input, .ws-select { height: auto; min-height: var(--ds-control-h); }
+.ws-toolbar .ws-input { height: auto; min-height: var(--ds-control-h-sm); }
+.ws-option { height: auto; min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+.ws-option:hover:not([aria-checked="true"]) { border-color: var(--ds-border-field); color: var(--atlas-ink); }
+
+/* Menu rows, search results and place results: the tint says "hover", the ring says "the keyboard is here". */
+.ws-menu__item:focus-visible, .place-results button:focus-visible {
+  outline: 2px solid var(--atlas-emerald); outline-offset: -2px; background: var(--atlas-grove-50);
+}
+.ws-results__row[aria-selected="true"] { background: var(--atlas-grove-100); box-shadow: inset 0 0 0 1.5px var(--atlas-emerald); border-radius: var(--ds-radius-xs); }
+.ws-results { padding-left: 4px; padding-right: 4px; }
+
+/* Map markers: a keyboard-focused establishment gets a white-then-emerald double ring that reads on every
+   basemap, on top of the hover scale. */
+.leaflet-interactive.fm-wrap:focus-visible > .fm-disc { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--atlas-emerald); }
+.leaflet-interactive.fm-wrap:focus-visible > .fm-ring { outline: 2px solid var(--atlas-emerald); outline-offset: 3px; }
+
+/* Touch screens: every small control gets a finger-sized hit area (the visual size stays on mouse screens). */
+@media (pointer: coarse) {
+  .atlas-chip { min-height: 40px; }
+  .seg__btn, .seg[data-size="sm"] .seg__btn, [role="radiogroup"] > .atlas-btn[role="radio"] { min-height: 40px; }
+  .atlas-btn--sm { min-height: 44px; }
+  .ws-menu__item, .place-results button { min-height: 44px; }
+  .ws-results__row { height: auto; min-height: 44px; }
+  .atlas-toast__close { min-width: 44px; min-height: 44px; margin: -10px -10px -10px auto; }
+  .link-btn { min-height: 32px; }
+}
+
+/* Toasts: one full edge tinted by kind (no side bar), the icon carries the colour, a real close target. */
+.atlas-toast { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-3); padding: 10px 8px 10px 12px; align-items: center; }
+.atlas-toast > span { flex: 1 1 auto; min-width: 0; }
+.atlas-toast[data-type="success"] { border-color: var(--atlas-grove-200); background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-50) 100%); }
+.atlas-toast[data-type="error"] { border-color: var(--atlas-clay-200); background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-clay-50) 100%); }
+.atlas-toast[data-type="warning"] { border-color: var(--atlas-amber-200); background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-amber-50) 100%); }
+.atlas-toast[data-type="info"] { border-color: rgba(47, 94, 140, 0.25); background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-info-bg) 100%); }
+.atlas-toast__close {
+  flex-shrink: 0; width: 28px; height: 28px; align-items: center; justify-content: center; padding: 0; margin-left: 4px;
+  border-radius: var(--ds-radius-xs); transition: background var(--ds-dur) var(--ds-ease), color var(--ds-dur) var(--ds-ease);
+}
+.atlas-toast__close:hover { background: rgba(18, 61, 50, 0.07); color: var(--atlas-forest); }
+.atlas-toast__action { flex-shrink: 0; }
+/* A toast leaves as it came (shorter, easing in); paused toasts (pointer or focus inside) stay put. */
+@keyframes m-toast-out { to { opacity: 0; transform: translateY(6px) scale(0.98); } }
+.atlas-toast[data-leaving] { animation: m-toast-out 160ms var(--m-in, ease-in) forwards; pointer-events: none; }
+
+/* Menus that open from the dark command bar are white surfaces: their key hints use the light-surface style. */
+.ws-cmd .ws-menu .atlas-kbd { background: var(--atlas-white); border-color: var(--atlas-line-strong); color: var(--atlas-ink-soft); }
+
+/* Import drop zone: the file button sits in a dashed well that lights up while a file is dragged over it. */
+.dropzone {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 16px;
+  border: 1.5px dashed var(--ds-border-field); border-radius: var(--ds-radius-md); background: #FFFFFF;
+  transition: border-color var(--m-fast, 120ms) var(--m-out, ease-out), background-color var(--m-fast, 120ms) var(--m-out, ease-out);
+}
+.dropzone__hint { font-size: var(--ds-fs-body); color: var(--atlas-ink-soft); }
+.dropzone[data-over] { border-color: var(--atlas-emerald); background: var(--atlas-grove-50); }
+.dropzone[data-over] .dropzone__hint { color: var(--atlas-forest); font-weight: 600; }
+@media (pointer: coarse) { .dropzone__hint { display: none; } }
+/* Tables wider than their panel fade the edge that has more columns past it (DataTable useScrollEdges). */
+.atlas-table-wrap[data-more="right"] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), rgba(0, 0, 0, 0.18)); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), rgba(0, 0, 0, 0.18)); }
+.atlas-table-wrap[data-more="left"] { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18), #000 36px); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18), #000 36px); }
+.atlas-table-wrap[data-more="both"] { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18), #000 36px, #000 calc(100% - 36px), rgba(0, 0, 0, 0.18)); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18), #000 36px, #000 calc(100% - 36px), rgba(0, 0, 0, 0.18)); }
+@media print { .atlas-table-wrap[data-more] { -webkit-mask-image: none; mask-image: none; } }
+/* Phones: header action groups wrap onto lines of their own, so the divider between groups would dangle at a line end. */
+@media (max-width: 767px) { .pg-head__actions .act-group { border-right: 0; padding-right: 0; } }
+
+/* Field errors and warnings: a full tinted edge and an icon, not a side bar. */
+.fld__err--box { border: 1px solid var(--atlas-clay-200); border-radius: var(--ds-radius-sm); }
+.fld__warn { border: 1px solid var(--atlas-amber-200); border-radius: var(--ds-radius-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-toast[data-leaving] { animation: m-fade 140ms linear reverse forwards; }
+}

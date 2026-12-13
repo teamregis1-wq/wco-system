@@ -25,6 +25,21 @@ def test_create_read_update_soft_delete(client, admin_headers):
     assert len(all_rows) == 1 and all_rows[0]["is_active"] is False   # soft delete keeps history
 
 
+def test_fried_food_type_and_legacy_alias(client, admin_headers):
+    r = client.post(f"{API}/establishments", headers=admin_headers,
+                    json=dict(BODY, wco_code="FM900", type="fried_food"))
+    assert r.status_code == 201 and r.json()["type"] == "fried_food"
+    # The former value is still accepted and stored under the new name.
+    r = client.post(f"{API}/establishments", headers=admin_headers,
+                    json=dict(BODY, wco_code="FM901", type="food_manufacturer"))
+    assert r.status_code == 201 and r.json()["type"] == "fried_food"
+    eid = client.post(f"{API}/establishments", headers=admin_headers, json=BODY).json()["id"]
+    r = client.patch(f"{API}/establishments/{eid}", headers=admin_headers, json={"type": "food_manufacturer"})
+    assert r.status_code == 200 and r.json()["type"] == "fried_food"
+    assert client.post(f"{API}/establishments", headers=admin_headers,
+                       json=dict(BODY, wco_code="FM902", type="food_stall")).status_code == 422
+
+
 def test_researcher_cannot_hard_delete(client, researcher_headers, admin_headers):
     eid = client.post(f"{API}/establishments", headers=admin_headers, json=BODY).json()["id"]
     assert client.delete(f"{API}/establishments/{eid}", headers=researcher_headers).status_code == 403

@@ -1,0 +1,180 @@
+/*
+ * Responsive refinements for phones, tablets and landscape phones.
+ *
+ * Rules: no redesign. Every rule here is inside a media query that excludes desktop widths
+ * (>= 1024 px), or one limited to touch screens, so the desktop layout stays exactly as it is.
+ * Colours, fonts, sizes and content are unchanged; only positions, wrapping, scrolling and
+ * touch areas adapt to the available space.
+ */
+
+/* ════════════════════════════════════════════════════════════════════════════
+   PHONES (portrait and small landscape): < 768 px
+   ════════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  /* ── Safe areas (iPhone notch, rounded corners, home indicator). env() is 0 on other devices. ── */
+  :root {
+    --sa-t: env(safe-area-inset-top, 0px);
+    --sa-b: env(safe-area-inset-bottom, 0px);
+    --sa-l: env(safe-area-inset-left, 0px);
+    --sa-r: env(safe-area-inset-right, 0px);
+    --atlas-safe-left: calc(12px + var(--sa-l)) !important;
+    --atlas-safe-top: calc(72px + var(--sa-t)) !important;
+    --atlas-safe-bottom: calc(96px + var(--sa-b)) !important;
+  }
+  .ws-status { height: calc(26px + var(--sa-b)); padding-bottom: var(--sa-b); padding-left: var(--sa-l); padding-right: var(--sa-r); }
+  .ws-dock, .ws-dock[data-expanded="true"] { bottom: calc(26px + var(--sa-b)); padding-left: calc(4px + var(--sa-l)); padding-right: calc(4px + var(--sa-r)); }
+  .ws-map { bottom: calc(26px + 58px + var(--sa-b)); }
+  .ws-cmd { top: calc(8px + var(--sa-t)); left: calc(8px + var(--sa-l)); right: calc(8px + var(--sa-r)); }
+  .ws-cmd__results { top: calc(64px + var(--sa-t)); }
+  .ws-mapctl { top: calc(72px + var(--sa-t)); right: calc(12px + var(--sa-r)); }
+  .ws-doc, .ws-doc[data-mode] {
+    top: calc(68px + var(--sa-t)); bottom: calc(26px + 58px + 8px + var(--sa-b));
+    left: calc(8px + var(--sa-l)); right: calc(8px + var(--sa-r));
+  }
+  .ws-doc[data-collapsed="true"] { top: auto; }
+  .ws-mapbar, .ws-chiprow { top: calc(68px + var(--sa-t)); left: calc(8px + var(--sa-l)); right: calc(8px + var(--sa-r)); }
+  .ws-compare { bottom: calc(26px + 58px + 6px + var(--sa-b)); }
+  .ws-strip, .ws-summary { bottom: calc(26px + 58px + 8px + var(--sa-b)); left: calc(8px + var(--sa-l)); right: calc(8px + var(--sa-r)); }
+  .ws-mapdock { left: calc(8px + var(--sa-l)); bottom: calc(26px + 58px + 8px + var(--atlas-tray-h, 0px) + var(--sa-b)); }
+  .atlas-panel {
+    bottom: calc(26px + 58px + var(--sa-b)) !important;
+    max-height: calc(100vh - 72px - 26px - 58px - var(--sa-t) - var(--sa-b)) !important;
+  }
+  .atlas-toasts { bottom: calc(84px + var(--sa-b)); }
+  .fold-pill.ws-chiprow-pill { top: calc(68px + var(--sa-t)); }
+
+  /* ── Bottom tab bar: five equal slots; a label longer than its slot ends in "…" instead of
+     pushing the "More" tab off the screen (the full name stays on the item for screen readers). ── */
+  .ws-dock__list li { flex: 1 1 0; min-width: 0; }
+  .ws-dock__item { width: 100%; min-width: 0; max-width: 100%; overflow: hidden; }
+  .ws-dock__label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ── Overview: the summary controls sit inside the (scrollable) strip so they are never clipped,
+     and the map controls sit above the strip instead of underneath it. ── */
+  .ws-strip__ctl { position: static; grid-column: 1 / -1; justify-self: end; order: -1; background: none; box-shadow: none; }
+  body:has(.ws-strip) .ws-mapdock { bottom: calc(26px + 58px + 8px + var(--sa-b) + min(var(--atlas-strip-h, 112px), 42vh) + 8px); }
+
+  /* ── GIS Explorer: the tool dock sits above the map controls and legend (it covered zoom / recentre). ── */
+  .ws-tooldock-wrap { bottom: calc(26px + 58px + 8px + 58px + 8px + 32px + 10px + var(--atlas-tray-h, 0px) + var(--sa-b)); }
+  /* The north arrow moves below the filter chips / view switcher instead of covering them. */
+  body:has(.ws-chiprow) .ws-mapctl, body:has(.ws-mapbar) .ws-mapctl { top: auto; bottom: calc(26px + 58px + 8px + 40px + 8px + var(--sa-b)); }
+
+  /* ── Route summary card: the planner panel ends above it, so the card never covers the form. ── */
+  body:has(.ws-summary:not([data-folded])) .ws-doc:not([data-collapsed="true"]) { bottom: calc(26px + 58px + 8px + 40vh + 8px + var(--sa-b)); }
+  body:has(.ws-summary[data-folded]) .ws-doc:not([data-collapsed="true"]) { bottom: calc(26px + 58px + 8px + 52px + 8px + var(--sa-b)); }
+  .ws-summary { overflow: auto; }
+  /* One sheet at a time: with a route result open the planner folds (DocPanel yieldOnPhone) to a bar
+     under the command bar, and the result sheet takes the room it leaves, actions always in view. */
+  body:has(.ws-summary) .ws-doc[data-collapsed="true"] { top: calc(68px + var(--sa-t)); bottom: auto; }
+  /* An open result sheet owns the bottom of the screen: the map dock (layers, zoom) and legend step aside;
+     folded, the dock sits just above the sheet's header. */
+  body:has(.ws-summary:not([data-folded])) :is(.ws-mapdock, .ws-legend) { display: none; }
+  body:has(.ws-summary[data-folded]) .ws-mapdock { bottom: calc(26px + 58px + 8px + 52px + 8px + var(--sa-b)); }
+  body:has(.ws-doc[data-collapsed="true"]) .ws-summary.isheet > .isheet__body { max-height: calc(58vh - 56px); }
+  .ws-summary.isheet > .isheet__body > .btn-equal:last-child {
+    position: sticky; bottom: -14px; z-index: 1; margin: 10px -14px -14px !important; padding: 10px 14px 14px;
+    background: var(--atlas-s-float, rgba(255, 255, 255, 0.96)); border-top: 1px solid var(--atlas-line);
+  }
+  /* While a bottom sheet (Inspector, layers) is open the north arrow steps aside, like the tool dock already does. */
+  body:has(.atlas-panel) .ws-mapctl { display: none; }
+
+  /* ── Drawers (Add / Edit establishment) end above the tab bar, so their buttons stay reachable. ── */
+  .drawer {
+    bottom: calc(26px + 58px + 8px + var(--sa-b)) !important;
+    max-height: calc(100vh - 68px - 26px - 58px - 16px - var(--sa-t) - var(--sa-b)) !important;
+  }
+
+  /* ── Content never wider than its panel: grid/flex children may shrink; wide static tables scroll in place. ── */
+  .est-page > *, .box > *, .gbox > *, .grp > *, .ws-section > *, .fld > * { min-width: 0; }
+  :where(div, section):has(> table.ws-metrics) { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .atlas-table-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .pg-head, .pg-head__row, .pg-head__title, .pg-head__sub { min-width: 0; max-width: 100%; }
+  .pg-head__ctx { white-space: normal; min-width: 0; }
+
+  /* ── Legacy dialogs (WCO records, quality tests, details): header title and buttons wrap. ── */
+  .wco-modal > div:first-child { flex-wrap: wrap !important; row-gap: 12px; }
+  .wco-modal > div:first-child > div:last-child { flex-wrap: wrap !important; }
+  /* The close button stays in the top-right corner when the header wraps. */
+  .wco-modal { position: relative; }
+  .wco-modal > div:first-child > div:first-child { padding-right: 40px; min-width: 0; }
+  .wco-modal > div:first-child .atlas-btn--icon:last-child { position: absolute; top: 12px; right: 12px; }
+  .wco-modal input, .wco-modal select, .wco-modal textarea { min-width: 0; max-width: 100%; }
+
+  /* Inline single-column grids inside panels and dialogs size to the panel, not to their widest child;
+     inline two-column form grids may shrink their columns (grids with other templates are untouched). */
+  :is(.ws-doc__body, .wco-modal) :is([style*="display:grid"], [style*="display: grid"]):not([style*="grid-template-columns"]) { grid-template-columns: minmax(0, 1fr); }
+  :is([style*="grid-template-columns:1fr 1fr;"], [style*="grid-template-columns: 1fr 1fr;"], [style$="grid-template-columns:1fr 1fr"], [style$="grid-template-columns: 1fr 1fr"]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  /* ── Touch targets: invisible hit areas (no visual change) on controls smaller than 44 px. ── */
+  .fold-btn, .seg__btn, .stepper__btn, .ws-mapdock__pill button { position: relative; }
+  .fold-pill:not(.ws-legend):not(.ws-doc-tab):not(.ws-chiprow-pill) { position: relative; }
+  .fold-btn::after, .fold-pill::after, .seg__btn::after, .stepper__btn::after { content: ""; position: absolute; inset: -10px -4px; }
+  .ws-mapdock__pill button { min-width: 44px; min-height: 44px; }
+  .adv__toggle { min-height: 44px; }
+  /* FilterContainer foldOnPhone: "Filters (n)" toggle; the fields fold so the results stay in view. */
+  .fc__toggle { display: inline-flex; }
+  .fc[data-fold="closed"] > .fc__row { display: none; }
+  .fc[data-fold="closed"] { gap: 4px; }
+  input[type="range"] { min-height: 44px; }
+  .ws-doc__body .seg { flex-wrap: wrap; max-width: 100%; height: auto; }
+  .ws-doc__body [role="radiogroup"]:is([style*="display:flex"], [style*="display: flex"]) { flex-wrap: wrap; }
+  .wco-modal button, .wco-auth-pop button { position: relative; }
+  .wco-modal button::after, .wco-auth-pop button::after { content: ""; position: absolute; inset: -6px -2px; }
+
+  /* Original landing behaviour on phones: the "Signed in as …" note is hidden in the top bar. */
+  .wco-hide-phone { display: none !important; }
+}
+
+/* ── Narrow phones (≤ 480 px): three-across cards become two-across; long values may wrap their unit. ── */
+@media (max-width: 480px) {
+  .stat-grid--3, .stat-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-grid--3 > :nth-child(3):last-child { grid-column: 1 / -1; }
+  .stat .stat__value { flex-wrap: wrap; white-space: normal; }
+  .export-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; flex-basis: 100%; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   TABLETS and large landscape phones: 768–1023 px (desktop layout, less room)
+   ════════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Command bar: the search and counter chips may shrink so the layer, palette and account buttons stay on screen. */
+  .ws-cmd { min-width: 0; }
+  .ws-cmd__search { min-width: 120px; }
+  .ws-cmd__chip { flex-shrink: 1; min-width: 0; overflow: hidden; }
+
+  /* Side panels leave at least 340 px of map (the same minimum the resize handle already enforces). */
+  .ws-doc[data-mode="wide"] { width: min(560px, max(320px, calc(100vw - var(--atlas-safe-left) - 352px))); }
+  .ws-doc[data-mode="side"] { width: min(400px, max(320px, calc(100vw - var(--atlas-safe-left) - 352px))); }
+  /* Route summary card: full width under the planner panel (the panel ends above it), so neither covers the other. */
+  .ws-summary { left: var(--atlas-safe-left); right: var(--atlas-safe-right); width: auto; max-height: 40vh; overflow: auto; }
+  body:has(.ws-summary:not([data-folded])) .ws-doc:not([data-folded]) { bottom: calc(26px + 12px + 40vh + 8px + var(--atlas-tray-h, 0px)); }
+  body:has(.ws-summary[data-folded]) .ws-doc:not([data-folded]) { bottom: calc(26px + 12px + 52px + 8px + var(--atlas-tray-h, 0px)); }
+  /* Map controls sit above the route summary card instead of underneath it. */
+  body:has(.ws-summary:not([data-folded])) .ws-mapdock { bottom: calc(26px + 12px + 40vh + 8px + var(--atlas-tray-h, 0px)); }
+  body:has(.ws-summary[data-folded]) .ws-mapdock { bottom: calc(26px + 12px + 52px + 8px + var(--atlas-tray-h, 0px)); }
+
+  /* GIS Explorer: the tool dock sits above the map controls and legend. */
+  .ws-tooldock-wrap { bottom: calc(26px + 12px + 58px + 8px + 32px + 10px + var(--atlas-tray-h, 0px)); }
+  /* Floating panels (Inspector) end above the tool dock, so its buttons never cover the panel's actions. */
+  body:has(.ws-tooldock) .atlas-panel { max-height: calc(100vh - var(--atlas-safe-top) - 26px - 12px - 58px - 8px - 32px - 10px - 64px) !important; }
+  /* Wide static tables scroll inside their box; long values may wrap their unit. */
+  :where(div, section):has(> table.ws-metrics) { overflow-x: auto; max-width: 100%; }
+  .stat .stat__value { flex-wrap: wrap; white-space: normal; }
+}
+
+/* ── Touch screens in landscape (short height): the Overview cards go four-across so the map controls fit. ── */
+@media (min-width: 768px) and (max-width: 1100px) and (max-height: 500px) and (pointer: coarse) {
+  .ws-strip:has(> .stat) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ── Landscape phones (short height): the Overview cards take the right side, below the north arrow,
+   so the map controls keep their place on the left instead of being pushed under the command bar. ── */
+@media (max-width: 767px) and (max-height: 500px) and (orientation: landscape) {
+  .ws-strip { left: max(45%, 296px); max-height: calc(100vh - 72px - 48px - 26px - 58px - 16px - var(--sa-t) - var(--sa-b)); }
+  .ws-strip .stat .stat__value { flex-wrap: wrap; white-space: normal; }
+  /* GIS Explorer: the tool dock sits bottom-right beside the map controls (no room above them). */
+  .ws-tooldock-wrap { left: auto; right: calc(8px + var(--sa-r)); transform: none; bottom: calc(26px + 58px + 8px + var(--atlas-tray-h, 0px) + var(--sa-b)); align-items: flex-end; }
+  /* North arrow just below the filter chips / view switcher. */
+  body:has(.ws-chiprow) .ws-mapctl, body:has(.ws-mapbar) .ws-mapctl { top: calc(68px + 52px + 8px + var(--sa-t)); bottom: auto; }
+  body:has(.ws-strip) .ws-mapdock { bottom: calc(26px + 58px + 8px + var(--atlas-tray-h, 0px) + var(--sa-b)); }
+}

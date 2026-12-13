@@ -57,7 +57,7 @@ def test_single_linear_migration_head():
     cfg = Config()
     cfg.set_main_option("script_location", str(BACKEND / "alembic"))
     heads = ScriptDirectory.from_config(cfg).get_heads()
-    assert heads == ["c9d0e1f2a3b4"]
+    assert heads == ["d1e2f3a4b5c6"]
 
 
 def test_upgrade_head_matches_models():
@@ -102,6 +102,23 @@ def test_migration_aborts_on_existing_duplicates_without_changing_data():
     with eng.connect() as conn:
         assert conn.execute(text("SELECT COUNT(*) FROM wco_generation_records")).scalar() == 2
         assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar() == "f2b3c4d5e6a7"
+
+
+def test_migration_renames_food_manufacturer_to_fried_food():
+    eng = _engine()
+    with eng.begin() as conn:
+        cfg = _alembic(conn)
+        command.upgrade(cfg, "c9d0e1f2a3b4")
+        for i, t in enumerate(("food_manufacturer", "food_manufacturer", "restaurant"), start=1):
+            conn.execute(text(
+                "INSERT INTO establishments (id, wco_code, name, type, latitude, longitude, consent_given, "
+                "is_active, created_at) VALUES (:i, :c, 'X', :t, 13.75, 121.05, 0, 1, '2026-01-01')"),
+                {"i": i, "c": f"X{i}", "t": t})
+        command.upgrade(cfg, "head")
+        types = dict(conn.execute(text("SELECT id, type FROM establishments")).all())
+        assert types == {1: "fried_food", 2: "fried_food", 3: "restaurant"}
+        command.downgrade(cfg, "c9d0e1f2a3b4")
+        assert conn.execute(text("SELECT type FROM establishments WHERE id = 1")).scalar() == "food_manufacturer"
 
 
 def test_downgrade_then_upgrade_roundtrip():

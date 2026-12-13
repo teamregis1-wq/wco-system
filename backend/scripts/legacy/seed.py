@@ -40,13 +40,13 @@ BARANGAYS = [
     "Calicanto", "Alangilan", "Gulod Labac", "Gulod Itaas", "Bagong Sikat",
 ]
 
-TYPE_PLAN = [("restaurant", 60), ("fast_food", 40), ("food_manufacturer", 20)]
-TYPE_PREFIX = {"restaurant": "RS", "fast_food": "FF", "food_manufacturer": "FM"}
+TYPE_PLAN = [("restaurant", 60), ("fast_food", 40), ("fried_food", 20)]
+TYPE_PREFIX = {"restaurant": "RS", "fast_food": "FF", "fried_food": "FM"}
 # Typical weekly base volume (liters) per type, plus how seasonal each is.
 TYPE_PROFILE = {
     "restaurant":        {"base": 35, "amp": 8,  "trend": 0.10},
     "fast_food":         {"base": 55, "amp": 14, "trend": 0.18},
-    "food_manufacturer": {"base": 90, "amp": 6,  "trend": 0.25},
+    "fried_food": {"base": 90, "amp": 6,  "trend": 0.25},
 }
 
 NAME_POOL = [

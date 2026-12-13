@@ -1,0 +1,225 @@
+/* ═══ Forecasting page ═══════════════════════════════════════════════════════════
+   Loaded last in the workspace. Two scopes:
+     .fc-page  the Forecasting panel's section surfaces: soft white cards on shadow instead of hairline
+               boxes, key figures as separate cards instead of divider columns, more air between sections.
+     .bd       Biodiesel potential (components/forecast/BiodieselEstimator.tsx): forecast input, production
+               estimates (the headline on a forest card), WCO quality profile, calculation details.
+   Tokens: lib/ui/tokens.ts palette (grove, amber, forest, ink) and design-system.css (--ds-*). */
+
+/* ── Page rhythm and section surfaces ─────────────────────────────────────── */
+.fc-page { gap: 26px; padding: 18px 18px 26px; }
+.fc-page .grp { gap: 10px; }
+.fc-page .gbox {
+  border: 1px solid rgba(24, 121, 78, 0.07); border-radius: 16px; padding: 16px 18px;
+  background: linear-gradient(170deg, #FFFFFF 0%, #F7FBF8 100%);
+  box-shadow: 0 1px 2px rgba(18, 61, 50, 0.04), 0 14px 30px -24px rgba(18, 61, 50, 0.4);
+}
+.fc-page .gbox.s-tint { background: linear-gradient(170deg, rgba(242, 248, 244, 0.95) 0%, rgba(232, 243, 236, 0.8) 100%); box-shadow: none; }
+/* Key figures inside a section: separate cards (the system default inside a box is divider columns). */
+.fc-page :is(.gbox, .box) .stat-grid { gap: 10px; }
+.fc-page :is(.gbox, .box) .stat-grid > .stat {
+  padding: 12px 14px; border-radius: 12px; background: #FFFFFF;
+  border: 1px solid rgba(24, 121, 78, 0.1); box-shadow: 0 1px 2px rgba(18, 61, 50, 0.04);
+}
+.fc-page :is(.gbox, .box) .stat-grid > .stat:first-child { padding-left: 14px; }
+.fc-page :is(.gbox, .box) .stat-grid > .stat--emph {
+  background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-amber-50) 100%); border-color: var(--atlas-amber-200);
+}
+/* Section labels breathe a little more above their box. */
+.fc-page .grp__head { min-height: 26px; }
+
+/* ── Biodiesel potential ──────────────────────────────────────────────────── */
+.bd { container: bd / inline-size; }
+.fc-page .bd { gap: 14px; }
+.bd-head { display: grid; gap: 3px; }
+.bd-head__sub { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--atlas-ink-soft); }
+.bd-head__sub b { color: var(--atlas-ink); font-weight: 600; }
+
+/* 1 · Forecast input: the one control, on a bright card with a faint sage glow. */
+.bd-input {
+  display: grid; gap: 12px; padding: 16px 18px 14px; border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(159, 214, 180, 0.24) 0%, transparent 55%),
+    linear-gradient(170deg, #FFFFFF 0%, #F4FAF6 100%);
+  border: 1px solid rgba(24, 121, 78, 0.12);
+  box-shadow: 0 1px 2px rgba(18, 61, 50, 0.05), 0 18px 36px -26px rgba(18, 61, 50, 0.45);
+  transition: border-color var(--ds-dur) var(--ds-ease), background-color var(--ds-dur) var(--ds-ease);
+}
+.bd-input[data-scenario] {
+  border-color: var(--atlas-amber-300);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(240, 196, 110, 0.22) 0%, transparent 55%),
+    linear-gradient(170deg, #FFFFFF 0%, #FFFBF3 100%);
+}
+.bd-input__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bd-input__label { font-size: 13px; font-weight: 650; color: var(--atlas-forest); }
+.bd-input__row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
+.bd-field {
+  display: inline-flex; align-items: center; width: 220px; max-width: 100%; height: 54px; padding: 0 16px; border-radius: 12px;
+  background: #FFFFFF; border: 1px solid var(--ds-border-control); box-shadow: inset 0 1px 2px rgba(18, 61, 50, 0.05);
+  transition: border-color var(--ds-dur) var(--ds-ease), box-shadow var(--ds-dur) var(--ds-ease);
+}
+.bd-field:hover { border-color: var(--ds-border-hover); }
+.bd-field:focus-within { border-color: var(--atlas-emerald); box-shadow: var(--ds-ring); }
+.bd-input[data-scenario] .bd-field { border-color: var(--atlas-amber-400); }
+.bd-input[data-scenario] .bd-field:focus-within { box-shadow: 0 0 0 3px rgba(230, 170, 69, 0.26); }
+.bd-field:has([aria-invalid="true"]) { border-color: var(--atlas-clay-700); }
+.bd-field__input {
+  flex: 1 1 auto; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; text-align: right;
+  font: 650 26px/1 var(--atlas-font-mono), ui-monospace, monospace; letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+  color: var(--atlas-forest); caret-color: var(--atlas-emerald); -moz-appearance: textfield; appearance: textfield;
+}
+/* The wrapper is the control (as .input-suffix): beat the panel-wide input rule, as the system does there. */
+.bd-field > .bd-field__input {
+  height: 100% !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background-color: transparent !important; font-size: 26px !important; color: var(--atlas-forest) !important;
+}
+.bd-field__input::-webkit-inner-spin-button, .bd-field__input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.bd-field__input::selection { background: var(--atlas-grove-200); }
+.bd-field__unit { margin-left: 8px; font-size: 15px; font-weight: 600; color: var(--atlas-ink-soft); }
+/* Week picker: one column per forecast week, in the forecast colour (amber, as on every chart); the chosen
+   week is the solid one. Heights span the period's own low to high so week-to-week change shows. */
+.bd-weeks-wrap { display: grid; gap: 6px; }
+.bd-weeks__cap { font-size: 12px; font-weight: 600; color: var(--atlas-ink-soft); }
+.bd-weeks { display: grid; gap: 4px; align-items: end; }
+.bd-weeks__btn {
+  display: grid; grid-template-rows: 40px auto; gap: 4px; justify-items: center; min-width: 0; padding: 4px 0 3px;
+  border: 0; border-radius: 8px; background: transparent; cursor: pointer; font: inherit;
+  transition: background-color var(--ds-dur) var(--ds-ease);
+}
+.bd-weeks__btn:hover { background: rgba(240, 196, 110, 0.14); }
+.bd-weeks__btn:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 1px; }
+.bd-weeks__track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 40px; }
+.bd-weeks__bar {
+  display: block; width: min(16px, 70%); border-radius: 4px 4px 2px 2px; background: var(--atlas-amber-200);
+  transition: background-color var(--ds-dur) var(--ds-ease), height 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bd-weeks__btn:hover .bd-weeks__bar { background: var(--atlas-amber-300); }
+.bd-weeks__btn[aria-checked="true"] .bd-weeks__bar { background: var(--atlas-amber-500); box-shadow: 0 4px 10px -4px rgba(204, 139, 38, 0.6); }
+.bd-weeks__n { font-size: 11px; line-height: 1; color: var(--atlas-ink-soft); font-variant-numeric: tabular-nums; }
+.bd-weeks__btn[aria-checked="true"] .bd-weeks__n { color: var(--atlas-amber-ink); font-weight: 700; }
+.bd-period__of { font-weight: 500; color: var(--atlas-ink-soft); }
+@media (prefers-reduced-motion: reduce) { .bd-weeks__bar, .bd-weeks__btn { transition: none; } }
+
+.bd-period { display: grid; gap: 2px; min-width: 0; }
+.bd-period__span { font-size: 15px; font-weight: 650; color: var(--atlas-ink); }
+.bd-period__dates { font-size: 12.5px; color: var(--atlas-ink-soft); }
+.bd-input__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
+.bd-input__src { flex: 1 1 240px; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--atlas-ink-soft); }
+.bd-input__src b { color: var(--atlas-ink); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bd-input__foot .atlas-btn { margin-right: -8px; }
+.bd-tag {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: var(--atlas-r-pill);
+  font-size: var(--atlas-fs-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+  color: var(--atlas-amber-ink); background: var(--atlas-amber-50); border: 1px dashed var(--atlas-amber-400);
+}
+
+/* Section heads inside the block: more room above than below. */
+.bd-sec { display: grid; gap: 10px; margin-top: 10px; }
+.bd-sec__head { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.bd-sec__title { margin: 0; font-size: 13.5px; font-weight: 650; letter-spacing: -0.005em; color: var(--atlas-forest); }
+.bd-sec__aside { margin-left: auto; font-size: 12px; color: var(--atlas-ink-soft); font-variant-numeric: tabular-nums; }
+
+/* Metric card: label + (i) + provenance, then the range and its unit, then one short line. */
+.bd-m {
+  display: grid; gap: 6px; align-content: start; min-width: 0; container-type: inline-size;
+  padding: 12px 14px 13px; border-radius: 14px; background: linear-gradient(170deg, #FFFFFF 0%, #F8FBF9 100%);
+  border: 1px solid rgba(24, 121, 78, 0.1); box-shadow: 0 1px 2px rgba(18, 61, 50, 0.04), 0 10px 22px -20px rgba(18, 61, 50, 0.4);
+}
+.bd-m__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.bd-m__label { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--atlas-ink-soft); }
+.bd-m__meta { margin: 0; font-size: 12px; line-height: 1.35; color: var(--atlas-ink-soft); }
+.bd-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; min-width: 0; }
+.bd-value > .atlas-mono {
+  font-size: clamp(15px, 10.5cqi, 22px); font-weight: 650; line-height: 1.15; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; color: var(--atlas-forest); overflow-wrap: normal;
+}
+.bd-unit { font-size: 12px; font-weight: 500; color: var(--atlas-ink-soft); white-space: nowrap; }
+
+/* 2 · The headline: potential production on a forest card, the figure in gold. */
+.bd-hero {
+  display: grid; gap: 6px; min-width: 0; container-type: inline-size; padding: 16px 20px 18px; border-radius: 16px; color: #EAF6EF;
+  background:
+    radial-gradient(90% 130% at 100% 0%, rgba(230, 170, 69, 0.18) 0%, transparent 60%),
+    linear-gradient(160deg, #1B5946 0%, var(--atlas-forest) 72%);
+  box-shadow: 0 2px 4px rgba(18, 61, 50, 0.12), 0 22px 40px -24px rgba(18, 61, 50, 0.75);
+}
+.bd-hero .bd-m__label { font-size: 13px; color: #CFE9DA; }
+.bd-hero .infotip { color: rgba(234, 246, 239, 0.78); }
+.bd-hero .infotip:hover, .bd-hero .infotip[aria-expanded="true"] { color: #FFFFFF; background: rgba(255, 255, 255, 0.12); }
+.bd-hero .infotip:focus-visible { outline: 2px solid var(--atlas-amber-300); outline-offset: 1px; }
+.bd-hero .atlas-prov[data-kind="simulated"] { color: #CFE9DA; background: rgba(255, 255, 255, 0.06); border-color: rgba(207, 233, 218, 0.55); }
+.bd-hero .atlas-prov:focus-visible { outline: 2px solid var(--atlas-amber-300); outline-offset: 2px; }
+.bd-value--hero { margin-top: 2px; }
+.bd-value--hero > .atlas-mono { font-size: clamp(24px, 8.5cqi, 38px); font-weight: 700; letter-spacing: -0.02em; color: var(--atlas-amber-300); }
+.bd-value--hero .bd-unit { font-size: 15px; font-weight: 600; color: rgba(234, 246, 239, 0.75); }
+.bd-hero__meta { margin: 0; font-size: 12.5px; line-height: 1.45; color: rgba(234, 246, 239, 0.8); }
+.bd-hero__meta b { color: #FFFFFF; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Card grids follow the panel's width (it can be dragged wider): one column, then two (WCO mass takes the
+   full row, next to nothing), then three. */
+.bd-cards { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@container bd (min-width: 360px) {
+  .bd-cards--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bd-cards--3 > :first-child { grid-column: 1 / -1; }
+  .bd-cards--lab { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bd-cards--lab > :first-child { grid-column: auto; }
+}
+@container bd (min-width: 620px) {
+  .bd-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bd-cards--3 > :first-child { grid-column: auto; }
+}
+
+/* 3 · Quality profile: laboratory values on a sage wash (the simulated figures above stay white). The unit sits
+   on its own line under each range, so the three cards read alike at any width. */
+.bd-cards--lab .bd-value { display: grid; gap: 2px; }
+.bd-cards--lab .bd-m {
+  background: linear-gradient(170deg, rgba(242, 248, 244, 0.95) 0%, rgba(228, 242, 233, 0.85) 100%);
+  border-color: rgba(24, 121, 78, 0.1); box-shadow: none;
+}
+
+/* 4 · Calculation details: quiet disclosure rows; an open row becomes a white sheet. */
+.bd-details { display: grid; gap: 6px; }
+.bd-detail { border-radius: 12px; background: rgba(242, 248, 244, 0.8); transition: background-color var(--ds-dur) var(--ds-ease), box-shadow var(--ds-dur) var(--ds-ease); }
+.bd-detail[open] { background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(24, 121, 78, 0.12), 0 10px 22px -20px rgba(18, 61, 50, 0.4); }
+.bd-detail > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; padding: 0 12px 0 14px;
+  list-style: none; cursor: pointer; border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--atlas-ink);
+  transition: color var(--ds-dur) var(--ds-ease), background-color var(--ds-dur) var(--ds-ease);
+}
+.bd-detail > summary::-webkit-details-marker { display: none; }
+.bd-detail > summary:hover { color: var(--atlas-forest); background: rgba(221, 243, 229, 0.6); }
+.bd-detail[open] > summary:hover { background: transparent; }
+.bd-detail > summary:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 2px; }
+.bd-detail__chev { flex-shrink: 0; color: var(--atlas-ink-soft); transition: transform 220ms var(--ds-ease); }
+.bd-detail[open] .bd-detail__chev { transform: rotate(180deg); color: var(--atlas-emerald); }
+.bd-detail__body { display: grid; gap: 10px; padding: 0 14px 14px; font-size: 12.5px; line-height: 1.55; color: var(--atlas-ink-soft); }
+.bd-detail__body p, .bd-detail__body ul { margin: 0; max-width: 72ch; }
+.bd-detail__body ul { padding-left: 18px; display: grid; gap: 4px; }
+.bd-detail__body b { color: var(--atlas-ink); font-weight: 600; }
+.bd-table { overflow-x: auto; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(24, 121, 78, 0.09); }
+.bd-table table.ws-metrics { width: 100%; font-size: 12.5px; }
+.bd-table table.ws-metrics caption { caption-side: top; text-align: left; padding: 9px 12px 7px; font-size: 12px; font-weight: 600; color: var(--atlas-ink-soft); }
+.bd-table table.ws-metrics tr > :is(td, th) { padding: 7px 12px; }
+.bd-table table.ws-metrics tbody td { height: 34px; font-variant-numeric: tabular-nums; color: var(--atlas-ink); }
+
+/* Phone-width panels: the per-sample tables fit without sideways scrolling. */
+@container bd (max-width: 440px) {
+  .bd-detail__body { padding: 0 10px 12px; }
+  .bd-table table.ws-metrics tr > :is(td, th) { padding: 6px 6px; }
+  .bd-table table.ws-metrics tr > :is(td, th):first-child { padding-left: 10px; }
+  .bd-table table.ws-metrics tr > :is(td, th):last-child { padding-right: 10px; }
+  .bd-table table.ws-metrics tbody td { font-size: 12px; }
+  .bd-table table.ws-metrics thead :is(.th2__label, .th2__unit) { font-size: 10.5px; letter-spacing: 0.02em; }
+}
+
+.bd-note { margin: 2px 0 0; max-width: 72ch; font-size: 12px; line-height: 1.5; color: var(--atlas-ink-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-detail__chev, .bd-input, .bd-field, .bd-detail { transition: none; }
+}
+@media print {
+  .bd-hero { background: #FFFFFF !important; color: var(--atlas-ink); box-shadow: none; border: 1px solid #DDE6E0; }
+  .bd-hero .bd-m__label, .bd-hero__meta, .bd-value--hero .bd-unit { color: var(--atlas-ink-soft); }
+  .bd-value--hero > .atlas-mono { color: var(--atlas-amber-ink); }
+}

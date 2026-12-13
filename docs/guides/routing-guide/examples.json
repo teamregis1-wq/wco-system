@@ -1,0 +1,7951 @@
+{
+ "origin": {
+  "lat": 13.7839,
+  "lng": 121.0663,
+  "label": "centre of the 42 pinned Alangilan establishments"
+ },
+ "radius_km": 2.0,
+ "ranking": {
+  "0.0": {
+   "origin": {
+    "lat": 13.7839,
+    "lng": 121.0663
+   },
+   "parameters": {
+    "origin_lat": 13.7839,
+    "origin_lng": 121.0663,
+    "top_n": 8,
+    "search_radius_km": 2.0,
+    "weight_volume": 0.0,
+    "wco_basis": "latest_week",
+    "min_wco_liters": 0.0,
+    "establishment_types": null,
+    "barangays": null,
+    "cost_metric": "distance"
+   },
+   "routing_source": "osrm",
+   "candidates_considered": 50,
+   "excluded_below_min_wco": 0,
+   "excluded_unreachable": 0,
+   "ranked_count": 50,
+   "results": [
+    {
+     "rank": 1,
+     "establishment_id": 477,
+     "wco_code": "CR286",
+     "name": "EDGARDO FERNANDEZ FOOD SERVICES",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.783872,
+     "lng": 121.066046,
+     "data_source": "observed",
+     "wco_liters": 14.01,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.122,
+     "road_duration_min": 0.5,
+     "straight_line_km": 0.028,
+     "volume_score": 0.2618,
+     "proximity_score": 1.0,
+     "composite_score": 1.0,
+     "liters_per_km": 115.21,
+     "flags": []
+    },
+    {
+     "rank": 2,
+     "establishment_id": 282,
+     "wco_code": "CR122",
+     "name": "CRISSANTA'S RESTAURANT",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.784361,
+     "lng": 121.068621,
+     "data_source": "observed",
+     "wco_liters": 22.01,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.299,
+     "road_duration_min": 0.9,
+     "straight_line_km": 0.256,
+     "volume_score": 0.4613,
+     "proximity_score": 0.9589,
+     "composite_score": 0.9589,
+     "liters_per_km": 73.54,
+     "flags": []
+    },
+    {
+     "rank": 3,
+     "establishment_id": 284,
+     "wco_code": "CR124",
+     "name": "MJCA'S RESTAURANT",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.784361,
+     "lng": 121.068621,
+     "data_source": "observed",
+     "wco_liters": 10.49,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.299,
+     "road_duration_min": 0.9,
+     "straight_line_km": 0.256,
+     "volume_score": 0.1741,
+     "proximity_score": 0.9589,
+     "composite_score": 0.9589,
+     "liters_per_km": 35.05,
+     "flags": []
+    },
+    {
+     "rank": 4,
+     "establishment_id": 257,
+     "wco_code": "CR099",
+     "name": "FORUM FOOD SERVICES",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.784361,
+     "lng": 121.068621,
+     "data_source": "observed",
+     "wco_liters": 9.43,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.299,
+     "road_duration_min": 0.9,
+     "straight_line_km": 0.256,
+     "volume_score": 0.1476,
+     "proximity_score": 0.9589,
+     "composite_score": 0.9589,
+     "liters_per_km": 31.51,
+     "flags": []
+    },
+    {
+     "rank": 5,
+     "establishment_id": 285,
+     "wco_code": "CR125",
+     "name": "BB CAF\u00c9 \u2013 BATANGAS CITY",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.784361,
+     "lng": 121.068621,
+     "data_source": "observed",
+     "wco_liters": 6.57,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.299,
+     "road_duration_min": 0.9,
+     "straight_line_km": 0.256,
+     "volume_score": 0.0763,
+     "proximity_score": 0.9589,
+     "composite_score": 0.9589,
+     "liters_per_km": 21.95,
+     "flags": []
+    },
+    {
+     "rank": 6,
+     "establishment_id": 261,
+     "wco_code": "FF030",
+     "name": "KWATOGS ALANGILAN",
+     "type": "fast_food",
+     "barangay": "Alangilan",
+     "lat": 13.782452,
+     "lng": 121.068272,
+     "data_source": "observed",
+     "wco_liters": 32.93,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.473,
+     "road_duration_min": 1.0,
+     "straight_line_km": 0.267,
+     "volume_score": 0.7337,
+     "proximity_score": 0.9188,
+     "composite_score": 0.9188,
+     "liters_per_km": 69.6,
+     "flags": []
+    },
+    {
+     "rank": 7,
+     "establishment_id": 176,
+     "wco_code": "CR038",
+     "name": "KUCHI FOOD HUB",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.782452,
+     "lng": 121.068272,
+     "data_source": "observed",
+     "wco_liters": 22.96,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.473,
+     "road_duration_min": 1.0,
+     "straight_line_km": 0.267,
+     "volume_score": 0.485,
+     "proximity_score": 0.9188,
+     "composite_score": 0.9188,
+     "liters_per_km": 48.53,
+     "flags": []
+    },
+    {
+     "rank": 8,
+     "establishment_id": 267,
+     "wco_code": "CR108",
+     "name": "YUMGYUPSARAP KOREAN RESTAURANT",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.782452,
+     "lng": 121.068272,
+     "data_source": "observed",
+     "wco_liters": 21.69,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.473,
+     "road_duration_min": 1.0,
+     "straight_line_km": 0.267,
+     "volume_score": 0.4534,
+     "proximity_score": 0.9188,
+     "composite_score": 0.9188,
+     "liters_per_km": 45.85,
+     "flags": []
+    }
+   ],
+   "model_version": null,
+   "warnings": [
+    "More establishments match; only the 50 nearest (straight-line) within the radius were considered."
+   ],
+   "units": {
+    "wco_liters": "liters per week (on wco_basis_used)",
+    "road_distance_km": "km",
+    "road_duration_min": "minutes",
+    "straight_line_km": "km (great-circle)",
+    "liters_per_km": "liters per road km",
+    "scores": "0\u20131, relative to the candidates ranked in this response"
+   },
+   "cached": false,
+   "generated_at": "2026-12-06T00:45:22.800560Z"
+  },
+  "0.5": {
+   "origin": {
+    "lat": 13.7839,
+    "lng": 121.0663
+   },
+   "parameters": {
+    "origin_lat": 13.7839,
+    "origin_lng": 121.0663,
+    "top_n": 8,
+    "search_radius_km": 2.0,
+    "weight_volume": 0.5,
+    "wco_basis": "latest_week",
+    "min_wco_liters": 0.0,
+    "establishment_types": null,
+    "barangays": null,
+    "cost_metric": "distance"
+   },
+   "routing_source": "osrm",
+   "candidates_considered": 50,
+   "excluded_below_min_wco": 0,
+   "excluded_unreachable": 0,
+   "ranked_count": 50,
+   "results": [
+    {
+     "rank": 1,
+     "establishment_id": 261,
+     "wco_code": "FF030",
+     "name": "KWATOGS ALANGILAN",
+     "type": "fast_food",
+     "barangay": "Alangilan",
+     "lat": 13.782452,
+     "lng": 121.068272,
+     "data_source": "observed",
+     "wco_liters": 32.93,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.473,
+     "road_duration_min": 1.0,
+     "straight_line_km": 0.267,
+     "volume_score": 0.7337,
+     "proximity_score": 0.9188,
+     "composite_score": 0.8262,
+     "liters_per_km": 69.6,
+     "flags": []
+    },
+    {
+     "rank": 2,
+     "establishment_id": 282,
+     "wco_code": "CR122",
+     "name": "CRISSANTA'S RESTAURANT",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.784361,
+     "lng": 121.068621,
+     "data_source": "observed",
+     "wco_liters": 22.01,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.299,
+     "road_duration_min": 0.9,
+     "straight_line_km": 0.256,
+     "volume_score": 0.4613,
+     "proximity_score": 0.9589,
+     "composite_score": 0.7101,
+     "liters_per_km": 73.54,
+     "flags": []
+    },
+    {
+     "rank": 3,
+     "establishment_id": 176,
+     "wco_code": "CR038",
+     "name": "KUCHI FOOD HUB",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.782452,
+     "lng": 121.068272,
+     "data_source": "observed",
+     "wco_liters": 22.96,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.473,
+     "road_duration_min": 1.0,
+     "straight_line_km": 0.267,
+     "volume_score": 0.485,
+     "proximity_score": 0.9188,
+     "composite_score": 0.7019,
+     "liters_per_km": 48.53,
+     "flags": []
+    },
+    {
+     "rank": 4,
+     "establishment_id": 267,
+     "wco_code": "CR108",
+     "name": "YUMGYUPSARAP KOREAN RESTAURANT",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.782452,
+     "lng": 121.068272,
+     "data_source": "observed",
+     "wco_liters": 21.69,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.473,
+     "road_duration_min": 1.0,
+     "straight_line_km": 0.267,
+     "volume_score": 0.4534,
+     "proximity_score": 0.9188,
+     "composite_score": 0.6861,
+     "liters_per_km": 45.85,
+     "flags": []
+    },
+    {
+     "rank": 5,
+     "establishment_id": 266,
+     "wco_code": "CR107",
+     "name": "IRENE'S BULALO SA KUBO",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.786056,
+     "lng": 121.069195,
+     "data_source": "observed",
+     "wco_liters": 20.8,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.497,
+     "road_duration_min": 1.1,
+     "straight_line_km": 0.394,
+     "volume_score": 0.4312,
+     "proximity_score": 0.9132,
+     "composite_score": 0.6722,
+     "liters_per_km": 41.82,
+     "flags": []
+    },
+    {
+     "rank": 6,
+     "establishment_id": 477,
+     "wco_code": "CR286",
+     "name": "EDGARDO FERNANDEZ FOOD SERVICES",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.783872,
+     "lng": 121.066046,
+     "data_source": "observed",
+     "wco_liters": 14.01,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.122,
+     "road_duration_min": 0.5,
+     "straight_line_km": 0.028,
+     "volume_score": 0.2618,
+     "proximity_score": 1.0,
+     "composite_score": 0.6309,
+     "liters_per_km": 115.21,
+     "flags": []
+    },
+    {
+     "rank": 7,
+     "establishment_id": 146,
+     "wco_code": "FF005",
+     "name": "A&J CULINARY FUSION FOOD SERVICES",
+     "type": "fast_food",
+     "barangay": "Alangilan",
+     "lat": 13.789492,
+     "lng": 121.062504,
+     "data_source": "observed",
+     "wco_liters": 43.61,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 3.763,
+     "road_duration_min": 7.5,
+     "straight_line_km": 0.745,
+     "volume_score": 1.0,
+     "proximity_score": 0.1586,
+     "composite_score": 0.5793,
+     "liters_per_km": 11.59,
+     "flags": []
+    },
+    {
+     "rank": 8,
+     "establishment_id": 284,
+     "wco_code": "CR124",
+     "name": "MJCA'S RESTAURANT",
+     "type": "restaurant",
+     "barangay": "Alangilan",
+     "lat": 13.784361,
+     "lng": 121.068621,
+     "data_source": "observed",
+     "wco_liters": 10.49,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.299,
+     "road_duration_min": 0.9,
+     "straight_line_km": 0.256,
+     "volume_score": 0.1741,
+     "proximity_score": 0.9589,
+     "composite_score": 0.5665,
+     "liters_per_km": 35.05,
+     "flags": []
+    }
+   ],
+   "model_version": null,
+   "warnings": [
+    "More establishments match; only the 50 nearest (straight-line) within the radius were considered."
+   ],
+   "units": {
+    "wco_liters": "liters per week (on wco_basis_used)",
+    "road_distance_km": "km",
+    "road_duration_min": "minutes",
+    "straight_line_km": "km (great-circle)",
+    "liters_per_km": "liters per road km",
+    "scores": "0\u20131, relative to the candidates ranked in this response"
+   },
+   "cached": false,
+   "generated_at": "2026-12-06T00:45:24.984219Z"
+  },
+  "1.0": {
+   "origin": {
+    "lat": 13.7839,
+    "lng": 121.0663
+   },
+   "parameters": {
+    "origin_lat": 13.7839,
+    "origin_lng": 121.0663,
+    "top_n": 8,
+    "search_radius_km": 2.0,
+    "weight_volume": 1.0,
+    "wco_basis": "latest_week",
+    "min_wco_liters": 0.0,
+    "establishment_types": null,
+    "barangays": null,
+    "cost_metric": "distance"
+   },
+   "routing_source": "osrm",
+   "candidates_considered": 50,
+   "excluded_below_min_wco": 0,
+   "excluded_unreachable": 0,
+   "ranked_count": 50,
+   "results": [
+    {
+     "rank": 1,
+     "establishment_id": 146,
+     "wco_code": "FF005",
+     "name": "A&J CULINARY FUSION FOOD SERVICES",
+     "type": "fast_food",
+     "barangay": "Alangilan",
+     "lat": 13.789492,
+     "lng": 121.062504,
+     "data_source": "observed",
+     "wco_liters": 43.61,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 3.763,
+     "road_duration_min": 7.5,
+     "straight_line_km": 0.745,
+     "volume_score": 1.0,
+     "proximity_score": 0.1586,
+     "composite_score": 1.0,
+     "liters_per_km": 11.59,
+     "flags": []
+    },
+    {
+     "rank": 2,
+     "establishment_id": 389,
+     "wco_code": "FF051",
+     "name": "MCINFINITY FOODS, INC.",
+     "type": "fast_food",
+     "barangay": "Alangilan",
+     "lat": 13.78176,
+     "lng": 121.056228,
+     "data_source": "observed",
+     "wco_liters": 40.97,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 4.45,
+     "road_duration_min": 4.1,
+     "straight_line_km": 1.113,
+     "volume_score": 0.9342,
+     "proximity_score": 0.0,
+     "composite_score": 0.9342,
+     "liters_per_km": 9.21,
+     "flags": []
+    },
+    {
+     "rank": 3,
+     "establishment_id": 204,
+     "wco_code": "FF018",
+     "name": "CHOWKING",
+     "type": "fast_food",
+     "barangay": "Alangilan",
+     "lat": 13.786513,
+     "lng": 121.059297,
+     "data_source": "observed",
+     "wco_liters": 37.44,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 3.827,
+     "road_duration_min": 3.7,
+     "straight_line_km": 0.81,
+     "volume_score": 0.8461,
+     "proximity_score": 0.1439,
+     "composite_score": 0.8461,
+     "liters_per_km": 9.78,
+     "flags": []
+    },
+    {
+     "rank": 4,
+     "establishment_id": 388,
+     "wco_code": "FF050",
+     "name": "BOOMTOWN FOOD HAVEN CORP.",
+     "type": "fast_food",
+     "barangay": "Alangilan",
+     "lat": 13.78176,
+     "lng": 121.056228,
+     "data_source": "observed",
+     "wco_liters": 35.2,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 4.45,
+     "road_duration_min": 4.1,
+     "straight_line_km": 1.113,
+     "volume_score": 0.7903,
+     "proximity_score": 0.0,
+     "composite_score": 0.7903,
+     "liters_per_km": 7.91,
+     "flags": []
+    },
+    {
+     "rank": 5,
+     "establishment_id": 387,
+     "wco_code": "FF049",
+     "name": "BATANGAS BAY CITIFOOD CORP.",
+     "type": "fast_food",
+     "barangay": "Alangilan",
+     "lat": 13.78176,
+     "lng": 121.056228,
+     "data_source": "observed",
+     "wco_liters": 34.29,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 4.45,
+     "road_duration_min": 4.1,
+     "straight_line_km": 1.113,
+     "volume_score": 0.7676,
+     "proximity_score": 0.0,
+     "composite_score": 0.7676,
+     "liters_per_km": 7.71,
+     "flags": []
+    },
+    {
+     "rank": 6,
+     "establishment_id": 261,
+     "wco_code": "FF030",
+     "name": "KWATOGS ALANGILAN",
+     "type": "fast_food",
+     "barangay": "Alangilan",
+     "lat": 13.782452,
+     "lng": 121.068272,
+     "data_source": "observed",
+     "wco_liters": 32.93,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 0.473,
+     "road_duration_min": 1.0,
+     "straight_line_km": 0.267,
+     "volume_score": 0.7337,
+     "proximity_score": 0.9188,
+     "composite_score": 0.7337,
+     "liters_per_km": 69.6,
+     "flags": []
+    },
+    {
+     "rank": 7,
+     "establishment_id": 205,
+     "wco_code": "FF019",
+     "name": "JOLLIBEE",
+     "type": "fast_food",
+     "barangay": "Poblacion (number not given)",
+     "lat": 13.773388,
+     "lng": 121.069297,
+     "data_source": "observed",
+     "wco_liters": 28.65,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 2.494,
+     "road_duration_min": 3.6,
+     "straight_line_km": 1.213,
+     "volume_score": 0.6269,
+     "proximity_score": 0.4519,
+     "composite_score": 0.6269,
+     "liters_per_km": 11.49,
+     "flags": []
+    },
+    {
+     "rank": 8,
+     "establishment_id": 203,
+     "wco_code": "FF017",
+     "name": "SHAKEY'S",
+     "type": "fast_food",
+     "barangay": null,
+     "lat": 13.788512,
+     "lng": 121.060484,
+     "data_source": "observed",
+     "wco_liters": 26.77,
+     "wco_basis_used": "latest_week",
+     "wco_data_date": "2026-11-23",
+     "road_distance_km": 3.632,
+     "road_duration_min": 3.8,
+     "straight_line_km": 0.811,
+     "volume_score": 0.58,
+     "proximity_score": 0.189,
+     "composite_score": 0.58,
+     "liters_per_km": 7.37,
+     "flags": []
+    }
+   ],
+   "model_version": null,
+   "warnings": [
+    "More establishments match; only the 50 nearest (straight-line) within the radius were considered."
+   ],
+   "units": {
+    "wco_liters": "liters per week (on wco_basis_used)",
+    "road_distance_km": "km",
+    "road_duration_min": "minutes",
+    "straight_line_km": "km (great-circle)",
+    "liters_per_km": "liters per road km",
+    "scores": "0\u20131, relative to the candidates ranked in this response"
+   },
+   "cached": false,
+   "generated_at": "2026-12-06T00:45:26.908606Z"
+  }
+ },
+ "ranking_all": {
+  "origin": {
+   "lat": 13.7839,
+   "lng": 121.0663
+  },
+  "parameters": {
+   "origin_lat": 13.7839,
+   "origin_lng": 121.0663,
+   "top_n": 50,
+   "search_radius_km": 2.0,
+   "weight_volume": 0.5,
+   "wco_basis": "latest_week",
+   "min_wco_liters": 0.0,
+   "establishment_types": null,
+   "barangays": null,
+   "cost_metric": "distance"
+  },
+  "routing_source": "osrm",
+  "candidates_considered": 50,
+  "excluded_below_min_wco": 0,
+  "excluded_unreachable": 0,
+  "ranked_count": 50,
+  "results": [
+   {
+    "rank": 1,
+    "establishment_id": 261,
+    "wco_code": "FF030",
+    "name": "KWATOGS ALANGILAN",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 32.93,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.7337,
+    "proximity_score": 0.9188,
+    "composite_score": 0.8262,
+    "liters_per_km": 69.6,
+    "flags": []
+   },
+   {
+    "rank": 2,
+    "establishment_id": 282,
+    "wco_code": "CR122",
+    "name": "CRISSANTA'S RESTAURANT",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.784361,
+    "lng": 121.068621,
+    "data_source": "observed",
+    "wco_liters": 22.01,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.299,
+    "road_duration_min": 0.9,
+    "straight_line_km": 0.256,
+    "volume_score": 0.4613,
+    "proximity_score": 0.9589,
+    "composite_score": 0.7101,
+    "liters_per_km": 73.54,
+    "flags": []
+   },
+   {
+    "rank": 3,
+    "establishment_id": 176,
+    "wco_code": "CR038",
+    "name": "KUCHI FOOD HUB",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 22.96,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.485,
+    "proximity_score": 0.9188,
+    "composite_score": 0.7019,
+    "liters_per_km": 48.53,
+    "flags": []
+   },
+   {
+    "rank": 4,
+    "establishment_id": 267,
+    "wco_code": "CR108",
+    "name": "YUMGYUPSARAP KOREAN RESTAURANT",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 21.69,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.4534,
+    "proximity_score": 0.9188,
+    "composite_score": 0.6861,
+    "liters_per_km": 45.85,
+    "flags": []
+   },
+   {
+    "rank": 5,
+    "establishment_id": 266,
+    "wco_code": "CR107",
+    "name": "IRENE'S BULALO SA KUBO",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.786056,
+    "lng": 121.069195,
+    "data_source": "observed",
+    "wco_liters": 20.8,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.497,
+    "road_duration_min": 1.1,
+    "straight_line_km": 0.394,
+    "volume_score": 0.4312,
+    "proximity_score": 0.9132,
+    "composite_score": 0.6722,
+    "liters_per_km": 41.82,
+    "flags": []
+   },
+   {
+    "rank": 6,
+    "establishment_id": 477,
+    "wco_code": "CR286",
+    "name": "EDGARDO FERNANDEZ FOOD SERVICES",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.783872,
+    "lng": 121.066046,
+    "data_source": "observed",
+    "wco_liters": 14.01,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.122,
+    "road_duration_min": 0.5,
+    "straight_line_km": 0.028,
+    "volume_score": 0.2618,
+    "proximity_score": 1.0,
+    "composite_score": 0.6309,
+    "liters_per_km": 115.21,
+    "flags": []
+   },
+   {
+    "rank": 7,
+    "establishment_id": 146,
+    "wco_code": "FF005",
+    "name": "A&J CULINARY FUSION FOOD SERVICES",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.789492,
+    "lng": 121.062504,
+    "data_source": "observed",
+    "wco_liters": 43.61,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.763,
+    "road_duration_min": 7.5,
+    "straight_line_km": 0.745,
+    "volume_score": 1.0,
+    "proximity_score": 0.1586,
+    "composite_score": 0.5793,
+    "liters_per_km": 11.59,
+    "flags": []
+   },
+   {
+    "rank": 8,
+    "establishment_id": 284,
+    "wco_code": "CR124",
+    "name": "MJCA'S RESTAURANT",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.784361,
+    "lng": 121.068621,
+    "data_source": "observed",
+    "wco_liters": 10.49,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.299,
+    "road_duration_min": 0.9,
+    "straight_line_km": 0.256,
+    "volume_score": 0.1741,
+    "proximity_score": 0.9589,
+    "composite_score": 0.5665,
+    "liters_per_km": 35.05,
+    "flags": []
+   },
+   {
+    "rank": 9,
+    "establishment_id": 257,
+    "wco_code": "CR099",
+    "name": "FORUM FOOD SERVICES",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.784361,
+    "lng": 121.068621,
+    "data_source": "observed",
+    "wco_liters": 9.43,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.299,
+    "road_duration_min": 0.9,
+    "straight_line_km": 0.256,
+    "volume_score": 0.1476,
+    "proximity_score": 0.9589,
+    "composite_score": 0.5533,
+    "liters_per_km": 31.51,
+    "flags": []
+   },
+   {
+    "rank": 10,
+    "establishment_id": 405,
+    "wco_code": "CR220",
+    "name": "HUMFREY'S PIZZA HOUSE",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.777792,
+    "lng": 121.063545,
+    "data_source": "observed",
+    "wco_liters": 20.96,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.557,
+    "road_duration_min": 3.0,
+    "straight_line_km": 0.741,
+    "volume_score": 0.4352,
+    "proximity_score": 0.6683,
+    "composite_score": 0.5517,
+    "liters_per_km": 13.46,
+    "flags": []
+   },
+   {
+    "rank": 11,
+    "establishment_id": 205,
+    "wco_code": "FF019",
+    "name": "JOLLIBEE",
+    "type": "fast_food",
+    "barangay": "Poblacion (number not given)",
+    "lat": 13.773388,
+    "lng": 121.069297,
+    "data_source": "observed",
+    "wco_liters": 28.65,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 2.494,
+    "road_duration_min": 3.6,
+    "straight_line_km": 1.213,
+    "volume_score": 0.6269,
+    "proximity_score": 0.4519,
+    "composite_score": 0.5394,
+    "liters_per_km": 11.49,
+    "flags": []
+   },
+   {
+    "rank": 12,
+    "establishment_id": 446,
+    "wco_code": "CR260",
+    "name": "MGM KITCHENETTE",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 9.63,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.1526,
+    "proximity_score": 0.9188,
+    "composite_score": 0.5357,
+    "liters_per_km": 20.36,
+    "flags": []
+   },
+   {
+    "rank": 13,
+    "establishment_id": 316,
+    "wco_code": "CR154",
+    "name": "JORGE'S CAFE",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 9.09,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.1392,
+    "proximity_score": 0.9188,
+    "composite_score": 0.529,
+    "liters_per_km": 19.21,
+    "flags": []
+   },
+   {
+    "rank": 14,
+    "establishment_id": 285,
+    "wco_code": "CR125",
+    "name": "BB CAF\u00c9 \u2013 BATANGAS CITY",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.784361,
+    "lng": 121.068621,
+    "data_source": "observed",
+    "wco_liters": 6.57,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.299,
+    "road_duration_min": 0.9,
+    "straight_line_km": 0.256,
+    "volume_score": 0.0763,
+    "proximity_score": 0.9589,
+    "composite_score": 0.5176,
+    "liters_per_km": 21.95,
+    "flags": []
+   },
+   {
+    "rank": 15,
+    "establishment_id": 300,
+    "wco_code": "CR138",
+    "name": "J' ALTHEA'S WINGSPOT GRILL AND RESTAURANT",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 7.42,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.0975,
+    "proximity_score": 0.9188,
+    "composite_score": 0.5081,
+    "liters_per_km": 15.68,
+    "flags": []
+   },
+   {
+    "rank": 16,
+    "establishment_id": 447,
+    "wco_code": "CR261",
+    "name": "THE BARISTA PROJECT",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 7.25,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.0933,
+    "proximity_score": 0.9188,
+    "composite_score": 0.506,
+    "liters_per_km": 15.32,
+    "flags": []
+   },
+   {
+    "rank": 17,
+    "establishment_id": 448,
+    "wco_code": "CR262",
+    "name": "BUT FIRST COFFEE - ALANGILAN",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 7.11,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.0898,
+    "proximity_score": 0.9188,
+    "composite_score": 0.5043,
+    "liters_per_km": 15.03,
+    "flags": []
+   },
+   {
+    "rank": 18,
+    "establishment_id": 204,
+    "wco_code": "FF018",
+    "name": "CHOWKING",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.786513,
+    "lng": 121.059297,
+    "data_source": "observed",
+    "wco_liters": 37.44,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.827,
+    "road_duration_min": 3.7,
+    "straight_line_km": 0.81,
+    "volume_score": 0.8461,
+    "proximity_score": 0.1439,
+    "composite_score": 0.495,
+    "liters_per_km": 9.78,
+    "flags": []
+   },
+   {
+    "rank": 19,
+    "establishment_id": 291,
+    "wco_code": "CR131",
+    "name": "LYND'S CAF\u00c9",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.785169,
+    "lng": 121.072485,
+    "data_source": "observed",
+    "wco_liters": 10.7,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.051,
+    "road_duration_min": 2.4,
+    "straight_line_km": 0.683,
+    "volume_score": 0.1793,
+    "proximity_score": 0.7854,
+    "composite_score": 0.4823,
+    "liters_per_km": 10.18,
+    "flags": []
+   },
+   {
+    "rank": 20,
+    "establishment_id": 283,
+    "wco_code": "CR123",
+    "name": "BUTCH SEAFOOD AND GRILL RESTAURANT CORPORATION",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.777609,
+    "lng": 121.067054,
+    "data_source": "observed",
+    "wco_liters": 10.47,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.027,
+    "road_duration_min": 1.6,
+    "straight_line_km": 0.704,
+    "volume_score": 0.1736,
+    "proximity_score": 0.7907,
+    "composite_score": 0.4821,
+    "liters_per_km": 10.19,
+    "flags": []
+   },
+   {
+    "rank": 21,
+    "establishment_id": 437,
+    "wco_code": "CR251",
+    "name": "KAFFEINE CAF\u00c9",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 4.82,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.0327,
+    "proximity_score": 0.9188,
+    "composite_score": 0.4757,
+    "liters_per_km": 10.19,
+    "flags": []
+   },
+   {
+    "rank": 22,
+    "establishment_id": 153,
+    "wco_code": "CR018",
+    "name": "JB'S GRILL AND RESTAURANT",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 4.67,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.0289,
+    "proximity_score": 0.9188,
+    "composite_score": 0.4739,
+    "liters_per_km": 9.87,
+    "flags": []
+   },
+   {
+    "rank": 23,
+    "establishment_id": 389,
+    "wco_code": "FF051",
+    "name": "MCINFINITY FOODS, INC.",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "data_source": "observed",
+    "wco_liters": 40.97,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 4.45,
+    "road_duration_min": 4.1,
+    "straight_line_km": 1.113,
+    "volume_score": 0.9342,
+    "proximity_score": 0.0,
+    "composite_score": 0.4671,
+    "liters_per_km": 9.21,
+    "flags": []
+   },
+   {
+    "rank": 24,
+    "establishment_id": 348,
+    "wco_code": "CR177",
+    "name": "GETROCKS FOOD AND BEVERAGE TRADING",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.785169,
+    "lng": 121.072485,
+    "data_source": "observed",
+    "wco_liters": 9.3,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.051,
+    "road_duration_min": 2.4,
+    "straight_line_km": 0.683,
+    "volume_score": 0.1444,
+    "proximity_score": 0.7854,
+    "composite_score": 0.4649,
+    "liters_per_km": 8.85,
+    "flags": []
+   },
+   {
+    "rank": 25,
+    "establishment_id": 293,
+    "wco_code": "CR132",
+    "name": "EF CAFE & RESTAURANT",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 3.94,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.0107,
+    "proximity_score": 0.9188,
+    "composite_score": 0.4648,
+    "liters_per_km": 8.33,
+    "flags": []
+   },
+   {
+    "rank": 26,
+    "establishment_id": 442,
+    "wco_code": "CR256",
+    "name": "BLACK-PEARL CAFE",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 3.51,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.0,
+    "proximity_score": 0.9188,
+    "composite_score": 0.4594,
+    "liters_per_km": 7.42,
+    "flags": []
+   },
+   {
+    "rank": 27,
+    "establishment_id": 307,
+    "wco_code": "CR145",
+    "name": "TAMBAYAN 101 RESTAURANT",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.785169,
+    "lng": 121.072485,
+    "data_source": "observed",
+    "wco_liters": 8.79,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.051,
+    "road_duration_min": 2.4,
+    "straight_line_km": 0.683,
+    "volume_score": 0.1317,
+    "proximity_score": 0.7854,
+    "composite_score": 0.4585,
+    "liters_per_km": 8.37,
+    "flags": []
+   },
+   {
+    "rank": 28,
+    "establishment_id": 305,
+    "wco_code": "CR143",
+    "name": "MELATO CAFE",
+    "type": "restaurant",
+    "barangay": "Kumintang Ilaya",
+    "lat": 13.773579,
+    "lng": 121.066105,
+    "data_source": "observed",
+    "wco_liters": 12.24,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.487,
+    "road_duration_min": 2.0,
+    "straight_line_km": 1.148,
+    "volume_score": 0.2177,
+    "proximity_score": 0.6845,
+    "composite_score": 0.4511,
+    "liters_per_km": 8.23,
+    "flags": []
+   },
+   {
+    "rank": 29,
+    "establishment_id": 290,
+    "wco_code": "CR130",
+    "name": "DICETOWER BOARDGAME CAFE",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.785169,
+    "lng": 121.072485,
+    "data_source": "observed",
+    "wco_liters": 7.89,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.051,
+    "road_duration_min": 2.4,
+    "straight_line_km": 0.683,
+    "volume_score": 0.1092,
+    "proximity_score": 0.7854,
+    "composite_score": 0.4473,
+    "liters_per_km": 7.51,
+    "flags": []
+   },
+   {
+    "rank": 30,
+    "establishment_id": 378,
+    "wco_code": "CR204",
+    "name": "SWEET TOOTH",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.780549,
+    "lng": 121.06531,
+    "data_source": "observed",
+    "wco_liters": 7.88,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.072,
+    "road_duration_min": 2.1,
+    "straight_line_km": 0.388,
+    "volume_score": 0.109,
+    "proximity_score": 0.7803,
+    "composite_score": 0.4446,
+    "liters_per_km": 7.35,
+    "flags": []
+   },
+   {
+    "rank": 31,
+    "establishment_id": 443,
+    "wco_code": "CR257",
+    "name": "JUNCTION 68 CAF\u00c9 \u2013 BATANGAS",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.777323,
+    "lng": 121.066306,
+    "data_source": "observed",
+    "wco_liters": 8.11,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.128,
+    "road_duration_min": 1.7,
+    "straight_line_km": 0.731,
+    "volume_score": 0.1147,
+    "proximity_score": 0.7676,
+    "composite_score": 0.4411,
+    "liters_per_km": 7.19,
+    "flags": []
+   },
+   {
+    "rank": 32,
+    "establishment_id": 289,
+    "wco_code": "CR129",
+    "name": "BUTTERED TOAST AND COFFEE ALANGILAN",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.785169,
+    "lng": 121.072485,
+    "data_source": "observed",
+    "wco_liters": 7.35,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.051,
+    "road_duration_min": 2.4,
+    "straight_line_km": 0.683,
+    "volume_score": 0.0958,
+    "proximity_score": 0.7854,
+    "composite_score": 0.4406,
+    "liters_per_km": 7.0,
+    "flags": []
+   },
+   {
+    "rank": 33,
+    "establishment_id": 408,
+    "wco_code": "CR223",
+    "name": "PRONTO CAF\u00c9",
+    "type": "restaurant",
+    "barangay": "Kumintang Ilaya",
+    "lat": 13.773579,
+    "lng": 121.066105,
+    "data_source": "observed",
+    "wco_liters": 11.28,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.487,
+    "road_duration_min": 2.0,
+    "straight_line_km": 1.148,
+    "volume_score": 0.1938,
+    "proximity_score": 0.6845,
+    "composite_score": 0.4392,
+    "liters_per_km": 7.59,
+    "flags": []
+   },
+   {
+    "rank": 34,
+    "establishment_id": 258,
+    "wco_code": "CR100",
+    "name": "INHINYERO TEA HOUSE",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.785169,
+    "lng": 121.072485,
+    "data_source": "observed",
+    "wco_liters": 6.92,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.051,
+    "road_duration_min": 2.4,
+    "straight_line_km": 0.683,
+    "volume_score": 0.085,
+    "proximity_score": 0.7854,
+    "composite_score": 0.4352,
+    "liters_per_km": 6.59,
+    "flags": []
+   },
+   {
+    "rank": 35,
+    "establishment_id": 312,
+    "wco_code": "CR150",
+    "name": "CULTIVA CAF\u00c9",
+    "type": "restaurant",
+    "barangay": "Kumintang Ilaya",
+    "lat": 13.773579,
+    "lng": 121.066105,
+    "data_source": "observed",
+    "wco_liters": 10.77,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.487,
+    "road_duration_min": 2.0,
+    "straight_line_km": 1.148,
+    "volume_score": 0.181,
+    "proximity_score": 0.6845,
+    "composite_score": 0.4328,
+    "liters_per_km": 7.24,
+    "flags": []
+   },
+   {
+    "rank": 36,
+    "establishment_id": 349,
+    "wco_code": "CR178",
+    "name": "JN AND BEA'S COFFEE SHOP",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.785169,
+    "lng": 121.072485,
+    "data_source": "observed",
+    "wco_liters": 5.39,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.051,
+    "road_duration_min": 2.4,
+    "straight_line_km": 0.683,
+    "volume_score": 0.0469,
+    "proximity_score": 0.7854,
+    "composite_score": 0.4161,
+    "liters_per_km": 5.13,
+    "flags": []
+   },
+   {
+    "rank": 37,
+    "establishment_id": 259,
+    "wco_code": "CR101",
+    "name": "GUTIERREZ COFFEE SHOP",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.785169,
+    "lng": 121.072485,
+    "data_source": "observed",
+    "wco_liters": 4.37,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.051,
+    "road_duration_min": 2.4,
+    "straight_line_km": 0.683,
+    "volume_score": 0.0214,
+    "proximity_score": 0.7854,
+    "composite_score": 0.4034,
+    "liters_per_km": 4.16,
+    "flags": []
+   },
+   {
+    "rank": 38,
+    "establishment_id": 388,
+    "wco_code": "FF050",
+    "name": "BOOMTOWN FOOD HAVEN CORP.",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "data_source": "observed",
+    "wco_liters": 35.2,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 4.45,
+    "road_duration_min": 4.1,
+    "straight_line_km": 1.113,
+    "volume_score": 0.7903,
+    "proximity_score": 0.0,
+    "composite_score": 0.3951,
+    "liters_per_km": 7.91,
+    "flags": []
+   },
+   {
+    "rank": 39,
+    "establishment_id": 203,
+    "wco_code": "FF017",
+    "name": "SHAKEY'S",
+    "type": "fast_food",
+    "barangay": null,
+    "lat": 13.788512,
+    "lng": 121.060484,
+    "data_source": "observed",
+    "wco_liters": 26.77,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.632,
+    "road_duration_min": 3.8,
+    "straight_line_km": 0.811,
+    "volume_score": 0.58,
+    "proximity_score": 0.189,
+    "composite_score": 0.3845,
+    "liters_per_km": 7.37,
+    "flags": []
+   },
+   {
+    "rank": 40,
+    "establishment_id": 387,
+    "wco_code": "FF049",
+    "name": "BATANGAS BAY CITIFOOD CORP.",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "data_source": "observed",
+    "wco_liters": 34.29,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 4.45,
+    "road_duration_min": 4.1,
+    "straight_line_km": 1.113,
+    "volume_score": 0.7676,
+    "proximity_score": 0.0,
+    "composite_score": 0.3838,
+    "liters_per_km": 7.71,
+    "flags": []
+   },
+   {
+    "rank": 41,
+    "establishment_id": 308,
+    "wco_code": "CR146",
+    "name": "JP MENDOZA FOOD AND BEVERAGE HOUSE",
+    "type": "restaurant",
+    "barangay": "Kumintang Ilaya",
+    "lat": 13.773579,
+    "lng": 121.066105,
+    "data_source": "observed",
+    "wco_liters": 5.54,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.487,
+    "road_duration_min": 2.0,
+    "straight_line_km": 1.148,
+    "volume_score": 0.0506,
+    "proximity_score": 0.6845,
+    "composite_score": 0.3676,
+    "liters_per_km": 3.73,
+    "flags": []
+   },
+   {
+    "rank": 42,
+    "establishment_id": 270,
+    "wco_code": "CR111",
+    "name": "BIG YARD FOOD HOUSE",
+    "type": "restaurant",
+    "barangay": "Kumintang Ilaya",
+    "lat": 13.77295,
+    "lng": 121.065998,
+    "data_source": "observed",
+    "wco_liters": 4.05,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 1.558,
+    "road_duration_min": 2.0,
+    "straight_line_km": 1.218,
+    "volume_score": 0.0135,
+    "proximity_score": 0.6682,
+    "composite_score": 0.3408,
+    "liters_per_km": 2.6,
+    "flags": []
+   },
+   {
+    "rank": 43,
+    "establishment_id": 130,
+    "wco_code": "FF001",
+    "name": "AASVOGEL INC. - MANG INASAL",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.788637,
+    "lng": 121.061188,
+    "data_source": "observed",
+    "wco_liters": 23.49,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.688,
+    "road_duration_min": 4.4,
+    "straight_line_km": 0.763,
+    "volume_score": 0.4983,
+    "proximity_score": 0.176,
+    "composite_score": 0.3371,
+    "liters_per_km": 6.37,
+    "flags": []
+   },
+   {
+    "rank": 44,
+    "establishment_id": 144,
+    "wco_code": "CR011",
+    "name": "RBSB RESTAURANTS INC.",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.789492,
+    "lng": 121.062504,
+    "data_source": "observed",
+    "wco_liters": 20.93,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.763,
+    "road_duration_min": 7.5,
+    "straight_line_km": 0.745,
+    "volume_score": 0.4344,
+    "proximity_score": 0.1586,
+    "composite_score": 0.2965,
+    "liters_per_km": 5.56,
+    "flags": []
+   },
+   {
+    "rank": 45,
+    "establishment_id": 384,
+    "wco_code": "CR208",
+    "name": "CASADESOFIA RESTAURANT",
+    "type": "restaurant",
+    "barangay": "Banaba South",
+    "lat": 13.790031,
+    "lng": 121.060812,
+    "data_source": "observed",
+    "wco_liters": 10.67,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.404,
+    "road_duration_min": 3.4,
+    "straight_line_km": 0.903,
+    "volume_score": 0.1786,
+    "proximity_score": 0.2415,
+    "composite_score": 0.21,
+    "liters_per_km": 3.13,
+    "flags": []
+   },
+   {
+    "rank": 46,
+    "establishment_id": 147,
+    "wco_code": "CR013",
+    "name": "CMNSM RESTAURANT CORPORATION",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.789492,
+    "lng": 121.062504,
+    "data_source": "observed",
+    "wco_liters": 11.11,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.763,
+    "road_duration_min": 7.5,
+    "straight_line_km": 0.745,
+    "volume_score": 0.1895,
+    "proximity_score": 0.1586,
+    "composite_score": 0.174,
+    "liters_per_km": 2.95,
+    "flags": []
+   },
+   {
+    "rank": 47,
+    "establishment_id": 131,
+    "wco_code": "CR001",
+    "name": "SOAR HIGH PRIME ROASTER GRILL, INC.",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.788637,
+    "lng": 121.061188,
+    "data_source": "observed",
+    "wco_liters": 8.7,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.688,
+    "road_duration_min": 4.4,
+    "straight_line_km": 0.763,
+    "volume_score": 0.1294,
+    "proximity_score": 0.176,
+    "composite_score": 0.1527,
+    "liters_per_km": 2.36,
+    "flags": []
+   },
+   {
+    "rank": 48,
+    "establishment_id": 145,
+    "wco_code": "CR012",
+    "name": "TRICIA'S RESTO BARS CORPORATION",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.789492,
+    "lng": 121.062504,
+    "data_source": "observed",
+    "wco_liters": 6.01,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.763,
+    "road_duration_min": 7.5,
+    "straight_line_km": 0.745,
+    "volume_score": 0.0623,
+    "proximity_score": 0.1586,
+    "composite_score": 0.1105,
+    "liters_per_km": 1.6,
+    "flags": []
+   },
+   {
+    "rank": 49,
+    "establishment_id": 390,
+    "wco_code": "CR210",
+    "name": "SILVER PEAK FOOD CORPORATION",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "data_source": "observed",
+    "wco_liters": 8.8,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 4.45,
+    "road_duration_min": 4.1,
+    "straight_line_km": 1.113,
+    "volume_score": 0.1319,
+    "proximity_score": 0.0,
+    "composite_score": 0.066,
+    "liters_per_km": 1.98,
+    "flags": []
+   },
+   {
+    "rank": 50,
+    "establishment_id": 391,
+    "wco_code": "CR211",
+    "name": "STARBITES FOOD SERVICES CORP.",
+    "type": "restaurant",
+    "barangay": "Alangilan",
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "data_source": "observed",
+    "wco_liters": 4.51,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 4.45,
+    "road_duration_min": 4.1,
+    "straight_line_km": 1.113,
+    "volume_score": 0.0249,
+    "proximity_score": 0.0,
+    "composite_score": 0.0125,
+    "liters_per_km": 1.01,
+    "flags": []
+   }
+  ],
+  "model_version": null,
+  "warnings": [
+   "More establishments match; only the 50 nearest (straight-line) within the radius were considered."
+  ],
+  "units": {
+   "wco_liters": "liters per week (on wco_basis_used)",
+   "road_distance_km": "km",
+   "road_duration_min": "minutes",
+   "straight_line_km": "km (great-circle)",
+   "liters_per_km": "liters per road km",
+   "scores": "0\u20131, relative to the candidates ranked in this response"
+  },
+  "cached": false,
+  "generated_at": "2026-12-06T00:45:28.970501Z"
+ },
+ "trip": {
+  "depot_lat": 13.7839,
+  "depot_lng": 121.0663,
+  "depot_name": "Collector position",
+  "stops": [
+   {
+    "stop_number": 1,
+    "establishment_id": 282,
+    "name": "CRISSANTA'S RESTAURANT",
+    "wco_code": "CR122",
+    "barangay": "Alangilan",
+    "avg_liters": 22.5,
+    "lat": 13.784361,
+    "lng": 121.068621,
+    "leg_distance_km": 0.3,
+    "cumulative_distance_km": 0.3,
+    "leg_distance_basis": "road",
+    "wco_liters": 22.01,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 22.01,
+    "flags": []
+   },
+   {
+    "stop_number": 2,
+    "establishment_id": 266,
+    "name": "IRENE'S BULALO SA KUBO",
+    "wco_code": "CR107",
+    "barangay": "Alangilan",
+    "avg_liters": 22.2,
+    "lat": 13.786056,
+    "lng": 121.069195,
+    "leg_distance_km": 0.2,
+    "cumulative_distance_km": 0.5,
+    "leg_distance_basis": "road",
+    "wco_liters": 20.8,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 42.81,
+    "flags": []
+   },
+   {
+    "stop_number": 3,
+    "establishment_id": 176,
+    "name": "KUCHI FOOD HUB",
+    "wco_code": "CR038",
+    "barangay": "Alangilan",
+    "avg_liters": 21.1,
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "leg_distance_km": 0.41,
+    "cumulative_distance_km": 0.91,
+    "leg_distance_basis": "road",
+    "wco_liters": 22.96,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 65.77,
+    "flags": []
+   },
+   {
+    "stop_number": 4,
+    "establishment_id": 261,
+    "name": "KWATOGS ALANGILAN",
+    "wco_code": "FF030",
+    "barangay": "Alangilan",
+    "avg_liters": 31.5,
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "leg_distance_km": 0.0,
+    "cumulative_distance_km": 0.91,
+    "leg_distance_basis": "road",
+    "wco_liters": 32.93,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 98.7,
+    "flags": []
+   },
+   {
+    "stop_number": 5,
+    "establishment_id": 267,
+    "name": "YUMGYUPSARAP KOREAN RESTAURANT",
+    "wco_code": "CR108",
+    "barangay": "Alangilan",
+    "avg_liters": 19.6,
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "leg_distance_km": 0.0,
+    "cumulative_distance_km": 0.91,
+    "leg_distance_basis": "road",
+    "wco_liters": 21.69,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 120.39,
+    "flags": []
+   }
+  ],
+  "total_distance_km": 1.38,
+  "total_establishments": 5,
+  "estimated_duration_min": 3.0,
+  "total_wco_liters": 120.4,
+  "algorithm": "Nearest-neighbour heuristic (not guaranteed optimal) \u00b7 OSRM road distances",
+  "computation_time_ms": 1726.0,
+  "geometry": [
+   [
+    13.783883,
+    121.066392
+   ],
+   [
+    13.784239,
+    121.066462
+   ],
+   [
+    13.784242,
+    121.06666
+   ],
+   [
+    13.784168,
+    121.067106
+   ],
+   [
+    13.784118,
+    121.067493
+   ],
+   [
+    13.784099,
+    121.067873
+   ],
+   [
+    13.784163,
+    121.067875
+   ],
+   [
+    13.784178,
+    121.068596
+   ],
+   [
+    13.784356,
+    121.06862
+   ],
+   [
+    13.784361,
+    121.068621
+   ],
+   [
+    13.784516,
+    121.068643
+   ],
+   [
+    13.784672,
+    121.06867
+   ],
+   [
+    13.784813,
+    121.068708
+   ],
+   [
+    13.784876,
+    121.068725
+   ],
+   [
+    13.785208,
+    121.06881
+   ],
+   [
+    13.78558,
+    121.068906
+   ],
+   [
+    13.7857,
+    121.068937
+   ],
+   [
+    13.785985,
+    121.069017
+   ],
+   [
+    13.786254,
+    121.069103
+   ],
+   [
+    13.786513,
+    121.069172
+   ],
+   [
+    13.786599,
+    121.068765
+   ],
+   [
+    13.786513,
+    121.069172
+   ],
+   [
+    13.786254,
+    121.069103
+   ],
+   [
+    13.786099,
+    121.069053
+   ],
+   [
+    13.785985,
+    121.069017
+   ],
+   [
+    13.7857,
+    121.068937
+   ],
+   [
+    13.78558,
+    121.068906
+   ],
+   [
+    13.785208,
+    121.06881
+   ],
+   [
+    13.784876,
+    121.068725
+   ],
+   [
+    13.784813,
+    121.068708
+   ],
+   [
+    13.784672,
+    121.06867
+   ],
+   [
+    13.784516,
+    121.068643
+   ],
+   [
+    13.784356,
+    121.06862
+   ],
+   [
+    13.784178,
+    121.068596
+   ],
+   [
+    13.783626,
+    121.068527
+   ],
+   [
+    13.783393,
+    121.068487
+   ],
+   [
+    13.783248,
+    121.068453
+   ],
+   [
+    13.783195,
+    121.068441
+   ],
+   [
+    13.782933,
+    121.068384
+   ],
+   [
+    13.782449,
+    121.06829
+   ],
+   [
+    13.782449,
+    121.06829
+   ],
+   [
+    13.782449,
+    121.06829
+   ],
+   [
+    13.782314,
+    121.068264
+   ],
+   [
+    13.782286,
+    121.068258
+   ],
+   [
+    13.782109,
+    121.068219
+   ],
+   [
+    13.781899,
+    121.068173
+   ],
+   [
+    13.781861,
+    121.068165
+   ],
+   [
+    13.781962,
+    121.067149
+   ],
+   [
+    13.781968,
+    121.067021
+   ],
+   [
+    13.781981,
+    121.066657
+   ],
+   [
+    13.782008,
+    121.066425
+   ],
+   [
+    13.78202,
+    121.066349
+   ],
+   [
+    13.782059,
+    121.066296
+   ],
+   [
+    13.782183,
+    121.066244
+   ],
+   [
+    13.782632,
+    121.066336
+   ],
+   [
+    13.782658,
+    121.066139
+   ],
+   [
+    13.782973,
+    121.06621
+   ],
+   [
+    13.783253,
+    121.066269
+   ],
+   [
+    13.783883,
+    121.066392
+   ]
+  ],
+  "distance_basis": "road",
+  "is_heuristic": true,
+  "warnings": [],
+  "wco_basis": "latest_week",
+  "model_version": null,
+  "vehicle_capacity_liters": null,
+  "capacity_used_pct": null,
+  "unassigned": [],
+  "geometry_geojson": {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.066392,
+      13.783883
+     ],
+     [
+      121.066462,
+      13.784239
+     ],
+     [
+      121.06666,
+      13.784242
+     ],
+     [
+      121.067106,
+      13.784168
+     ],
+     [
+      121.067493,
+      13.784118
+     ],
+     [
+      121.067873,
+      13.784099
+     ],
+     [
+      121.067875,
+      13.784163
+     ],
+     [
+      121.068596,
+      13.784178
+     ],
+     [
+      121.06862,
+      13.784356
+     ],
+     [
+      121.068621,
+      13.784361
+     ],
+     [
+      121.068643,
+      13.784516
+     ],
+     [
+      121.06867,
+      13.784672
+     ],
+     [
+      121.068708,
+      13.784813
+     ],
+     [
+      121.068725,
+      13.784876
+     ],
+     [
+      121.06881,
+      13.785208
+     ],
+     [
+      121.068906,
+      13.78558
+     ],
+     [
+      121.068937,
+      13.7857
+     ],
+     [
+      121.069017,
+      13.785985
+     ],
+     [
+      121.069103,
+      13.786254
+     ],
+     [
+      121.069172,
+      13.786513
+     ],
+     [
+      121.068765,
+      13.786599
+     ],
+     [
+      121.069172,
+      13.786513
+     ],
+     [
+      121.069103,
+      13.786254
+     ],
+     [
+      121.069053,
+      13.786099
+     ],
+     [
+      121.069017,
+      13.785985
+     ],
+     [
+      121.068937,
+      13.7857
+     ],
+     [
+      121.068906,
+      13.78558
+     ],
+     [
+      121.06881,
+      13.785208
+     ],
+     [
+      121.068725,
+      13.784876
+     ],
+     [
+      121.068708,
+      13.784813
+     ],
+     [
+      121.06867,
+      13.784672
+     ],
+     [
+      121.068643,
+      13.784516
+     ],
+     [
+      121.06862,
+      13.784356
+     ],
+     [
+      121.068596,
+      13.784178
+     ],
+     [
+      121.068527,
+      13.783626
+     ],
+     [
+      121.068487,
+      13.783393
+     ],
+     [
+      121.068453,
+      13.783248
+     ],
+     [
+      121.068441,
+      13.783195
+     ],
+     [
+      121.068384,
+      13.782933
+     ],
+     [
+      121.06829,
+      13.782449
+     ],
+     [
+      121.06829,
+      13.782449
+     ],
+     [
+      121.06829,
+      13.782449
+     ],
+     [
+      121.068264,
+      13.782314
+     ],
+     [
+      121.068258,
+      13.782286
+     ],
+     [
+      121.068219,
+      13.782109
+     ],
+     [
+      121.068173,
+      13.781899
+     ],
+     [
+      121.068165,
+      13.781861
+     ],
+     [
+      121.067149,
+      13.781962
+     ],
+     [
+      121.067021,
+      13.781968
+     ],
+     [
+      121.066657,
+      13.781981
+     ],
+     [
+      121.066425,
+      13.782008
+     ],
+     [
+      121.066349,
+      13.78202
+     ],
+     [
+      121.066296,
+      13.782059
+     ],
+     [
+      121.066244,
+      13.782183
+     ],
+     [
+      121.066336,
+      13.782632
+     ],
+     [
+      121.066139,
+      13.782658
+     ],
+     [
+      121.06621,
+      13.782973
+     ],
+     [
+      121.066269,
+      13.783253
+     ],
+     [
+      121.066392,
+      13.783883
+     ]
+    ]
+   },
+   "properties": {
+    "path": "road"
+   }
+  }
+ },
+ "trip_capacity": {
+  "depot_lat": 13.7839,
+  "depot_lng": 121.0663,
+  "depot_name": "Collector position",
+  "stops": [
+   {
+    "stop_number": 1,
+    "establishment_id": 282,
+    "name": "CRISSANTA'S RESTAURANT",
+    "wco_code": "CR122",
+    "barangay": "Alangilan",
+    "avg_liters": 22.5,
+    "lat": 13.784361,
+    "lng": 121.068621,
+    "leg_distance_km": 0.3,
+    "cumulative_distance_km": 0.3,
+    "leg_distance_basis": "road",
+    "wco_liters": 22.01,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 22.01,
+    "flags": []
+   },
+   {
+    "stop_number": 2,
+    "establishment_id": 266,
+    "name": "IRENE'S BULALO SA KUBO",
+    "wco_code": "CR107",
+    "barangay": "Alangilan",
+    "avg_liters": 22.2,
+    "lat": 13.786056,
+    "lng": 121.069195,
+    "leg_distance_km": 0.2,
+    "cumulative_distance_km": 0.5,
+    "leg_distance_basis": "road",
+    "wco_liters": 20.8,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 42.81,
+    "flags": []
+   },
+   {
+    "stop_number": 3,
+    "establishment_id": 176,
+    "name": "KUCHI FOOD HUB",
+    "wco_code": "CR038",
+    "barangay": "Alangilan",
+    "avg_liters": 21.1,
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "leg_distance_km": 0.41,
+    "cumulative_distance_km": 0.91,
+    "leg_distance_basis": "road",
+    "wco_liters": 22.96,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 65.77,
+    "flags": []
+   }
+  ],
+  "total_distance_km": 1.38,
+  "total_establishments": 3,
+  "estimated_duration_min": 3.0,
+  "total_wco_liters": 65.8,
+  "algorithm": "Nearest-neighbour heuristic (not guaranteed optimal) \u00b7 OSRM road distances",
+  "computation_time_ms": 1426.8,
+  "geometry": [
+   [
+    13.783883,
+    121.066392
+   ],
+   [
+    13.784239,
+    121.066462
+   ],
+   [
+    13.784242,
+    121.06666
+   ],
+   [
+    13.784168,
+    121.067106
+   ],
+   [
+    13.784118,
+    121.067493
+   ],
+   [
+    13.784099,
+    121.067873
+   ],
+   [
+    13.784163,
+    121.067875
+   ],
+   [
+    13.784178,
+    121.068596
+   ],
+   [
+    13.784356,
+    121.06862
+   ],
+   [
+    13.784361,
+    121.068621
+   ],
+   [
+    13.784516,
+    121.068643
+   ],
+   [
+    13.784672,
+    121.06867
+   ],
+   [
+    13.784813,
+    121.068708
+   ],
+   [
+    13.784876,
+    121.068725
+   ],
+   [
+    13.785208,
+    121.06881
+   ],
+   [
+    13.78558,
+    121.068906
+   ],
+   [
+    13.7857,
+    121.068937
+   ],
+   [
+    13.785985,
+    121.069017
+   ],
+   [
+    13.786254,
+    121.069103
+   ],
+   [
+    13.786513,
+    121.069172
+   ],
+   [
+    13.786599,
+    121.068765
+   ],
+   [
+    13.786513,
+    121.069172
+   ],
+   [
+    13.786254,
+    121.069103
+   ],
+   [
+    13.786099,
+    121.069053
+   ],
+   [
+    13.785985,
+    121.069017
+   ],
+   [
+    13.7857,
+    121.068937
+   ],
+   [
+    13.78558,
+    121.068906
+   ],
+   [
+    13.785208,
+    121.06881
+   ],
+   [
+    13.784876,
+    121.068725
+   ],
+   [
+    13.784813,
+    121.068708
+   ],
+   [
+    13.784672,
+    121.06867
+   ],
+   [
+    13.784516,
+    121.068643
+   ],
+   [
+    13.784356,
+    121.06862
+   ],
+   [
+    13.784178,
+    121.068596
+   ],
+   [
+    13.783626,
+    121.068527
+   ],
+   [
+    13.783393,
+    121.068487
+   ],
+   [
+    13.783248,
+    121.068453
+   ],
+   [
+    13.783195,
+    121.068441
+   ],
+   [
+    13.782933,
+    121.068384
+   ],
+   [
+    13.782449,
+    121.06829
+   ],
+   [
+    13.782314,
+    121.068264
+   ],
+   [
+    13.782286,
+    121.068258
+   ],
+   [
+    13.782109,
+    121.068219
+   ],
+   [
+    13.781899,
+    121.068173
+   ],
+   [
+    13.781861,
+    121.068165
+   ],
+   [
+    13.781962,
+    121.067149
+   ],
+   [
+    13.781968,
+    121.067021
+   ],
+   [
+    13.781981,
+    121.066657
+   ],
+   [
+    13.782008,
+    121.066425
+   ],
+   [
+    13.78202,
+    121.066349
+   ],
+   [
+    13.782059,
+    121.066296
+   ],
+   [
+    13.782183,
+    121.066244
+   ],
+   [
+    13.782632,
+    121.066336
+   ],
+   [
+    13.782658,
+    121.066139
+   ],
+   [
+    13.782973,
+    121.06621
+   ],
+   [
+    13.783253,
+    121.066269
+   ],
+   [
+    13.783883,
+    121.066392
+   ]
+  ],
+  "distance_basis": "road",
+  "is_heuristic": true,
+  "warnings": [
+   "2 selected establishment(s) did not fit in the 80 L capacity and were left for another trip (see unassigned).",
+   "Stop volumes are weekly WCO generation estimates; the oil actually waiting at a stop depends on when it was last collected."
+  ],
+  "wco_basis": "latest_week",
+  "model_version": null,
+  "vehicle_capacity_liters": 80.0,
+  "capacity_used_pct": 82.2,
+  "unassigned": [
+   {
+    "establishment_id": 261,
+    "name": "KWATOGS ALANGILAN",
+    "wco_liters": 32.93,
+    "reason": "does not fit in the remaining capacity"
+   },
+   {
+    "establishment_id": 267,
+    "name": "YUMGYUPSARAP KOREAN RESTAURANT",
+    "wco_liters": 21.69,
+    "reason": "does not fit in the remaining capacity"
+   }
+  ],
+  "geometry_geojson": {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.066392,
+      13.783883
+     ],
+     [
+      121.066462,
+      13.784239
+     ],
+     [
+      121.06666,
+      13.784242
+     ],
+     [
+      121.067106,
+      13.784168
+     ],
+     [
+      121.067493,
+      13.784118
+     ],
+     [
+      121.067873,
+      13.784099
+     ],
+     [
+      121.067875,
+      13.784163
+     ],
+     [
+      121.068596,
+      13.784178
+     ],
+     [
+      121.06862,
+      13.784356
+     ],
+     [
+      121.068621,
+      13.784361
+     ],
+     [
+      121.068643,
+      13.784516
+     ],
+     [
+      121.06867,
+      13.784672
+     ],
+     [
+      121.068708,
+      13.784813
+     ],
+     [
+      121.068725,
+      13.784876
+     ],
+     [
+      121.06881,
+      13.785208
+     ],
+     [
+      121.068906,
+      13.78558
+     ],
+     [
+      121.068937,
+      13.7857
+     ],
+     [
+      121.069017,
+      13.785985
+     ],
+     [
+      121.069103,
+      13.786254
+     ],
+     [
+      121.069172,
+      13.786513
+     ],
+     [
+      121.068765,
+      13.786599
+     ],
+     [
+      121.069172,
+      13.786513
+     ],
+     [
+      121.069103,
+      13.786254
+     ],
+     [
+      121.069053,
+      13.786099
+     ],
+     [
+      121.069017,
+      13.785985
+     ],
+     [
+      121.068937,
+      13.7857
+     ],
+     [
+      121.068906,
+      13.78558
+     ],
+     [
+      121.06881,
+      13.785208
+     ],
+     [
+      121.068725,
+      13.784876
+     ],
+     [
+      121.068708,
+      13.784813
+     ],
+     [
+      121.06867,
+      13.784672
+     ],
+     [
+      121.068643,
+      13.784516
+     ],
+     [
+      121.06862,
+      13.784356
+     ],
+     [
+      121.068596,
+      13.784178
+     ],
+     [
+      121.068527,
+      13.783626
+     ],
+     [
+      121.068487,
+      13.783393
+     ],
+     [
+      121.068453,
+      13.783248
+     ],
+     [
+      121.068441,
+      13.783195
+     ],
+     [
+      121.068384,
+      13.782933
+     ],
+     [
+      121.06829,
+      13.782449
+     ],
+     [
+      121.068264,
+      13.782314
+     ],
+     [
+      121.068258,
+      13.782286
+     ],
+     [
+      121.068219,
+      13.782109
+     ],
+     [
+      121.068173,
+      13.781899
+     ],
+     [
+      121.068165,
+      13.781861
+     ],
+     [
+      121.067149,
+      13.781962
+     ],
+     [
+      121.067021,
+      13.781968
+     ],
+     [
+      121.066657,
+      13.781981
+     ],
+     [
+      121.066425,
+      13.782008
+     ],
+     [
+      121.066349,
+      13.78202
+     ],
+     [
+      121.066296,
+      13.782059
+     ],
+     [
+      121.066244,
+      13.782183
+     ],
+     [
+      121.066336,
+      13.782632
+     ],
+     [
+      121.066139,
+      13.782658
+     ],
+     [
+      121.06621,
+      13.782973
+     ],
+     [
+      121.066269,
+      13.783253
+     ],
+     [
+      121.066392,
+      13.783883
+     ]
+    ]
+   },
+   "properties": {
+    "path": "road"
+   }
+  }
+ },
+ "ranking_wide": {
+  "origin": {
+   "lat": 13.7839,
+   "lng": 121.0663
+  },
+  "parameters": {
+   "origin_lat": 13.7839,
+   "origin_lng": 121.0663,
+   "top_n": 8,
+   "search_radius_km": 6.0,
+   "weight_volume": 1.0,
+   "wco_basis": "latest_week",
+   "min_wco_liters": 0.0,
+   "establishment_types": null,
+   "barangays": null,
+   "cost_metric": "distance"
+  },
+  "routing_source": "osrm",
+  "candidates_considered": 50,
+  "excluded_below_min_wco": 0,
+  "excluded_unreachable": 0,
+  "ranked_count": 50,
+  "results": [
+   {
+    "rank": 1,
+    "establishment_id": 146,
+    "wco_code": "FF005",
+    "name": "A&J CULINARY FUSION FOOD SERVICES",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.789492,
+    "lng": 121.062504,
+    "data_source": "observed",
+    "wco_liters": 43.61,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.763,
+    "road_duration_min": 7.5,
+    "straight_line_km": 0.745,
+    "volume_score": 1.0,
+    "proximity_score": 0.1586,
+    "composite_score": 1.0,
+    "liters_per_km": 11.59,
+    "flags": []
+   },
+   {
+    "rank": 2,
+    "establishment_id": 389,
+    "wco_code": "FF051",
+    "name": "MCINFINITY FOODS, INC.",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "data_source": "observed",
+    "wco_liters": 40.97,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 4.45,
+    "road_duration_min": 4.1,
+    "straight_line_km": 1.113,
+    "volume_score": 0.9342,
+    "proximity_score": 0.0,
+    "composite_score": 0.9342,
+    "liters_per_km": 9.21,
+    "flags": []
+   },
+   {
+    "rank": 3,
+    "establishment_id": 204,
+    "wco_code": "FF018",
+    "name": "CHOWKING",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.786513,
+    "lng": 121.059297,
+    "data_source": "observed",
+    "wco_liters": 37.44,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.827,
+    "road_duration_min": 3.7,
+    "straight_line_km": 0.81,
+    "volume_score": 0.8461,
+    "proximity_score": 0.1439,
+    "composite_score": 0.8461,
+    "liters_per_km": 9.78,
+    "flags": []
+   },
+   {
+    "rank": 4,
+    "establishment_id": 388,
+    "wco_code": "FF050",
+    "name": "BOOMTOWN FOOD HAVEN CORP.",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "data_source": "observed",
+    "wco_liters": 35.2,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 4.45,
+    "road_duration_min": 4.1,
+    "straight_line_km": 1.113,
+    "volume_score": 0.7903,
+    "proximity_score": 0.0,
+    "composite_score": 0.7903,
+    "liters_per_km": 7.91,
+    "flags": []
+   },
+   {
+    "rank": 5,
+    "establishment_id": 387,
+    "wco_code": "FF049",
+    "name": "BATANGAS BAY CITIFOOD CORP.",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "data_source": "observed",
+    "wco_liters": 34.29,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 4.45,
+    "road_duration_min": 4.1,
+    "straight_line_km": 1.113,
+    "volume_score": 0.7676,
+    "proximity_score": 0.0,
+    "composite_score": 0.7676,
+    "liters_per_km": 7.71,
+    "flags": []
+   },
+   {
+    "rank": 6,
+    "establishment_id": 261,
+    "wco_code": "FF030",
+    "name": "KWATOGS ALANGILAN",
+    "type": "fast_food",
+    "barangay": "Alangilan",
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "data_source": "observed",
+    "wco_liters": 32.93,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 0.473,
+    "road_duration_min": 1.0,
+    "straight_line_km": 0.267,
+    "volume_score": 0.7337,
+    "proximity_score": 0.9188,
+    "composite_score": 0.7337,
+    "liters_per_km": 69.6,
+    "flags": []
+   },
+   {
+    "rank": 7,
+    "establishment_id": 205,
+    "wco_code": "FF019",
+    "name": "JOLLIBEE",
+    "type": "fast_food",
+    "barangay": "Poblacion (number not given)",
+    "lat": 13.773388,
+    "lng": 121.069297,
+    "data_source": "observed",
+    "wco_liters": 28.65,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 2.494,
+    "road_duration_min": 3.6,
+    "straight_line_km": 1.213,
+    "volume_score": 0.6269,
+    "proximity_score": 0.4519,
+    "composite_score": 0.6269,
+    "liters_per_km": 11.49,
+    "flags": []
+   },
+   {
+    "rank": 8,
+    "establishment_id": 203,
+    "wco_code": "FF017",
+    "name": "SHAKEY'S",
+    "type": "fast_food",
+    "barangay": null,
+    "lat": 13.788512,
+    "lng": 121.060484,
+    "data_source": "observed",
+    "wco_liters": 26.77,
+    "wco_basis_used": "latest_week",
+    "wco_data_date": "2026-11-23",
+    "road_distance_km": 3.632,
+    "road_duration_min": 3.8,
+    "straight_line_km": 0.811,
+    "volume_score": 0.58,
+    "proximity_score": 0.189,
+    "composite_score": 0.58,
+    "liters_per_km": 7.37,
+    "flags": []
+   }
+  ],
+  "model_version": null,
+  "warnings": [
+   "More establishments match; only the 50 nearest (straight-line) within the radius were considered."
+  ],
+  "units": {
+   "wco_liters": "liters per week (on wco_basis_used)",
+   "road_distance_km": "km",
+   "road_duration_min": "minutes",
+   "straight_line_km": "km (great-circle)",
+   "liters_per_km": "liters per road km",
+   "scores": "0\u20131, relative to the candidates ranked in this response"
+  },
+  "cached": true,
+  "generated_at": "2026-12-06T00:41:07.126790Z"
+ },
+ "trip_wide": {
+  "depot_lat": 13.7839,
+  "depot_lng": 121.0663,
+  "depot_name": "Collector position",
+  "stops": [
+   {
+    "stop_number": 1,
+    "establishment_id": 261,
+    "name": "KWATOGS ALANGILAN",
+    "wco_code": "FF030",
+    "barangay": "Alangilan",
+    "avg_liters": 31.5,
+    "lat": 13.782452,
+    "lng": 121.068272,
+    "leg_distance_km": 0.47,
+    "cumulative_distance_km": 0.47,
+    "leg_distance_basis": "road",
+    "wco_liters": 32.93,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 32.93,
+    "flags": []
+   },
+   {
+    "stop_number": 2,
+    "establishment_id": 205,
+    "name": "JOLLIBEE",
+    "wco_code": "FF019",
+    "barangay": "Poblacion (number not given)",
+    "avg_liters": 29.5,
+    "lat": 13.773388,
+    "lng": 121.069297,
+    "leg_distance_km": 2.02,
+    "cumulative_distance_km": 2.49,
+    "leg_distance_basis": "road",
+    "wco_liters": 28.65,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 61.58,
+    "flags": []
+   },
+   {
+    "stop_number": 3,
+    "establishment_id": 387,
+    "name": "BATANGAS BAY CITIFOOD CORP.",
+    "wco_code": "FF049",
+    "barangay": "Alangilan",
+    "avg_liters": 40.9,
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "leg_distance_km": 4.64,
+    "cumulative_distance_km": 7.13,
+    "leg_distance_basis": "road",
+    "wco_liters": 34.29,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 95.87,
+    "flags": []
+   },
+   {
+    "stop_number": 4,
+    "establishment_id": 388,
+    "name": "BOOMTOWN FOOD HAVEN CORP.",
+    "wco_code": "FF050",
+    "barangay": "Alangilan",
+    "avg_liters": 39.4,
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "leg_distance_km": 0.0,
+    "cumulative_distance_km": 7.13,
+    "leg_distance_basis": "road",
+    "wco_liters": 35.2,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 131.07,
+    "flags": []
+   },
+   {
+    "stop_number": 5,
+    "establishment_id": 389,
+    "name": "MCINFINITY FOODS, INC.",
+    "wco_code": "FF051",
+    "barangay": "Alangilan",
+    "avg_liters": 40.4,
+    "lat": 13.78176,
+    "lng": 121.056228,
+    "leg_distance_km": 0.0,
+    "cumulative_distance_km": 7.13,
+    "leg_distance_basis": "road",
+    "wco_liters": 40.97,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 172.04,
+    "flags": []
+   },
+   {
+    "stop_number": 6,
+    "establishment_id": 204,
+    "name": "CHOWKING",
+    "wco_code": "FF018",
+    "barangay": "Alangilan",
+    "avg_liters": 41.6,
+    "lat": 13.786513,
+    "lng": 121.059297,
+    "leg_distance_km": 0.62,
+    "cumulative_distance_km": 7.75,
+    "leg_distance_basis": "road",
+    "wco_liters": 37.44,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 209.48,
+    "flags": []
+   },
+   {
+    "stop_number": 7,
+    "establishment_id": 203,
+    "name": "SHAKEY'S",
+    "wco_code": "FF017",
+    "barangay": null,
+    "avg_liters": 28.9,
+    "lat": 13.788512,
+    "lng": 121.060484,
+    "leg_distance_km": 0.26,
+    "cumulative_distance_km": 8.01,
+    "leg_distance_basis": "road",
+    "wco_liters": 26.77,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 236.25,
+    "flags": []
+   },
+   {
+    "stop_number": 8,
+    "establishment_id": 146,
+    "name": "A&J CULINARY FUSION FOOD SERVICES",
+    "wco_code": "FF005",
+    "barangay": "Alangilan",
+    "avg_liters": 38.4,
+    "lat": 13.789492,
+    "lng": 121.062504,
+    "leg_distance_km": 0.73,
+    "cumulative_distance_km": 8.74,
+    "leg_distance_basis": "road",
+    "wco_liters": 43.61,
+    "wco_basis_used": "latest_week",
+    "cumulative_liters": 279.86,
+    "flags": []
+   }
+  ],
+  "total_distance_km": 12.37,
+  "total_establishments": 8,
+  "estimated_duration_min": 25.0,
+  "total_wco_liters": 279.9,
+  "algorithm": "Nearest-neighbour heuristic (not guaranteed optimal) \u00b7 OSRM road distances",
+  "computation_time_ms": 1555.1,
+  "geometry": [
+   [
+    13.783883,
+    121.066392
+   ],
+   [
+    13.784239,
+    121.066462
+   ],
+   [
+    13.784242,
+    121.06666
+   ],
+   [
+    13.784168,
+    121.067106
+   ],
+   [
+    13.784118,
+    121.067493
+   ],
+   [
+    13.784099,
+    121.067873
+   ],
+   [
+    13.784163,
+    121.067875
+   ],
+   [
+    13.784178,
+    121.068596
+   ],
+   [
+    13.783626,
+    121.068527
+   ],
+   [
+    13.783393,
+    121.068487
+   ],
+   [
+    13.783248,
+    121.068453
+   ],
+   [
+    13.783195,
+    121.068441
+   ],
+   [
+    13.782933,
+    121.068384
+   ],
+   [
+    13.782449,
+    121.06829
+   ],
+   [
+    13.782314,
+    121.068264
+   ],
+   [
+    13.782286,
+    121.068258
+   ],
+   [
+    13.782109,
+    121.068219
+   ],
+   [
+    13.781899,
+    121.068173
+   ],
+   [
+    13.781861,
+    121.068165
+   ],
+   [
+    13.781746,
+    121.068141
+   ],
+   [
+    13.781556,
+    121.068101
+   ],
+   [
+    13.781366,
+    121.068065
+   ],
+   [
+    13.781145,
+    121.068012
+   ],
+   [
+    13.780891,
+    121.067951
+   ],
+   [
+    13.780466,
+    121.067869
+   ],
+   [
+    13.780424,
+    121.067862
+   ],
+   [
+    13.780378,
+    121.067854
+   ],
+   [
+    13.780236,
+    121.067829
+   ],
+   [
+    13.780155,
+    121.067817
+   ],
+   [
+    13.780083,
+    121.067802
+   ],
+   [
+    13.780051,
+    121.067796
+   ],
+   [
+    13.77999,
+    121.067779
+   ],
+   [
+    13.779944,
+    121.067764
+   ],
+   [
+    13.779758,
+    121.067697
+   ],
+   [
+    13.779647,
+    121.067651
+   ],
+   [
+    13.779326,
+    121.067503
+   ],
+   [
+    13.779154,
+    121.067412
+   ],
+   [
+    13.778871,
+    121.067282
+   ],
+   [
+    13.778485,
+    121.067121
+   ],
+   [
+    13.778315,
+    121.067062
+   ],
+   [
+    13.777913,
+    121.06694
+   ],
+   [
+    13.777759,
+    121.06689
+   ],
+   [
+    13.777188,
+    121.066725
+   ],
+   [
+    13.77684,
+    121.066641
+   ],
+   [
+    13.776697,
+    121.066607
+   ],
+   [
+    13.776644,
+    121.066595
+   ],
+   [
+    13.776552,
+    121.066576
+   ],
+   [
+    13.776489,
+    121.066568
+   ],
+   [
+    13.776386,
+    121.06655
+   ],
+   [
+    13.776255,
+    121.066531
+   ],
+   [
+    13.776089,
+    121.066506
+   ],
+   [
+    13.775846,
+    121.066466
+   ],
+   [
+    13.775434,
+    121.066402
+   ],
+   [
+    13.775258,
+    121.066378
+   ],
+   [
+    13.774882,
+    121.066319
+   ],
+   [
+    13.774758,
+    121.066307
+   ],
+   [
+    13.774695,
+    121.066296
+   ],
+   [
+    13.774559,
+    121.06628
+   ],
+   [
+    13.774414,
+    121.06626
+   ],
+   [
+    13.774348,
+    121.066248
+   ],
+   [
+    13.774199,
+    121.066222
+   ],
+   [
+    13.773561,
+    121.066103
+   ],
+   [
+    13.773424,
+    121.066079
+   ],
+   [
+    13.773255,
+    121.066049
+   ],
+   [
+    13.772884,
+    121.065987
+   ],
+   [
+    13.772389,
+    121.06588
+   ],
+   [
+    13.772233,
+    121.065843
+   ],
+   [
+    13.772011,
+    121.065789
+   ],
+   [
+    13.771873,
+    121.065753
+   ],
+   [
+    13.771736,
+    121.065713
+   ],
+   [
+    13.771668,
+    121.065692
+   ],
+   [
+    13.771524,
+    121.06565
+   ],
+   [
+    13.771347,
+    121.065607
+   ],
+   [
+    13.77136,
+    121.065762
+   ],
+   [
+    13.771444,
+    121.065926
+   ],
+   [
+    13.77215,
+    121.066812
+   ],
+   [
+    13.772722,
+    121.067531
+   ],
+   [
+    13.772766,
+    121.06759
+   ],
+   [
+    13.773088,
+    121.068015
+   ],
+   [
+    13.773366,
+    121.068408
+   ],
+   [
+    13.773662,
+    121.068792
+   ],
+   [
+    13.773845,
+    121.068907
+   ],
+   [
+    13.773915,
+    121.068942
+   ],
+   [
+    13.77395,
+    121.068989
+   ],
+   [
+    13.774515,
+    121.069737
+   ],
+   [
+    13.774631,
+    121.069889
+   ],
+   [
+    13.77458,
+    121.069933
+   ],
+   [
+    13.774107,
+    121.069966
+   ],
+   [
+    13.773693,
+    121.069999
+   ],
+   [
+    13.77355,
+    121.07
+   ],
+   [
+    13.773503,
+    121.069649
+   ],
+   [
+    13.773739,
+    121.069601
+   ],
+   [
+    13.773503,
+    121.069649
+   ],
+   [
+    13.773503,
+    121.069649
+   ],
+   [
+    13.77355,
+    121.07
+   ],
+   [
+    13.773693,
+    121.069999
+   ],
+   [
+    13.774107,
+    121.069966
+   ],
+   [
+    13.77458,
+    121.069933
+   ],
+   [
+    13.774631,
+    121.069889
+   ],
+   [
+    13.774515,
+    121.069737
+   ],
+   [
+    13.77395,
+    121.068989
+   ],
+   [
+    13.773915,
+    121.068942
+   ],
+   [
+    13.773845,
+    121.068907
+   ],
+   [
+    13.773662,
+    121.068792
+   ],
+   [
+    13.773366,
+    121.068408
+   ],
+   [
+    13.773088,
+    121.068015
+   ],
+   [
+    13.772766,
+    121.06759
+   ],
+   [
+    13.772722,
+    121.067531
+   ],
+   [
+    13.77215,
+    121.066812
+   ],
+   [
+    13.771444,
+    121.065926
+   ],
+   [
+    13.77136,
+    121.065762
+   ],
+   [
+    13.771347,
+    121.065607
+   ],
+   [
+    13.771168,
+    121.065562
+   ],
+   [
+    13.771132,
+    121.065548
+   ],
+   [
+    13.771094,
+    121.065533
+   ],
+   [
+    13.77095,
+    121.065482
+   ],
+   [
+    13.770861,
+    121.065441
+   ],
+   [
+    13.77079,
+    121.065407
+   ],
+   [
+    13.77047,
+    121.065228
+   ],
+   [
+    13.770408,
+    121.065192
+   ],
+   [
+    13.770217,
+    121.065094
+   ],
+   [
+    13.769759,
+    121.064806
+   ],
+   [
+    13.769554,
+    121.064666
+   ],
+   [
+    13.769335,
+    121.064524
+   ],
+   [
+    13.768993,
+    121.0643
+   ],
+   [
+    13.768692,
+    121.064107
+   ],
+   [
+    13.768635,
+    121.064067
+   ],
+   [
+    13.768453,
+    121.063938
+   ],
+   [
+    13.768224,
+    121.063784
+   ],
+   [
+    13.767992,
+    121.06362
+   ],
+   [
+    13.767861,
+    121.063527
+   ],
+   [
+    13.767725,
+    121.06343
+   ],
+   [
+    13.767632,
+    121.06335
+   ],
+   [
+    13.767464,
+    121.063203
+   ],
+   [
+    13.767324,
+    121.063086
+   ],
+   [
+    13.767106,
+    121.062896
+   ],
+   [
+    13.766832,
+    121.062635
+   ],
+   [
+    13.76679,
+    121.062594
+   ],
+   [
+    13.766762,
+    121.062563
+   ],
+   [
+    13.766723,
+    121.062519
+   ],
+   [
+    13.766681,
+    121.062477
+   ],
+   [
+    13.766659,
+    121.062456
+   ],
+   [
+    13.766536,
+    121.062332
+   ],
+   [
+    13.76637,
+    121.062167
+   ],
+   [
+    13.766189,
+    121.061986
+   ],
+   [
+    13.765922,
+    121.061705
+   ],
+   [
+    13.765754,
+    121.061532
+   ],
+   [
+    13.765563,
+    121.061329
+   ],
+   [
+    13.765479,
+    121.06122
+   ],
+   [
+    13.765409,
+    121.061118
+   ],
+   [
+    13.765166,
+    121.060715
+   ],
+   [
+    13.765006,
+    121.060434
+   ],
+   [
+    13.76487,
+    121.060202
+   ],
+   [
+    13.764781,
+    121.060057
+   ],
+   [
+    13.764668,
+    121.059872
+   ],
+   [
+    13.764378,
+    121.059389
+   ],
+   [
+    13.764192,
+    121.059077
+   ],
+   [
+    13.764047,
+    121.058835
+   ],
+   [
+    13.763972,
+    121.058716
+   ],
+   [
+    13.763889,
+    121.058596
+   ],
+   [
+    13.763801,
+    121.05847
+   ],
+   [
+    13.763673,
+    121.058309
+   ],
+   [
+    13.76358,
+    121.0582
+   ],
+   [
+    13.763479,
+    121.058091
+   ],
+   [
+    13.763373,
+    121.057992
+   ],
+   [
+    13.763278,
+    121.057911
+   ],
+   [
+    13.76321,
+    121.057857
+   ],
+   [
+    13.763056,
+    121.057742
+   ],
+   [
+    13.762941,
+    121.057663
+   ],
+   [
+    13.762895,
+    121.057635
+   ],
+   [
+    13.762867,
+    121.057618
+   ],
+   [
+    13.762643,
+    121.057483
+   ],
+   [
+    13.76259,
+    121.057332
+   ],
+   [
+    13.762582,
+    121.057243
+   ],
+   [
+    13.762591,
+    121.057153
+   ],
+   [
+    13.762646,
+    121.057016
+   ],
+   [
+    13.76272,
+    121.056999
+   ],
+   [
+    13.762881,
+    121.056962
+   ],
+   [
+    13.763071,
+    121.056927
+   ],
+   [
+    13.763255,
+    121.056879
+   ],
+   [
+    13.763368,
+    121.056846
+   ],
+   [
+    13.763489,
+    121.056806
+   ],
+   [
+    13.763556,
+    121.056763
+   ],
+   [
+    13.763612,
+    121.056726
+   ],
+   [
+    13.763649,
+    121.056692
+   ],
+   [
+    13.763722,
+    121.056635
+   ],
+   [
+    13.763797,
+    121.056561
+   ],
+   [
+    13.763937,
+    121.056432
+   ],
+   [
+    13.764015,
+    121.056361
+   ],
+   [
+    13.764117,
+    121.056267
+   ],
+   [
+    13.764233,
+    121.056165
+   ],
+   [
+    13.764289,
+    121.05612
+   ],
+   [
+    13.764385,
+    121.056033
+   ],
+   [
+    13.764856,
+    121.05568
+   ],
+   [
+    13.765079,
+    121.055493
+   ],
+   [
+    13.765302,
+    121.055329
+   ],
+   [
+    13.765417,
+    121.055248
+   ],
+   [
+    13.765453,
+    121.055224
+   ],
+   [
+    13.765496,
+    121.055195
+   ],
+   [
+    13.765613,
+    121.055119
+   ],
+   [
+    13.76593,
+    121.054905
+   ],
+   [
+    13.766239,
+    121.054705
+   ],
+   [
+    13.766586,
+    121.054475
+   ],
+   [
+    13.766818,
+    121.05432
+   ],
+   [
+    13.766869,
+    121.054286
+   ],
+   [
+    13.767256,
+    121.054037
+   ],
+   [
+    13.767601,
+    121.053827
+   ],
+   [
+    13.767932,
+    121.053647
+   ],
+   [
+    13.76837,
+    121.053389
+   ],
+   [
+    13.768481,
+    121.053325
+   ],
+   [
+    13.768676,
+    121.053199
+   ],
+   [
+    13.768763,
+    121.053142
+   ],
+   [
+    13.768962,
+    121.052999
+   ],
+   [
+    13.769164,
+    121.052847
+   ],
+   [
+    13.769395,
+    121.052656
+   ],
+   [
+    13.769552,
+    121.052519
+   ],
+   [
+    13.769697,
+    121.052387
+   ],
+   [
+    13.769839,
+    121.052262
+   ],
+   [
+    13.769998,
+    121.052112
+   ],
+   [
+    13.770091,
+    121.052028
+   ],
+   [
+    13.770285,
+    121.051837
+   ],
+   [
+    13.770516,
+    121.051596
+   ],
+   [
+    13.770701,
+    121.051394
+   ],
+   [
+    13.770878,
+    121.051187
+   ],
+   [
+    13.771048,
+    121.050995
+   ],
+   [
+    13.77116,
+    121.050857
+   ],
+   [
+    13.771535,
+    121.05115
+   ],
+   [
+    13.772036,
+    121.051578
+   ],
+   [
+    13.772322,
+    121.051748
+   ],
+   [
+    13.773085,
+    121.052193
+   ],
+   [
+    13.773504,
+    121.052416
+   ],
+   [
+    13.773956,
+    121.05254
+   ],
+   [
+    13.774026,
+    121.052574
+   ],
+   [
+    13.774219,
+    121.052673
+   ],
+   [
+    13.774292,
+    121.052704
+   ],
+   [
+    13.774885,
+    121.052931
+   ],
+   [
+    13.775245,
+    121.053099
+   ],
+   [
+    13.775628,
+    121.053336
+   ],
+   [
+    13.775747,
+    121.053415
+   ],
+   [
+    13.775917,
+    121.053533
+   ],
+   [
+    13.775954,
+    121.053555
+   ],
+   [
+    13.776001,
+    121.053576
+   ],
+   [
+    13.776046,
+    121.053592
+   ],
+   [
+    13.77609,
+    121.0536
+   ],
+   [
+    13.776129,
+    121.053605
+   ],
+   [
+    13.776181,
+    121.053606
+   ],
+   [
+    13.776241,
+    121.053606
+   ],
+   [
+    13.776399,
+    121.053597
+   ],
+   [
+    13.776664,
+    121.053588
+   ],
+   [
+    13.776908,
+    121.053582
+   ],
+   [
+    13.777047,
+    121.053579
+   ],
+   [
+    13.777168,
+    121.053582
+   ],
+   [
+    13.777342,
+    121.053598
+   ],
+   [
+    13.777488,
+    121.053627
+   ],
+   [
+    13.777567,
+    121.053642
+   ],
+   [
+    13.777648,
+    121.053658
+   ],
+   [
+    13.777728,
+    121.053677
+   ],
+   [
+    13.777891,
+    121.053714
+   ],
+   [
+    13.778084,
+    121.053762
+   ],
+   [
+    13.77821,
+    121.053798
+   ],
+   [
+    13.778316,
+    121.053834
+   ],
+   [
+    13.778432,
+    121.053872
+   ],
+   [
+    13.778557,
+    121.053912
+   ],
+   [
+    13.778661,
+    121.053964
+   ],
+   [
+    13.778746,
+    121.054015
+   ],
+   [
+    13.778903,
+    121.054132
+   ],
+   [
+    13.779253,
+    121.054389
+   ],
+   [
+    13.779398,
+    121.054498
+   ],
+   [
+    13.779709,
+    121.054731
+   ],
+   [
+    13.780255,
+    121.055134
+   ],
+   [
+    13.780543,
+    121.055352
+   ],
+   [
+    13.780869,
+    121.055584
+   ],
+   [
+    13.781041,
+    121.055711
+   ],
+   [
+    13.78137,
+    121.055942
+   ],
+   [
+    13.78176,
+    121.056228
+   ],
+   [
+    13.78176,
+    121.056228
+   ],
+   [
+    13.78176,
+    121.056228
+   ],
+   [
+    13.78197,
+    121.056383
+   ],
+   [
+    13.782186,
+    121.056537
+   ],
+   [
+    13.782272,
+    121.056593
+   ],
+   [
+    13.782353,
+    121.056654
+   ],
+   [
+    13.782396,
+    121.056684
+   ],
+   [
+    13.78272,
+    121.056932
+   ],
+   [
+    13.783591,
+    121.05756
+   ],
+   [
+    13.783778,
+    121.057676
+   ],
+   [
+    13.783866,
+    121.05773
+   ],
+   [
+    13.784109,
+    121.057874
+   ],
+   [
+    13.784265,
+    121.057968
+   ],
+   [
+    13.784413,
+    121.058051
+   ],
+   [
+    13.78488,
+    121.058326
+   ],
+   [
+    13.785452,
+    121.05867
+   ],
+   [
+    13.785971,
+    121.059001
+   ],
+   [
+    13.786258,
+    121.05917
+   ],
+   [
+    13.786509,
+    121.059304
+   ],
+   [
+    13.786541,
+    121.059321
+   ],
+   [
+    13.786692,
+    121.059388
+   ],
+   [
+    13.786829,
+    121.05945
+   ],
+   [
+    13.786952,
+    121.059495
+   ],
+   [
+    13.787168,
+    121.059587
+   ],
+   [
+    13.787278,
+    121.059636
+   ],
+   [
+    13.787365,
+    121.059678
+   ],
+   [
+    13.787599,
+    121.059774
+   ],
+   [
+    13.787784,
+    121.059844
+   ],
+   [
+    13.788025,
+    121.059942
+   ],
+   [
+    13.788114,
+    121.05998
+   ],
+   [
+    13.788211,
+    121.060019
+   ],
+   [
+    13.78839,
+    121.060094
+   ],
+   [
+    13.788428,
+    121.060108
+   ],
+   [
+    13.788313,
+    121.060401
+   ],
+   [
+    13.788283,
+    121.060476
+   ],
+   [
+    13.788265,
+    121.060526
+   ],
+   [
+    13.788208,
+    121.060685
+   ],
+   [
+    13.787902,
+    121.060548
+   ],
+   [
+    13.787918,
+    121.060507
+   ],
+   [
+    13.788033,
+    121.06021
+   ],
+   [
+    13.788114,
+    121.05998
+   ],
+   [
+    13.788211,
+    121.060019
+   ],
+   [
+    13.78839,
+    121.060094
+   ],
+   [
+    13.788428,
+    121.060108
+   ],
+   [
+    13.788468,
+    121.060124
+   ],
+   [
+    13.788707,
+    121.060218
+   ],
+   [
+    13.788833,
+    121.060268
+   ],
+   [
+    13.788942,
+    121.060311
+   ],
+   [
+    13.789162,
+    121.060403
+   ],
+   [
+    13.789231,
+    121.060431
+   ],
+   [
+    13.789459,
+    121.060527
+   ],
+   [
+    13.789677,
+    121.060629
+   ],
+   [
+    13.789814,
+    121.0607
+   ],
+   [
+    13.789978,
+    121.060785
+   ],
+   [
+    13.790175,
+    121.060887
+   ],
+   [
+    13.790516,
+    121.06106
+   ],
+   [
+    13.7906,
+    121.061104
+   ],
+   [
+    13.790565,
+    121.061176
+   ],
+   [
+    13.790474,
+    121.06136
+   ],
+   [
+    13.790445,
+    121.061419
+   ],
+   [
+    13.79036,
+    121.061589
+   ],
+   [
+    13.790292,
+    121.061728
+   ],
+   [
+    13.790223,
+    121.06187
+   ],
+   [
+    13.790189,
+    121.06194
+   ],
+   [
+    13.790146,
+    121.062022
+   ],
+   [
+    13.790106,
+    121.0621
+   ],
+   [
+    13.789982,
+    121.062247
+   ],
+   [
+    13.789935,
+    121.062344
+   ],
+   [
+    13.789893,
+    121.06244
+   ],
+   [
+    13.789785,
+    121.062659
+   ],
+   [
+    13.789764,
+    121.062715
+   ],
+   [
+    13.789781,
+    121.062797
+   ],
+   [
+    13.789657,
+    121.063026
+   ],
+   [
+    13.78959,
+    121.063119
+   ],
+   [
+    13.78956,
+    121.063157
+   ],
+   [
+    13.789526,
+    121.063178
+   ],
+   [
+    13.789489,
+    121.063202
+   ],
+   [
+    13.789431,
+    121.063227
+   ],
+   [
+    13.789532,
+    121.063001
+   ],
+   [
+    13.789667,
+    121.062707
+   ],
+   [
+    13.789818,
+    121.062406
+   ],
+   [
+    13.789678,
+    121.062342
+   ],
+   [
+    13.789505,
+    121.062264
+   ],
+   [
+    13.789406,
+    121.062458
+   ],
+   [
+    13.789347,
+    121.062574
+   ],
+   [
+    13.789308,
+    121.062654
+   ],
+   [
+    13.789058,
+    121.063181
+   ],
+   [
+    13.789431,
+    121.063227
+   ],
+   [
+    13.789489,
+    121.063202
+   ],
+   [
+    13.789526,
+    121.063178
+   ],
+   [
+    13.78956,
+    121.063157
+   ],
+   [
+    13.78959,
+    121.063119
+   ],
+   [
+    13.789657,
+    121.063026
+   ],
+   [
+    13.789781,
+    121.062797
+   ],
+   [
+    13.789799,
+    121.062762
+   ],
+   [
+    13.789947,
+    121.062464
+   ],
+   [
+    13.789993,
+    121.06236
+   ],
+   [
+    13.790036,
+    121.062267
+   ],
+   [
+    13.790106,
+    121.0621
+   ],
+   [
+    13.790302,
+    121.0622
+   ],
+   [
+    13.790357,
+    121.062225
+   ],
+   [
+    13.790391,
+    121.06224
+   ],
+   [
+    13.79059,
+    121.062335
+   ],
+   [
+    13.790848,
+    121.061841
+   ],
+   [
+    13.790967,
+    121.06161
+   ],
+   [
+    13.791083,
+    121.061361
+   ],
+   [
+    13.791289,
+    121.061464
+   ],
+   [
+    13.791417,
+    121.061526
+   ],
+   [
+    13.791598,
+    121.061619
+   ],
+   [
+    13.791711,
+    121.06168
+   ],
+   [
+    13.792298,
+    121.061963
+   ],
+   [
+    13.792625,
+    121.062143
+   ],
+   [
+    13.793077,
+    121.062389
+   ],
+   [
+    13.79321,
+    121.062457
+   ],
+   [
+    13.793281,
+    121.062494
+   ],
+   [
+    13.79381,
+    121.062751
+   ],
+   [
+    13.793994,
+    121.062843
+   ],
+   [
+    13.794128,
+    121.062915
+   ],
+   [
+    13.794266,
+    121.062994
+   ],
+   [
+    13.794336,
+    121.063049
+   ],
+   [
+    13.794392,
+    121.063098
+   ],
+   [
+    13.794432,
+    121.063136
+   ],
+   [
+    13.794718,
+    121.063477
+   ],
+   [
+    13.794787,
+    121.063539
+   ],
+   [
+    13.79486,
+    121.063592
+   ],
+   [
+    13.794948,
+    121.063646
+   ],
+   [
+    13.795011,
+    121.063682
+   ],
+   [
+    13.795125,
+    121.063742
+   ],
+   [
+    13.795206,
+    121.063783
+   ],
+   [
+    13.795786,
+    121.064113
+   ],
+   [
+    13.79585,
+    121.064148
+   ],
+   [
+    13.795933,
+    121.064195
+   ],
+   [
+    13.796086,
+    121.064281
+   ],
+   [
+    13.79628,
+    121.064412
+   ],
+   [
+    13.796424,
+    121.064527
+   ],
+   [
+    13.796519,
+    121.064623
+   ],
+   [
+    13.796646,
+    121.064764
+   ],
+   [
+    13.796768,
+    121.064946
+   ],
+   [
+    13.79686,
+    121.065113
+   ],
+   [
+    13.796911,
+    121.065243
+   ],
+   [
+    13.796929,
+    121.065319
+   ],
+   [
+    13.796933,
+    121.065338
+   ],
+   [
+    13.796957,
+    121.06547
+   ],
+   [
+    13.796967,
+    121.065586
+   ],
+   [
+    13.796975,
+    121.06572
+   ],
+   [
+    13.796997,
+    121.066019
+   ],
+   [
+    13.797004,
+    121.06614
+   ],
+   [
+    13.797014,
+    121.066388
+   ],
+   [
+    13.797024,
+    121.066654
+   ],
+   [
+    13.797036,
+    121.066901
+   ],
+   [
+    13.797047,
+    121.067243
+   ],
+   [
+    13.797061,
+    121.067505
+   ],
+   [
+    13.797063,
+    121.06758
+   ],
+   [
+    13.797093,
+    121.067932
+   ],
+   [
+    13.79712,
+    121.068112
+   ],
+   [
+    13.797113,
+    121.068294
+   ],
+   [
+    13.797183,
+    121.068662
+   ],
+   [
+    13.797209,
+    121.068797
+   ],
+   [
+    13.797225,
+    121.068884
+   ],
+   [
+    13.797254,
+    121.069102
+   ],
+   [
+    13.797279,
+    121.069294
+   ],
+   [
+    13.797314,
+    121.069643
+   ],
+   [
+    13.797347,
+    121.069892
+   ],
+   [
+    13.797364,
+    121.070005
+   ],
+   [
+    13.797423,
+    121.070552
+   ],
+   [
+    13.79745,
+    121.070813
+   ],
+   [
+    13.797458,
+    121.070886
+   ],
+   [
+    13.797405,
+    121.070908
+   ],
+   [
+    13.797366,
+    121.070818
+   ],
+   [
+    13.797256,
+    121.070739
+   ],
+   [
+    13.797135,
+    121.070698
+   ],
+   [
+    13.796959,
+    121.070662
+   ],
+   [
+    13.796926,
+    121.070653
+   ],
+   [
+    13.796697,
+    121.070623
+   ],
+   [
+    13.796543,
+    121.070599
+   ],
+   [
+    13.795806,
+    121.070505
+   ],
+   [
+    13.795422,
+    121.070456
+   ],
+   [
+    13.794986,
+    121.070414
+   ],
+   [
+    13.794802,
+    121.070396
+   ],
+   [
+    13.794662,
+    121.070382
+   ],
+   [
+    13.79449,
+    121.070366
+   ],
+   [
+    13.794426,
+    121.070395
+   ],
+   [
+    13.793983,
+    121.070344
+   ],
+   [
+    13.793729,
+    121.070309
+   ],
+   [
+    13.793543,
+    121.070289
+   ],
+   [
+    13.793394,
+    121.070279
+   ],
+   [
+    13.793054,
+    121.070248
+   ],
+   [
+    13.792973,
+    121.070238
+   ],
+   [
+    13.792781,
+    121.070215
+   ],
+   [
+    13.79236,
+    121.070175
+   ],
+   [
+    13.79229,
+    121.070169
+   ],
+   [
+    13.792237,
+    121.070164
+   ],
+   [
+    13.792152,
+    121.070156
+   ],
+   [
+    13.792105,
+    121.070152
+   ],
+   [
+    13.791889,
+    121.070139
+   ],
+   [
+    13.791503,
+    121.070103
+   ],
+   [
+    13.791133,
+    121.070067
+   ],
+   [
+    13.790954,
+    121.07005
+   ],
+   [
+    13.790682,
+    121.070025
+   ],
+   [
+    13.790559,
+    121.070015
+   ],
+   [
+    13.790479,
+    121.070007
+   ],
+   [
+    13.790384,
+    121.069995
+   ],
+   [
+    13.790294,
+    121.069981
+   ],
+   [
+    13.790108,
+    121.069953
+   ],
+   [
+    13.790037,
+    121.069943
+   ],
+   [
+    13.789937,
+    121.069925
+   ],
+   [
+    13.789664,
+    121.069884
+   ],
+   [
+    13.789358,
+    121.069821
+   ],
+   [
+    13.789053,
+    121.069753
+   ],
+   [
+    13.788516,
+    121.069645
+   ],
+   [
+    13.788248,
+    121.069585
+   ],
+   [
+    13.788083,
+    121.069547
+   ],
+   [
+    13.787956,
+    121.069518
+   ],
+   [
+    13.787772,
+    121.069476
+   ],
+   [
+    13.787719,
+    121.069465
+   ],
+   [
+    13.78761,
+    121.069439
+   ],
+   [
+    13.787531,
+    121.069419
+   ],
+   [
+    13.787427,
+    121.069394
+   ],
+   [
+    13.787306,
+    121.069365
+   ],
+   [
+    13.787146,
+    121.069326
+   ],
+   [
+    13.787011,
+    121.069294
+   ],
+   [
+    13.786888,
+    121.069264
+   ],
+   [
+    13.786734,
+    121.069227
+   ],
+   [
+    13.786623,
+    121.069199
+   ],
+   [
+    13.786513,
+    121.069172
+   ],
+   [
+    13.786254,
+    121.069103
+   ],
+   [
+    13.785985,
+    121.069017
+   ],
+   [
+    13.7857,
+    121.068937
+   ],
+   [
+    13.78558,
+    121.068906
+   ],
+   [
+    13.785208,
+    121.06881
+   ],
+   [
+    13.784876,
+    121.068725
+   ],
+   [
+    13.784813,
+    121.068708
+   ],
+   [
+    13.784672,
+    121.06867
+   ],
+   [
+    13.784516,
+    121.068643
+   ],
+   [
+    13.784356,
+    121.06862
+   ],
+   [
+    13.784178,
+    121.068596
+   ],
+   [
+    13.784163,
+    121.067875
+   ],
+   [
+    13.784099,
+    121.067873
+   ],
+   [
+    13.784118,
+    121.067493
+   ],
+   [
+    13.784168,
+    121.067106
+   ],
+   [
+    13.784242,
+    121.06666
+   ],
+   [
+    13.784239,
+    121.066462
+   ],
+   [
+    13.783883,
+    121.066392
+   ]
+  ],
+  "distance_basis": "road",
+  "is_heuristic": true,
+  "warnings": [],
+  "wco_basis": "latest_week",
+  "model_version": null,
+  "vehicle_capacity_liters": null,
+  "capacity_used_pct": null,
+  "unassigned": [],
+  "geometry_geojson": {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.066392,
+      13.783883
+     ],
+     [
+      121.066462,
+      13.784239
+     ],
+     [
+      121.06666,
+      13.784242
+     ],
+     [
+      121.067106,
+      13.784168
+     ],
+     [
+      121.067493,
+      13.784118
+     ],
+     [
+      121.067873,
+      13.784099
+     ],
+     [
+      121.067875,
+      13.784163
+     ],
+     [
+      121.068596,
+      13.784178
+     ],
+     [
+      121.068527,
+      13.783626
+     ],
+     [
+      121.068487,
+      13.783393
+     ],
+     [
+      121.068453,
+      13.783248
+     ],
+     [
+      121.068441,
+      13.783195
+     ],
+     [
+      121.068384,
+      13.782933
+     ],
+     [
+      121.06829,
+      13.782449
+     ],
+     [
+      121.068264,
+      13.782314
+     ],
+     [
+      121.068258,
+      13.782286
+     ],
+     [
+      121.068219,
+      13.782109
+     ],
+     [
+      121.068173,
+      13.781899
+     ],
+     [
+      121.068165,
+      13.781861
+     ],
+     [
+      121.068141,
+      13.781746
+     ],
+     [
+      121.068101,
+      13.781556
+     ],
+     [
+      121.068065,
+      13.781366
+     ],
+     [
+      121.068012,
+      13.781145
+     ],
+     [
+      121.067951,
+      13.780891
+     ],
+     [
+      121.067869,
+      13.780466
+     ],
+     [
+      121.067862,
+      13.780424
+     ],
+     [
+      121.067854,
+      13.780378
+     ],
+     [
+      121.067829,
+      13.780236
+     ],
+     [
+      121.067817,
+      13.780155
+     ],
+     [
+      121.067802,
+      13.780083
+     ],
+     [
+      121.067796,
+      13.780051
+     ],
+     [
+      121.067779,
+      13.77999
+     ],
+     [
+      121.067764,
+      13.779944
+     ],
+     [
+      121.067697,
+      13.779758
+     ],
+     [
+      121.067651,
+      13.779647
+     ],
+     [
+      121.067503,
+      13.779326
+     ],
+     [
+      121.067412,
+      13.779154
+     ],
+     [
+      121.067282,
+      13.778871
+     ],
+     [
+      121.067121,
+      13.778485
+     ],
+     [
+      121.067062,
+      13.778315
+     ],
+     [
+      121.06694,
+      13.777913
+     ],
+     [
+      121.06689,
+      13.777759
+     ],
+     [
+      121.066725,
+      13.777188
+     ],
+     [
+      121.066641,
+      13.77684
+     ],
+     [
+      121.066607,
+      13.776697
+     ],
+     [
+      121.066595,
+      13.776644
+     ],
+     [
+      121.066576,
+      13.776552
+     ],
+     [
+      121.066568,
+      13.776489
+     ],
+     [
+      121.06655,
+      13.776386
+     ],
+     [
+      121.066531,
+      13.776255
+     ],
+     [
+      121.066506,
+      13.776089
+     ],
+     [
+      121.066466,
+      13.775846
+     ],
+     [
+      121.066402,
+      13.775434
+     ],
+     [
+      121.066378,
+      13.775258
+     ],
+     [
+      121.066319,
+      13.774882
+     ],
+     [
+      121.066307,
+      13.774758
+     ],
+     [
+      121.066296,
+      13.774695
+     ],
+     [
+      121.06628,
+      13.774559
+     ],
+     [
+      121.06626,
+      13.774414
+     ],
+     [
+      121.066248,
+      13.774348
+     ],
+     [
+      121.066222,
+      13.774199
+     ],
+     [
+      121.066103,
+      13.773561
+     ],
+     [
+      121.066079,
+      13.773424
+     ],
+     [
+      121.066049,
+      13.773255
+     ],
+     [
+      121.065987,
+      13.772884
+     ],
+     [
+      121.06588,
+      13.772389
+     ],
+     [
+      121.065843,
+      13.772233
+     ],
+     [
+      121.065789,
+      13.772011
+     ],
+     [
+      121.065753,
+      13.771873
+     ],
+     [
+      121.065713,
+      13.771736
+     ],
+     [
+      121.065692,
+      13.771668
+     ],
+     [
+      121.06565,
+      13.771524
+     ],
+     [
+      121.065607,
+      13.771347
+     ],
+     [
+      121.065762,
+      13.77136
+     ],
+     [
+      121.065926,
+      13.771444
+     ],
+     [
+      121.066812,
+      13.77215
+     ],
+     [
+      121.067531,
+      13.772722
+     ],
+     [
+      121.06759,
+      13.772766
+     ],
+     [
+      121.068015,
+      13.773088
+     ],
+     [
+      121.068408,
+      13.773366
+     ],
+     [
+      121.068792,
+      13.773662
+     ],
+     [
+      121.068907,
+      13.773845
+     ],
+     [
+      121.068942,
+      13.773915
+     ],
+     [
+      121.068989,
+      13.77395
+     ],
+     [
+      121.069737,
+      13.774515
+     ],
+     [
+      121.069889,
+      13.774631
+     ],
+     [
+      121.069933,
+      13.77458
+     ],
+     [
+      121.069966,
+      13.774107
+     ],
+     [
+      121.069999,
+      13.773693
+     ],
+     [
+      121.07,
+      13.77355
+     ],
+     [
+      121.069649,
+      13.773503
+     ],
+     [
+      121.069601,
+      13.773739
+     ],
+     [
+      121.069649,
+      13.773503
+     ],
+     [
+      121.069649,
+      13.773503
+     ],
+     [
+      121.07,
+      13.77355
+     ],
+     [
+      121.069999,
+      13.773693
+     ],
+     [
+      121.069966,
+      13.774107
+     ],
+     [
+      121.069933,
+      13.77458
+     ],
+     [
+      121.069889,
+      13.774631
+     ],
+     [
+      121.069737,
+      13.774515
+     ],
+     [
+      121.068989,
+      13.77395
+     ],
+     [
+      121.068942,
+      13.773915
+     ],
+     [
+      121.068907,
+      13.773845
+     ],
+     [
+      121.068792,
+      13.773662
+     ],
+     [
+      121.068408,
+      13.773366
+     ],
+     [
+      121.068015,
+      13.773088
+     ],
+     [
+      121.06759,
+      13.772766
+     ],
+     [
+      121.067531,
+      13.772722
+     ],
+     [
+      121.066812,
+      13.77215
+     ],
+     [
+      121.065926,
+      13.771444
+     ],
+     [
+      121.065762,
+      13.77136
+     ],
+     [
+      121.065607,
+      13.771347
+     ],
+     [
+      121.065562,
+      13.771168
+     ],
+     [
+      121.065548,
+      13.771132
+     ],
+     [
+      121.065533,
+      13.771094
+     ],
+     [
+      121.065482,
+      13.77095
+     ],
+     [
+      121.065441,
+      13.770861
+     ],
+     [
+      121.065407,
+      13.77079
+     ],
+     [
+      121.065228,
+      13.77047
+     ],
+     [
+      121.065192,
+      13.770408
+     ],
+     [
+      121.065094,
+      13.770217
+     ],
+     [
+      121.064806,
+      13.769759
+     ],
+     [
+      121.064666,
+      13.769554
+     ],
+     [
+      121.064524,
+      13.769335
+     ],
+     [
+      121.0643,
+      13.768993
+     ],
+     [
+      121.064107,
+      13.768692
+     ],
+     [
+      121.064067,
+      13.768635
+     ],
+     [
+      121.063938,
+      13.768453
+     ],
+     [
+      121.063784,
+      13.768224
+     ],
+     [
+      121.06362,
+      13.767992
+     ],
+     [
+      121.063527,
+      13.767861
+     ],
+     [
+      121.06343,
+      13.767725
+     ],
+     [
+      121.06335,
+      13.767632
+     ],
+     [
+      121.063203,
+      13.767464
+     ],
+     [
+      121.063086,
+      13.767324
+     ],
+     [
+      121.062896,
+      13.767106
+     ],
+     [
+      121.062635,
+      13.766832
+     ],
+     [
+      121.062594,
+      13.76679
+     ],
+     [
+      121.062563,
+      13.766762
+     ],
+     [
+      121.062519,
+      13.766723
+     ],
+     [
+      121.062477,
+      13.766681
+     ],
+     [
+      121.062456,
+      13.766659
+     ],
+     [
+      121.062332,
+      13.766536
+     ],
+     [
+      121.062167,
+      13.76637
+     ],
+     [
+      121.061986,
+      13.766189
+     ],
+     [
+      121.061705,
+      13.765922
+     ],
+     [
+      121.061532,
+      13.765754
+     ],
+     [
+      121.061329,
+      13.765563
+     ],
+     [
+      121.06122,
+      13.765479
+     ],
+     [
+      121.061118,
+      13.765409
+     ],
+     [
+      121.060715,
+      13.765166
+     ],
+     [
+      121.060434,
+      13.765006
+     ],
+     [
+      121.060202,
+      13.76487
+     ],
+     [
+      121.060057,
+      13.764781
+     ],
+     [
+      121.059872,
+      13.764668
+     ],
+     [
+      121.059389,
+      13.764378
+     ],
+     [
+      121.059077,
+      13.764192
+     ],
+     [
+      121.058835,
+      13.764047
+     ],
+     [
+      121.058716,
+      13.763972
+     ],
+     [
+      121.058596,
+      13.763889
+     ],
+     [
+      121.05847,
+      13.763801
+     ],
+     [
+      121.058309,
+      13.763673
+     ],
+     [
+      121.0582,
+      13.76358
+     ],
+     [
+      121.058091,
+      13.763479
+     ],
+     [
+      121.057992,
+      13.763373
+     ],
+     [
+      121.057911,
+      13.763278
+     ],
+     [
+      121.057857,
+      13.76321
+     ],
+     [
+      121.057742,
+      13.763056
+     ],
+     [
+      121.057663,
+      13.762941
+     ],
+     [
+      121.057635,
+      13.762895
+     ],
+     [
+      121.057618,
+      13.762867
+     ],
+     [
+      121.057483,
+      13.762643
+     ],
+     [
+      121.057332,
+      13.76259
+     ],
+     [
+      121.057243,
+      13.762582
+     ],
+     [
+      121.057153,
+      13.762591
+     ],
+     [
+      121.057016,
+      13.762646
+     ],
+     [
+      121.056999,
+      13.76272
+     ],
+     [
+      121.056962,
+      13.762881
+     ],
+     [
+      121.056927,
+      13.763071
+     ],
+     [
+      121.056879,
+      13.763255
+     ],
+     [
+      121.056846,
+      13.763368
+     ],
+     [
+      121.056806,
+      13.763489
+     ],
+     [
+      121.056763,
+      13.763556
+     ],
+     [
+      121.056726,
+      13.763612
+     ],
+     [
+      121.056692,
+      13.763649
+     ],
+     [
+      121.056635,
+      13.763722
+     ],
+     [
+      121.056561,
+      13.763797
+     ],
+     [
+      121.056432,
+      13.763937
+     ],
+     [
+      121.056361,
+      13.764015
+     ],
+     [
+      121.056267,
+      13.764117
+     ],
+     [
+      121.056165,
+      13.764233
+     ],
+     [
+      121.05612,
+      13.764289
+     ],
+     [
+      121.056033,
+      13.764385
+     ],
+     [
+      121.05568,
+      13.764856
+     ],
+     [
+      121.055493,
+      13.765079
+     ],
+     [
+      121.055329,
+      13.765302
+     ],
+     [
+      121.055248,
+      13.765417
+     ],
+     [
+      121.055224,
+      13.765453
+     ],
+     [
+      121.055195,
+      13.765496
+     ],
+     [
+      121.055119,
+      13.765613
+     ],
+     [
+      121.054905,
+      13.76593
+     ],
+     [
+      121.054705,
+      13.766239
+     ],
+     [
+      121.054475,
+      13.766586
+     ],
+     [
+      121.05432,
+      13.766818
+     ],
+     [
+      121.054286,
+      13.766869
+     ],
+     [
+      121.054037,
+      13.767256
+     ],
+     [
+      121.053827,
+      13.767601
+     ],
+     [
+      121.053647,
+      13.767932
+     ],
+     [
+      121.053389,
+      13.76837
+     ],
+     [
+      121.053325,
+      13.768481
+     ],
+     [
+      121.053199,
+      13.768676
+     ],
+     [
+      121.053142,
+      13.768763
+     ],
+     [
+      121.052999,
+      13.768962
+     ],
+     [
+      121.052847,
+      13.769164
+     ],
+     [
+      121.052656,
+      13.769395
+     ],
+     [
+      121.052519,
+      13.769552
+     ],
+     [
+      121.052387,
+      13.769697
+     ],
+     [
+      121.052262,
+      13.769839
+     ],
+     [
+      121.052112,
+      13.769998
+     ],
+     [
+      121.052028,
+      13.770091
+     ],
+     [
+      121.051837,
+      13.770285
+     ],
+     [
+      121.051596,
+      13.770516
+     ],
+     [
+      121.051394,
+      13.770701
+     ],
+     [
+      121.051187,
+      13.770878
+     ],
+     [
+      121.050995,
+      13.771048
+     ],
+     [
+      121.050857,
+      13.77116
+     ],
+     [
+      121.05115,
+      13.771535
+     ],
+     [
+      121.051578,
+      13.772036
+     ],
+     [
+      121.051748,
+      13.772322
+     ],
+     [
+      121.052193,
+      13.773085
+     ],
+     [
+      121.052416,
+      13.773504
+     ],
+     [
+      121.05254,
+      13.773956
+     ],
+     [
+      121.052574,
+      13.774026
+     ],
+     [
+      121.052673,
+      13.774219
+     ],
+     [
+      121.052704,
+      13.774292
+     ],
+     [
+      121.052931,
+      13.774885
+     ],
+     [
+      121.053099,
+      13.775245
+     ],
+     [
+      121.053336,
+      13.775628
+     ],
+     [
+      121.053415,
+      13.775747
+     ],
+     [
+      121.053533,
+      13.775917
+     ],
+     [
+      121.053555,
+      13.775954
+     ],
+     [
+      121.053576,
+      13.776001
+     ],
+     [
+      121.053592,
+      13.776046
+     ],
+     [
+      121.0536,
+      13.77609
+     ],
+     [
+      121.053605,
+      13.776129
+     ],
+     [
+      121.053606,
+      13.776181
+     ],
+     [
+      121.053606,
+      13.776241
+     ],
+     [
+      121.053597,
+      13.776399
+     ],
+     [
+      121.053588,
+      13.776664
+     ],
+     [
+      121.053582,
+      13.776908
+     ],
+     [
+      121.053579,
+      13.777047
+     ],
+     [
+      121.053582,
+      13.777168
+     ],
+     [
+      121.053598,
+      13.777342
+     ],
+     [
+      121.053627,
+      13.777488
+     ],
+     [
+      121.053642,
+      13.777567
+     ],
+     [
+      121.053658,
+      13.777648
+     ],
+     [
+      121.053677,
+      13.777728
+     ],
+     [
+      121.053714,
+      13.777891
+     ],
+     [
+      121.053762,
+      13.778084
+     ],
+     [
+      121.053798,
+      13.77821
+     ],
+     [
+      121.053834,
+      13.778316
+     ],
+     [
+      121.053872,
+      13.778432
+     ],
+     [
+      121.053912,
+      13.778557
+     ],
+     [
+      121.053964,
+      13.778661
+     ],
+     [
+      121.054015,
+      13.778746
+     ],
+     [
+      121.054132,
+      13.778903
+     ],
+     [
+      121.054389,
+      13.779253
+     ],
+     [
+      121.054498,
+      13.779398
+     ],
+     [
+      121.054731,
+      13.779709
+     ],
+     [
+      121.055134,
+      13.780255
+     ],
+     [
+      121.055352,
+      13.780543
+     ],
+     [
+      121.055584,
+      13.780869
+     ],
+     [
+      121.055711,
+      13.781041
+     ],
+     [
+      121.055942,
+      13.78137
+     ],
+     [
+      121.056228,
+      13.78176
+     ],
+     [
+      121.056228,
+      13.78176
+     ],
+     [
+      121.056228,
+      13.78176
+     ],
+     [
+      121.056383,
+      13.78197
+     ],
+     [
+      121.056537,
+      13.782186
+     ],
+     [
+      121.056593,
+      13.782272
+     ],
+     [
+      121.056654,
+      13.782353
+     ],
+     [
+      121.056684,
+      13.782396
+     ],
+     [
+      121.056932,
+      13.78272
+     ],
+     [
+      121.05756,
+      13.783591
+     ],
+     [
+      121.057676,
+      13.783778
+     ],
+     [
+      121.05773,
+      13.783866
+     ],
+     [
+      121.057874,
+      13.784109
+     ],
+     [
+      121.057968,
+      13.784265
+     ],
+     [
+      121.058051,
+      13.784413
+     ],
+     [
+      121.058326,
+      13.78488
+     ],
+     [
+      121.05867,
+      13.785452
+     ],
+     [
+      121.059001,
+      13.785971
+     ],
+     [
+      121.05917,
+      13.786258
+     ],
+     [
+      121.059304,
+      13.786509
+     ],
+     [
+      121.059321,
+      13.786541
+     ],
+     [
+      121.059388,
+      13.786692
+     ],
+     [
+      121.05945,
+      13.786829
+     ],
+     [
+      121.059495,
+      13.786952
+     ],
+     [
+      121.059587,
+      13.787168
+     ],
+     [
+      121.059636,
+      13.787278
+     ],
+     [
+      121.059678,
+      13.787365
+     ],
+     [
+      121.059774,
+      13.787599
+     ],
+     [
+      121.059844,
+      13.787784
+     ],
+     [
+      121.059942,
+      13.788025
+     ],
+     [
+      121.05998,
+      13.788114
+     ],
+     [
+      121.060019,
+      13.788211
+     ],
+     [
+      121.060094,
+      13.78839
+     ],
+     [
+      121.060108,
+      13.788428
+     ],
+     [
+      121.060401,
+      13.788313
+     ],
+     [
+      121.060476,
+      13.788283
+     ],
+     [
+      121.060526,
+      13.788265
+     ],
+     [
+      121.060685,
+      13.788208
+     ],
+     [
+      121.060548,
+      13.787902
+     ],
+     [
+      121.060507,
+      13.787918
+     ],
+     [
+      121.06021,
+      13.788033
+     ],
+     [
+      121.05998,
+      13.788114
+     ],
+     [
+      121.060019,
+      13.788211
+     ],
+     [
+      121.060094,
+      13.78839
+     ],
+     [
+      121.060108,
+      13.788428
+     ],
+     [
+      121.060124,
+      13.788468
+     ],
+     [
+      121.060218,
+      13.788707
+     ],
+     [
+      121.060268,
+      13.788833
+     ],
+     [
+      121.060311,
+      13.788942
+     ],
+     [
+      121.060403,
+      13.789162
+     ],
+     [
+      121.060431,
+      13.789231
+     ],
+     [
+      121.060527,
+      13.789459
+     ],
+     [
+      121.060629,
+      13.789677
+     ],
+     [
+      121.0607,
+      13.789814
+     ],
+     [
+      121.060785,
+      13.789978
+     ],
+     [
+      121.060887,
+      13.790175
+     ],
+     [
+      121.06106,
+      13.790516
+     ],
+     [
+      121.061104,
+      13.7906
+     ],
+     [
+      121.061176,
+      13.790565
+     ],
+     [
+      121.06136,
+      13.790474
+     ],
+     [
+      121.061419,
+      13.790445
+     ],
+     [
+      121.061589,
+      13.79036
+     ],
+     [
+      121.061728,
+      13.790292
+     ],
+     [
+      121.06187,
+      13.790223
+     ],
+     [
+      121.06194,
+      13.790189
+     ],
+     [
+      121.062022,
+      13.790146
+     ],
+     [
+      121.0621,
+      13.790106
+     ],
+     [
+      121.062247,
+      13.789982
+     ],
+     [
+      121.062344,
+      13.789935
+     ],
+     [
+      121.06244,
+      13.789893
+     ],
+     [
+      121.062659,
+      13.789785
+     ],
+     [
+      121.062715,
+      13.789764
+     ],
+     [
+      121.062797,
+      13.789781
+     ],
+     [
+      121.063026,
+      13.789657
+     ],
+     [
+      121.063119,
+      13.78959
+     ],
+     [
+      121.063157,
+      13.78956
+     ],
+     [
+      121.063178,
+      13.789526
+     ],
+     [
+      121.063202,
+      13.789489
+     ],
+     [
+      121.063227,
+      13.789431
+     ],
+     [
+      121.063001,
+      13.789532
+     ],
+     [
+      121.062707,
+      13.789667
+     ],
+     [
+      121.062406,
+      13.789818
+     ],
+     [
+      121.062342,
+      13.789678
+     ],
+     [
+      121.062264,
+      13.789505
+     ],
+     [
+      121.062458,
+      13.789406
+     ],
+     [
+      121.062574,
+      13.789347
+     ],
+     [
+      121.062654,
+      13.789308
+     ],
+     [
+      121.063181,
+      13.789058
+     ],
+     [
+      121.063227,
+      13.789431
+     ],
+     [
+      121.063202,
+      13.789489
+     ],
+     [
+      121.063178,
+      13.789526
+     ],
+     [
+      121.063157,
+      13.78956
+     ],
+     [
+      121.063119,
+      13.78959
+     ],
+     [
+      121.063026,
+      13.789657
+     ],
+     [
+      121.062797,
+      13.789781
+     ],
+     [
+      121.062762,
+      13.789799
+     ],
+     [
+      121.062464,
+      13.789947
+     ],
+     [
+      121.06236,
+      13.789993
+     ],
+     [
+      121.062267,
+      13.790036
+     ],
+     [
+      121.0621,
+      13.790106
+     ],
+     [
+      121.0622,
+      13.790302
+     ],
+     [
+      121.062225,
+      13.790357
+     ],
+     [
+      121.06224,
+      13.790391
+     ],
+     [
+      121.062335,
+      13.79059
+     ],
+     [
+      121.061841,
+      13.790848
+     ],
+     [
+      121.06161,
+      13.790967
+     ],
+     [
+      121.061361,
+      13.791083
+     ],
+     [
+      121.061464,
+      13.791289
+     ],
+     [
+      121.061526,
+      13.791417
+     ],
+     [
+      121.061619,
+      13.791598
+     ],
+     [
+      121.06168,
+      13.791711
+     ],
+     [
+      121.061963,
+      13.792298
+     ],
+     [
+      121.062143,
+      13.792625
+     ],
+     [
+      121.062389,
+      13.793077
+     ],
+     [
+      121.062457,
+      13.79321
+     ],
+     [
+      121.062494,
+      13.793281
+     ],
+     [
+      121.062751,
+      13.79381
+     ],
+     [
+      121.062843,
+      13.793994
+     ],
+     [
+      121.062915,
+      13.794128
+     ],
+     [
+      121.062994,
+      13.794266
+     ],
+     [
+      121.063049,
+      13.794336
+     ],
+     [
+      121.063098,
+      13.794392
+     ],
+     [
+      121.063136,
+      13.794432
+     ],
+     [
+      121.063477,
+      13.794718
+     ],
+     [
+      121.063539,
+      13.794787
+     ],
+     [
+      121.063592,
+      13.79486
+     ],
+     [
+      121.063646,
+      13.794948
+     ],
+     [
+      121.063682,
+      13.795011
+     ],
+     [
+      121.063742,
+      13.795125
+     ],
+     [
+      121.063783,
+      13.795206
+     ],
+     [
+      121.064113,
+      13.795786
+     ],
+     [
+      121.064148,
+      13.79585
+     ],
+     [
+      121.064195,
+      13.795933
+     ],
+     [
+      121.064281,
+      13.796086
+     ],
+     [
+      121.064412,
+      13.79628
+     ],
+     [
+      121.064527,
+      13.796424
+     ],
+     [
+      121.064623,
+      13.796519
+     ],
+     [
+      121.064764,
+      13.796646
+     ],
+     [
+      121.064946,
+      13.796768
+     ],
+     [
+      121.065113,
+      13.79686
+     ],
+     [
+      121.065243,
+      13.796911
+     ],
+     [
+      121.065319,
+      13.796929
+     ],
+     [
+      121.065338,
+      13.796933
+     ],
+     [
+      121.06547,
+      13.796957
+     ],
+     [
+      121.065586,
+      13.796967
+     ],
+     [
+      121.06572,
+      13.796975
+     ],
+     [
+      121.066019,
+      13.796997
+     ],
+     [
+      121.06614,
+      13.797004
+     ],
+     [
+      121.066388,
+      13.797014
+     ],
+     [
+      121.066654,
+      13.797024
+     ],
+     [
+      121.066901,
+      13.797036
+     ],
+     [
+      121.067243,
+      13.797047
+     ],
+     [
+      121.067505,
+      13.797061
+     ],
+     [
+      121.06758,
+      13.797063
+     ],
+     [
+      121.067932,
+      13.797093
+     ],
+     [
+      121.068112,
+      13.79712
+     ],
+     [
+      121.068294,
+      13.797113
+     ],
+     [
+      121.068662,
+      13.797183
+     ],
+     [
+      121.068797,
+      13.797209
+     ],
+     [
+      121.068884,
+      13.797225
+     ],
+     [
+      121.069102,
+      13.797254
+     ],
+     [
+      121.069294,
+      13.797279
+     ],
+     [
+      121.069643,
+      13.797314
+     ],
+     [
+      121.069892,
+      13.797347
+     ],
+     [
+      121.070005,
+      13.797364
+     ],
+     [
+      121.070552,
+      13.797423
+     ],
+     [
+      121.070813,
+      13.79745
+     ],
+     [
+      121.070886,
+      13.797458
+     ],
+     [
+      121.070908,
+      13.797405
+     ],
+     [
+      121.070818,
+      13.797366
+     ],
+     [
+      121.070739,
+      13.797256
+     ],
+     [
+      121.070698,
+      13.797135
+     ],
+     [
+      121.070662,
+      13.796959
+     ],
+     [
+      121.070653,
+      13.796926
+     ],
+     [
+      121.070623,
+      13.796697
+     ],
+     [
+      121.070599,
+      13.796543
+     ],
+     [
+      121.070505,
+      13.795806
+     ],
+     [
+      121.070456,
+      13.795422
+     ],
+     [
+      121.070414,
+      13.794986
+     ],
+     [
+      121.070396,
+      13.794802
+     ],
+     [
+      121.070382,
+      13.794662
+     ],
+     [
+      121.070366,
+      13.79449
+     ],
+     [
+      121.070395,
+      13.794426
+     ],
+     [
+      121.070344,
+      13.793983
+     ],
+     [
+      121.070309,
+      13.793729
+     ],
+     [
+      121.070289,
+      13.793543
+     ],
+     [
+      121.070279,
+      13.793394
+     ],
+     [
+      121.070248,
+      13.793054
+     ],
+     [
+      121.070238,
+      13.792973
+     ],
+     [
+      121.070215,
+      13.792781
+     ],
+     [
+      121.070175,
+      13.79236
+     ],
+     [
+      121.070169,
+      13.79229
+     ],
+     [
+      121.070164,
+      13.792237
+     ],
+     [
+      121.070156,
+      13.792152
+     ],
+     [
+      121.070152,
+      13.792105
+     ],
+     [
+      121.070139,
+      13.791889
+     ],
+     [
+      121.070103,
+      13.791503
+     ],
+     [
+      121.070067,
+      13.791133
+     ],
+     [
+      121.07005,
+      13.790954
+     ],
+     [
+      121.070025,
+      13.790682
+     ],
+     [
+      121.070015,
+      13.790559
+     ],
+     [
+      121.070007,
+      13.790479
+     ],
+     [
+      121.069995,
+      13.790384
+     ],
+     [
+      121.069981,
+      13.790294
+     ],
+     [
+      121.069953,
+      13.790108
+     ],
+     [
+      121.069943,
+      13.790037
+     ],
+     [
+      121.069925,
+      13.789937
+     ],
+     [
+      121.069884,
+      13.789664
+     ],
+     [
+      121.069821,
+      13.789358
+     ],
+     [
+      121.069753,
+      13.789053
+     ],
+     [
+      121.069645,
+      13.788516
+     ],
+     [
+      121.069585,
+      13.788248
+     ],
+     [
+      121.069547,
+      13.788083
+     ],
+     [
+      121.069518,
+      13.787956
+     ],
+     [
+      121.069476,
+      13.787772
+     ],
+     [
+      121.069465,
+      13.787719
+     ],
+     [
+      121.069439,
+      13.78761
+     ],
+     [
+      121.069419,
+      13.787531
+     ],
+     [
+      121.069394,
+      13.787427
+     ],
+     [
+      121.069365,
+      13.787306
+     ],
+     [
+      121.069326,
+      13.787146
+     ],
+     [
+      121.069294,
+      13.787011
+     ],
+     [
+      121.069264,
+      13.786888
+     ],
+     [
+      121.069227,
+      13.786734
+     ],
+     [
+      121.069199,
+      13.786623
+     ],
+     [
+      121.069172,
+      13.786513
+     ],
+     [
+      121.069103,
+      13.786254
+     ],
+     [
+      121.069017,
+      13.785985
+     ],
+     [
+      121.068937,
+      13.7857
+     ],
+     [
+      121.068906,
+      13.78558
+     ],
+     [
+      121.06881,
+      13.785208
+     ],
+     [
+      121.068725,
+      13.784876
+     ],
+     [
+      121.068708,
+      13.784813
+     ],
+     [
+      121.06867,
+      13.784672
+     ],
+     [
+      121.068643,
+      13.784516
+     ],
+     [
+      121.06862,
+      13.784356
+     ],
+     [
+      121.068596,
+      13.784178
+     ],
+     [
+      121.067875,
+      13.784163
+     ],
+     [
+      121.067873,
+      13.784099
+     ],
+     [
+      121.067493,
+      13.784118
+     ],
+     [
+      121.067106,
+      13.784168
+     ],
+     [
+      121.06666,
+      13.784242
+     ],
+     [
+      121.066462,
+      13.784239
+     ],
+     [
+      121.066392,
+      13.783883
+     ]
+    ]
+   },
+   "properties": {
+    "path": "road"
+   }
+  }
+ },
+ "p2p": {
+  "source_id": null,
+  "target_id": 261,
+  "origin": {
+   "type": "coordinate",
+   "lat": 13.7839,
+   "lng": 121.0663
+  },
+  "algorithm": "osrm_route",
+  "distance_basis": "road",
+  "total_distance_m": 473.1,
+  "estimated_travel_min": 1.0,
+  "mode": "both",
+  "routing_source": "osrm",
+  "routes": {
+   "fastest": {
+    "distance_km": 0.473,
+    "duration_min": 1.03,
+    "steps": [
+     {
+      "type": "depart",
+      "modifier": null,
+      "name": "Ester Street",
+      "ref": null,
+      "distance_m": 40.1,
+      "duration_s": 6.8,
+      "location": {
+       "lat": 13.783883,
+       "lng": 121.066392
+      },
+      "bearing_after": 11,
+      "exit": null
+     },
+     {
+      "type": "turn",
+      "modifier": "right",
+      "name": "",
+      "ref": null,
+      "distance_m": 153.7,
+      "duration_s": 27.6,
+      "location": {
+       "lat": 13.784239,
+       "lng": 121.066462
+      },
+      "bearing_after": 88,
+      "exit": null
+     },
+     {
+      "type": "end of road",
+      "modifier": "left",
+      "name": "Alpha Street",
+      "ref": null,
+      "distance_m": 7.1,
+      "duration_s": 2.8,
+      "location": {
+       "lat": 13.784099,
+       "lng": 121.067873
+      },
+      "bearing_after": 1,
+      "exit": null
+     },
+     {
+      "type": "turn",
+      "modifier": "right",
+      "name": "",
+      "ref": null,
+      "distance_m": 78.0,
+      "duration_s": 14.2,
+      "location": {
+       "lat": 13.784163,
+       "lng": 121.067875
+      },
+      "bearing_after": 88,
+      "exit": null
+     },
+     {
+      "type": "turn",
+      "modifier": "right",
+      "name": "National Highway 4",
+      "ref": "4",
+      "distance_m": 194.3,
+      "duration_s": 10.6,
+      "location": {
+       "lat": 13.784178,
+       "lng": 121.068596
+      },
+      "bearing_after": 185,
+      "exit": null
+     },
+     {
+      "type": "arrive",
+      "modifier": null,
+      "name": "National Highway 4",
+      "ref": "4",
+      "distance_m": 0.0,
+      "duration_s": 0.0,
+      "location": {
+       "lat": 13.782449,
+       "lng": 121.06829
+      },
+      "bearing_after": 0,
+      "exit": null
+     }
+    ],
+    "server": "fastest",
+    "n_vertices": 14
+   },
+   "shortest": {
+    "distance_km": 0.473,
+    "duration_min": 1.03,
+    "steps": [
+     {
+      "type": "depart",
+      "modifier": null,
+      "name": "Ester Street",
+      "ref": null,
+      "distance_m": 40.1,
+      "duration_s": 6.8,
+      "location": {
+       "lat": 13.783883,
+       "lng": 121.066392
+      },
+      "bearing_after": 11,
+      "exit": null
+     },
+     {
+      "type": "turn",
+      "modifier": "right",
+      "name": "",
+      "ref": null,
+      "distance_m": 153.7,
+      "duration_s": 27.6,
+      "location": {
+       "lat": 13.784239,
+       "lng": 121.066462
+      },
+      "bearing_after": 88,
+      "exit": null
+     },
+     {
+      "type": "end of road",
+      "modifier": "left",
+      "name": "Alpha Street",
+      "ref": null,
+      "distance_m": 7.1,
+      "duration_s": 2.8,
+      "location": {
+       "lat": 13.784099,
+       "lng": 121.067873
+      },
+      "bearing_after": 1,
+      "exit": null
+     },
+     {
+      "type": "turn",
+      "modifier": "right",
+      "name": "",
+      "ref": null,
+      "distance_m": 78.0,
+      "duration_s": 14.2,
+      "location": {
+       "lat": 13.784163,
+       "lng": 121.067875
+      },
+      "bearing_after": 88,
+      "exit": null
+     },
+     {
+      "type": "turn",
+      "modifier": "right",
+      "name": "National Highway 4",
+      "ref": "4",
+      "distance_m": 194.3,
+      "duration_s": 10.6,
+      "location": {
+       "lat": 13.784178,
+       "lng": 121.068596
+      },
+      "bearing_after": 185,
+      "exit": null
+     },
+     {
+      "type": "arrive",
+      "modifier": null,
+      "name": "National Highway 4",
+      "ref": "4",
+      "distance_m": 0.0,
+      "duration_s": 0.0,
+      "location": {
+       "lat": 13.782449,
+       "lng": 121.06829
+      },
+      "bearing_after": 0,
+      "exit": null
+     }
+    ],
+    "server": "fastest",
+    "n_vertices": 14
+   }
+  },
+  "primary": "fastest",
+  "identical": true,
+  "shortest_method": "approximate",
+  "snapped_origin": {
+   "lat": 13.783883,
+   "lng": 121.066392,
+   "distance_m": 10.1249487,
+   "name": "Ester Street"
+  },
+  "snapped_destination": {
+   "lat": 13.782449,
+   "lng": 121.06829,
+   "distance_m": 1.974584646,
+   "name": "National Highway 4"
+  },
+  "connectors": {
+   "origin": null,
+   "destination": null
+  },
+  "warnings": [
+   "OSRM found no alternative routes, so the fastest route is also the shortest one available."
+  ],
+  "cached": false
+ },
+ "nn_vs_optimal": {
+  "stops_per_trial": 7,
+  "trials": 40,
+  "pool": 60,
+  "seed": 20261206,
+  "osrm_server": "https://router.project-osrm.org",
+  "matrix_size": 61,
+  "mean_gap_pct": 4.34,
+  "median_gap_pct": 1.87,
+  "max_gap_pct": 18.36,
+  "optimal_found_by_nn": 6,
+  "rows": [
+   {
+    "trial": 1,
+    "nn_km": 13.697,
+    "optimal_km": 13.139,
+    "gap_pct": 4.24
+   },
+   {
+    "trial": 2,
+    "nn_km": 14.11,
+    "optimal_km": 11.921,
+    "gap_pct": 18.36
+   },
+   {
+    "trial": 3,
+    "nn_km": 13.297,
+    "optimal_km": 13.297,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 4,
+    "nn_km": 15.642,
+    "optimal_km": 15.133,
+    "gap_pct": 3.36
+   },
+   {
+    "trial": 5,
+    "nn_km": 10.937,
+    "optimal_km": 10.937,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 6,
+    "nn_km": 15.492,
+    "optimal_km": 13.303,
+    "gap_pct": 16.45
+   },
+   {
+    "trial": 7,
+    "nn_km": 12.911,
+    "optimal_km": 12.87,
+    "gap_pct": 0.32
+   },
+   {
+    "trial": 8,
+    "nn_km": 13.868,
+    "optimal_km": 13.19,
+    "gap_pct": 5.14
+   },
+   {
+    "trial": 9,
+    "nn_km": 13.176,
+    "optimal_km": 13.176,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 10,
+    "nn_km": 13.111,
+    "optimal_km": 12.285,
+    "gap_pct": 6.72
+   },
+   {
+    "trial": 11,
+    "nn_km": 10.175,
+    "optimal_km": 10.013,
+    "gap_pct": 1.61
+   },
+   {
+    "trial": 12,
+    "nn_km": 9.837,
+    "optimal_km": 9.837,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 13,
+    "nn_km": 10.077,
+    "optimal_km": 10.077,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 14,
+    "nn_km": 10.156,
+    "optimal_km": 10.115,
+    "gap_pct": 0.4
+   },
+   {
+    "trial": 15,
+    "nn_km": 5.693,
+    "optimal_km": 5.693,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 16,
+    "nn_km": 11.325,
+    "optimal_km": 10.936,
+    "gap_pct": 3.55
+   },
+   {
+    "trial": 17,
+    "nn_km": 11.401,
+    "optimal_km": 11.36,
+    "gap_pct": 0.36
+   },
+   {
+    "trial": 18,
+    "nn_km": 9.524,
+    "optimal_km": 9.524,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 19,
+    "nn_km": 14.311,
+    "optimal_km": 12.567,
+    "gap_pct": 13.88
+   },
+   {
+    "trial": 20,
+    "nn_km": 14.242,
+    "optimal_km": 13.297,
+    "gap_pct": 7.11
+   },
+   {
+    "trial": 21,
+    "nn_km": 9.639,
+    "optimal_km": 9.639,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 22,
+    "nn_km": 14.494,
+    "optimal_km": 12.305,
+    "gap_pct": 17.79
+   },
+   {
+    "trial": 23,
+    "nn_km": 14.883,
+    "optimal_km": 13.542,
+    "gap_pct": 9.9
+   },
+   {
+    "trial": 24,
+    "nn_km": 12.097,
+    "optimal_km": 12.056,
+    "gap_pct": 0.34
+   },
+   {
+    "trial": 25,
+    "nn_km": 13.781,
+    "optimal_km": 12.794,
+    "gap_pct": 7.71
+   },
+   {
+    "trial": 26,
+    "nn_km": 14.604,
+    "optimal_km": 13.399,
+    "gap_pct": 8.99
+   },
+   {
+    "trial": 27,
+    "nn_km": 7.326,
+    "optimal_km": 7.326,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 28,
+    "nn_km": 9.087,
+    "optimal_km": 9.087,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 29,
+    "nn_km": 13.517,
+    "optimal_km": 13.517,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 30,
+    "nn_km": 12.535,
+    "optimal_km": 12.273,
+    "gap_pct": 2.13
+   },
+   {
+    "trial": 31,
+    "nn_km": 10.587,
+    "optimal_km": 10.546,
+    "gap_pct": 0.39
+   },
+   {
+    "trial": 32,
+    "nn_km": 13.996,
+    "optimal_km": 13.594,
+    "gap_pct": 2.96
+   },
+   {
+    "trial": 33,
+    "nn_km": 9.311,
+    "optimal_km": 9.27,
+    "gap_pct": 0.44
+   },
+   {
+    "trial": 34,
+    "nn_km": 13.858,
+    "optimal_km": 12.475,
+    "gap_pct": 11.08
+   },
+   {
+    "trial": 35,
+    "nn_km": 10.39,
+    "optimal_km": 10.39,
+    "gap_pct": 0.0
+   },
+   {
+    "trial": 36,
+    "nn_km": 12.776,
+    "optimal_km": 12.346,
+    "gap_pct": 3.48
+   },
+   {
+    "trial": 37,
+    "nn_km": 14.819,
+    "optimal_km": 12.63,
+    "gap_pct": 17.33
+   },
+   {
+    "trial": 38,
+    "nn_km": 11.445,
+    "optimal_km": 10.936,
+    "gap_pct": 4.66
+   },
+   {
+    "trial": 39,
+    "nn_km": 10.338,
+    "optimal_km": 10.176,
+    "gap_pct": 1.59
+   },
+   {
+    "trial": 40,
+    "nn_km": 12.735,
+    "optimal_km": 12.346,
+    "gap_pct": 3.15
+   }
+  ]
+ },
+ "replica_matches_api_order": true,
+ "generated_at": "2026-12-06 08:45"
+}

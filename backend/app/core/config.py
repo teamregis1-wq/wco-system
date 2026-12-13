@@ -6,7 +6,7 @@ so a missing or malformed variable fails loudly instead of silently.
 """
 from functools import lru_cache
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Placeholder values that must never be accepted as a real signing secret.
@@ -139,6 +139,17 @@ class Settings(BaseSettings):
     ml_min_observed_weeks: int = 8
     # Serve the bundled pre-audit model until the first model is trained.
     ml_bundled_fallback: bool = True
+    # Give the LSTM each input week's position in the year (week-of-year sin/cos). Off by
+    # default: on the v2 dataset it did not beat the volume-only model (docs/official-dataset/
+    # v2-osm/EVALUATION.md). False = volume-only model.
+    ml_calendar_inputs: bool = False
+    # Divide a city-wide week-of-year index (estimated from the training weeks) out of
+    # every series before the LSTM, and multiply it back onto the forecasts. Default since
+    # 2026-12-09 together with window normalisation (docs/official-dataset/v2-osm/EVALUATION.md).
+    ml_seasonal_adjustment: bool = True
+    # Divide each 12-week input window by its own mean, so the LSTM predicts next week
+    # relative to recent volume (limits drift in the 13-week recursive forecast).
+    ml_window_normalization: bool = True
 
     # --- GIS ---
     # Gi* fixed distance band (metres). See docs/ML_TRAINING_AND_EVALUATION.md §9
@@ -149,9 +160,53 @@ class Settings(BaseSettings):
     # The public OSRM demo server has a fair-use policy and no SLA; point this
     # at a self-hosted OSRM instance for anything beyond a demonstration.
     osrm_base_url: str = "https://router.project-osrm.org"
+    # Self-hosted OSRM (see osrm/README.md). OSRM_FASTEST_URL serves the stock car
+    # profile (time-optimal) and is used for ALL routing; empty = OSRM_BASE_URL.
+    # OSRM_SHORTEST_URL serves car-shortest (distance-optimal); empty = shortest
+    # routes are approximated from the fastest server's alternatives.
+    osrm_fastest_url: str = ""
+    osrm_shortest_url: str = ""
     osrm_timeout_seconds: float = 12.0
+    # Point-to-point route options are cached per (rounded origin, establishment, mode).
+    route_cache_ttl_seconds: float = 120.0
+    # A pin farther than this from where the road route starts/ends gets a dashed connector.
+    route_connector_min_m: float = 30.0
     # Average speed used to turn route distance into an estimated duration.
     route_avg_speed_kmh: float = 30.0
+
+    # --- Collector Finder (POST /analysis/collector-ranking) ---
+    # Shorter than osrm_timeout_seconds: the query re-runs as the collector drags
+    # the origin marker, so a slow OSRM should fall back quickly instead of hanging.
+    collector_osrm_timeout_seconds: float = 4.0
+    # Road ≈ straight line × this factor when OSRM is unavailable (an ASSUMPTION;
+    # results computed with it are labelled routing_source="estimated").
+    collector_circuity_factor: float = 1.3
+    # The PostGIS pre-filter keeps at most this many straight-line-nearest candidates.
+    collector_max_candidates: int = 50
+    collector_default_top_n: int = 10
+    collector_default_radius_km: float = 10.0
+    collector_max_radius_km: float = 50.0
+    collector_default_weight_volume: float = 0.5
+    # A candidate is flagged stale_data when its latest record's week ended more
+    # than this many days ago.
+    collector_stale_days: int = 14
+    # Results are cached per (rounded origin, parameters). Estimated (OSRM-down)
+    # results are cached briefly so the ranking switches back to road distances soon.
+    collector_cache_ttl_seconds: float = 300.0
+    collector_estimated_cache_ttl_seconds: float = 60.0
+    # Origin rounding for the cache key and the computation: 4 decimals ≈ 11 m.
+    collector_origin_decimals: int = 4
+
+    # --- Live location sharing (POST /analysis/collector-location) ---
+    # Off by default. Positions are personal data: users opt in per navigation
+    # session, only admins see the live layer, and rows older than the retention
+    # period are deleted automatically.
+    collector_location_sharing_enabled: bool = False
+    collector_location_retention_days: int = 30
+    # How often the browser sends a position while navigating.
+    collector_location_interval_seconds: int = 15
+    # The admin layer shows each person's latest position newer than this.
+    collector_location_live_minutes: int = 30
 
     @field_validator("database_url")
     @classmethod
@@ -193,6 +248,42 @@ class Settings(BaseSettings):
         if v not in ("", "inprocess", "worker"):
             raise ValueError('RETRAIN_EXECUTOR must be "inprocess", "worker", or empty')
         return v
+
+    @model_validator(mode="after")
+    def _valid_collector_settings(self) -> "Settings":
+        if self.collector_circuity_factor < 1.0:
+            raise ValueError("COLLECTOR_CIRCUITY_FACTOR must be >= 1 (road distance is never "
+                             "shorter than the straight line)")
+        if not 1 <= self.collector_max_candidates <= 500:
+            raise ValueError("COLLECTOR_MAX_CANDIDATES must be between 1 and 500")
+        if not 1 <= self.collector_default_top_n <= min(50, self.collector_max_candidates):
+            raise ValueError("COLLECTOR_DEFAULT_TOP_N must be between 1 and "
+                             "min(50, COLLECTOR_MAX_CANDIDATES)")
+        if not 0 < self.collector_default_radius_km <= self.collector_max_radius_km:
+            raise ValueError("COLLECTOR_DEFAULT_RADIUS_KM must be > 0 and <= COLLECTOR_MAX_RADIUS_KM")
+        if not 0.0 <= self.collector_default_weight_volume <= 1.0:
+            raise ValueError("COLLECTOR_DEFAULT_WEIGHT_VOLUME must be between 0 and 1")
+        if self.collector_osrm_timeout_seconds <= 0 or self.route_avg_speed_kmh <= 0:
+            raise ValueError("COLLECTOR_OSRM_TIMEOUT_SECONDS and ROUTE_AVG_SPEED_KMH must be positive")
+        if not 0 <= self.collector_origin_decimals <= 6:
+            raise ValueError("COLLECTOR_ORIGIN_DECIMALS must be between 0 and 6")
+        if not 1 <= self.collector_location_retention_days <= 365:
+            raise ValueError("COLLECTOR_LOCATION_RETENTION_DAYS must be between 1 and 365")
+        if not 5 <= self.collector_location_interval_seconds <= 300:
+            raise ValueError("COLLECTOR_LOCATION_INTERVAL_SECONDS must be between 5 and 300")
+        if not 1 <= self.collector_location_live_minutes <= 24 * 60:
+            raise ValueError("COLLECTOR_LOCATION_LIVE_MINUTES must be between 1 and 1440")
+        return self
+
+    @property
+    def osrm_fastest_base(self) -> str:
+        """OSRM server for fastest routes and all tables (falls back to OSRM_BASE_URL)."""
+        return (self.osrm_fastest_url.strip() or self.osrm_base_url).rstrip("/")
+
+    @property
+    def osrm_shortest_base(self) -> str:
+        """OSRM server with the distance-weighted profile, or "" if none is configured."""
+        return self.osrm_shortest_url.strip().rstrip("/")
 
     @property
     def effective_retrain_executor(self) -> str:

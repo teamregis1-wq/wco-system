@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from app.models import Establishment, WCOGenerationRecord
 from app.models.ml import ModelTrainingJob
 from conftest import make_establishment
-from scripts import export_csv, label_data_source, load_demo_data
+from scripts import export_csv, label_data_source, load_demo_data, rename_generic_names
 
 END = date(2026, 11, 9)   # a Monday in the past
 
@@ -15,6 +15,29 @@ END = date(2026, 11, 9)   # a Monday in the past
 def count(db, model):
     db.expire_all()
     return db.scalar(select(func.count()).select_from(model))
+
+
+def test_rename_generic_names_only_touches_generated_prefix(db):
+    a = make_establishment(db, code="FM001", etype="fried_food")
+    b = make_establishment(db, code="FM002", etype="fried_food")
+    a.name, b.name = "Food manufacturer FM001 — Libjo", "Lola's Food manufacturer corner"
+    db.commit()
+    assert rename_generic_names.main([]) == 0                       # dry run
+    db.expire_all()
+    assert db.get(Establishment, a.id).name == "Food manufacturer FM001 — Libjo"
+    assert rename_generic_names.main(["--commit"]) == 0
+    db.expire_all()
+    assert db.get(Establishment, a.id).name == "Fried food establishment FM001 — Libjo"
+    assert db.get(Establishment, b.id).name == "Lola's Food manufacturer corner"   # custom name kept
+    assert rename_generic_names.main(["--revert", "--commit"]) == 0
+    db.expire_all()
+    assert db.get(Establishment, a.id).name == "Food manufacturer FM001 — Libjo"
+
+
+def test_demo_loader_uses_new_generic_name(db):
+    assert load_demo_data.main(["--commit", "--end-date", str(END)]) == 0
+    e = db.scalar(select(Establishment).where(Establishment.wco_code == "FM001"))
+    assert e.type == "fried_food" and e.name.startswith("Fried food establishment FM001")
 
 
 def test_demo_loader_dry_run_writes_nothing(db):

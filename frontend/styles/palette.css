@@ -1,0 +1,112 @@
+/* ═══ Palette harmony (lib/ui/tokens.ts `palette`) ══════════════════════════════════
+   Finishing layer for the whole workspace so every element speaks the same palette:
+   grove greens for the frame, actions and data; amber for what matters most; sea for
+   information; clay for alarms; green-tinted neutrals for text and lines. Soft gradients
+   and opacities give depth; the primary action and the headline figure pop.
+   Loaded last (after sheet.css). Print styles and wco-print-* are untouched. */
+
+/* Text: headings in the brand's deepest green, body in ink, secondary in soft ink. */
+.atlas .t-display, .atlas .t-title, .ws-doc__title, .pg-head__title, .wco-page-head h1 { color: var(--atlas-forest); }
+.atlas a:not([class]) { color: var(--atlas-emerald); text-decoration-color: rgba(24, 121, 78, 0.35); text-underline-offset: 2px; }
+.atlas a:not([class]):hover { color: var(--atlas-grove-800); text-decoration-color: currentColor; }
+
+/* Primary action: the one thing that should pop in any panel. */
+.atlas-btn--primary {
+  background: linear-gradient(180deg, #1F8E5C 0%, var(--atlas-emerald) 100%);
+  border-color: #146B44;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(18, 61, 50, 0.2), 0 8px 16px -10px rgba(24, 121, 78, 0.75);
+  transition: background var(--atlas-dur) var(--atlas-ease), box-shadow var(--atlas-dur) var(--atlas-ease), transform var(--atlas-dur) var(--atlas-ease);
+}
+.atlas-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #22995F 0%, #1A8053 100%); border-color: #146B44;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 4px rgba(18, 61, 50, 0.18), 0 12px 22px -10px rgba(24, 121, 78, 0.8);
+}
+.atlas-btn--primary:active:not(:disabled) { transform: translateY(1px); }
+/* Secondary buttons: a soft grove wash that deepens on hover (:where keeps this as weak as the
+   base rule, so buttons on the dark frame and the command bar keep their own look). */
+.atlas-btn:where(:not(.atlas-btn--primary, .atlas-btn--ghost, .atlas-btn--danger)) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(227, 242, 232, 0.7) 100%);
+}
+.atlas-btn:where(:not(.atlas-btn--primary, .atlas-btn--ghost, .atlas-btn--danger)):hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--atlas-grove-50) 0%, var(--atlas-grove-100) 100%); border-color: rgba(24, 121, 78, 0.4);
+}
+.atlas-btn--ghost:hover:not(:disabled) { background: rgba(57, 169, 107, 0.08); color: var(--atlas-forest); }
+.atlas-btn--danger:hover:not(:disabled) { background: var(--atlas-clay-50); }
+
+/* Tabs: the selected tab carries a grove gradient underline. */
+.atlas-tab[aria-selected="true"] { color: var(--atlas-forest); }
+.atlas-tab[aria-selected="true"]::after { height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--atlas-grove-500), var(--atlas-emerald)); }
+.atlas-tab:hover:not([aria-selected="true"]) { color: var(--atlas-forest); }
+
+/* Filter chips: selected = soft grove gradient with an emerald edge. */
+.atlas-chip--filter[aria-pressed="true"] { background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-100) 100%); box-shadow: 0 4px 10px -8px rgba(24, 121, 78, 0.7); }
+
+/* Provenance chips: forecast is amber (the forecast colour on every chart), road is grove. */
+.atlas-prov[data-kind="forecast"] { color: var(--atlas-amber-ink); background: var(--atlas-amber-50); border-color: var(--atlas-amber-300); }
+.atlas-prov[data-kind="road"] { color: var(--atlas-grove-800); background: var(--atlas-grove-50); border-color: var(--atlas-grove-200); }
+.atlas-prov[data-kind="modeled"] { color: var(--atlas-ink-soft); background: var(--atlas-grove-50); border-color: var(--atlas-grove-200); }
+/* Thesis reference values: lab ranges solid grove, CHEMCAD simulation dotted grove (a model, not a test). */
+.atlas-prov[data-kind="lab"] { color: var(--atlas-grove-800); background: var(--atlas-white); border-color: var(--atlas-grove-300, var(--atlas-grove-200)); }
+.atlas-prov[data-kind="simulated"] { color: var(--atlas-grove-800); background: var(--atlas-grove-50); border-color: var(--atlas-grove-300, var(--atlas-grove-200)); border-style: dotted; }
+
+/* Tables: a quiet grove header band; the emphasized column stays a touch stronger. */
+.atlas-table th { background: linear-gradient(180deg, #FBFDFC 0%, var(--atlas-grove-50) 100%); color: var(--atlas-ink-soft); border-bottom-color: var(--atlas-grove-100); }
+.atlas-table th[data-sorted] { background: linear-gradient(180deg, var(--atlas-grove-50) 0%, var(--atlas-grove-100) 100%); color: var(--atlas-forest); }
+
+/* Notes and alerts: soft gradients of their tone families. */
+.ws-note { background: linear-gradient(165deg, var(--atlas-amber-50) 0%, var(--atlas-amber-100) 100%); border-color: var(--atlas-amber-200); color: var(--atlas-amber-ink); }
+.ws-alert { background: linear-gradient(165deg, var(--atlas-clay-50) 0%, var(--atlas-clay-100) 100%); border-color: var(--atlas-clay-200); color: var(--atlas-clay-700); }
+
+/* Analytics key findings: a soft grove card; the numbers and names that matter turn amber. */
+/* Full edge (no side bar); the label runs in at the start of the sentence instead of sitting above it as a kicker. */
+.an-finding { display: block; background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-50) 100%);
+  border: 1px solid var(--atlas-grove-200); box-shadow: 0 10px 22px -18px rgba(18, 61, 50, 0.45); }
+/* "Key finding:" is a run-in lead, bold and in sentence case, not a tracked kicker. */
+.an-finding > .t-label { display: inline; margin-right: 6px; font-size: inherit; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--atlas-forest); }
+.an-finding__text { display: inline; text-wrap: pretty; }
+.an-finding__text b, .an-finding__text strong { color: var(--atlas-amber-ink); }
+
+/* Data health counters: calm grove cards; a check with issues turns warm so it is seen first. */
+.dh-fig { height: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(24, 121, 78, 0.14) !important;
+  background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-50) 100%) !important;
+  box-shadow: 0 8px 18px -14px rgba(18, 61, 50, 0.4) !important; }
+/* A check with issues: a full amber edge and wash (no top bar). Selected: a full emerald edge. */
+.dh-fig[data-alert] { border-color: var(--atlas-amber-300) !important;
+  background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-amber-50) 55%, var(--atlas-amber-100) 100%) !important;
+  box-shadow: 0 8px 18px -14px rgba(138, 90, 18, 0.45) !important; }
+.dh-fig[data-alert] .ws-fig__value > .atlas-mono { color: var(--atlas-amber-ink); }
+.dh-fig:hover { border-color: var(--atlas-grove-400) !important; }
+.dh-fig[data-alert]:hover { border-color: var(--atlas-amber-500) !important; }
+.dh-fig[aria-pressed="true"] { border-color: var(--atlas-emerald) !important; box-shadow: inset 0 0 0 1px var(--atlas-emerald), 0 8px 18px -14px rgba(18, 61, 50, 0.4) !important; }
+
+/* Tooltips and map labels join the frame family instead of plain black. */
+.atlas-tip { background: linear-gradient(160deg, #17493B 0%, #0F3329 100%); color: #F2FAF5; border: 1px solid rgba(221, 243, 229, 0.12); }
+.ws-measure-label { background: linear-gradient(160deg, #17493B 0%, #0F3329 100%) !important; }
+
+/* The (i) popover: a light card with a grove edge. */
+.infotip__pop { border-color: var(--atlas-grove-200); box-shadow: 0 14px 32px -14px rgba(18, 61, 50, 0.45); }
+.infotip:hover, .infotip[aria-expanded="true"] { color: var(--atlas-emerald); background: rgba(57, 169, 107, 0.1); }
+
+/* Selected list card: a soft grove gradient so the active row is obvious at a glance. */
+.lc[aria-current="true"], .lc[aria-selected="true"] { background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-100) 100%); border-color: rgba(24, 121, 78, 0.35); }
+
+/* Nav dock: the current module glows softly in mint. */
+.ws-dock__item[aria-current="page"] {
+  background: linear-gradient(160deg, rgba(127, 224, 176, 0.24) 0%, rgba(127, 224, 176, 0.1) 100%);
+  box-shadow: inset 0 0 0 1px rgba(127, 224, 176, 0.3), 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+}
+.ws-dock__item[aria-current="page"] svg { color: #9BEBC4; }
+
+/* Group boxes and insets: a faint grove tint rather than grey. */
+.box { background: linear-gradient(165deg, rgba(255, 255, 255, 0.55) 0%, rgba(227, 242, 232, 0.45) 100%); }
+
+/* Scrollbars in the panels: thin and green-tinted. */
+.atlas, .atlas * { scrollbar-color: rgba(24, 121, 78, 0.28) transparent; }
+
+/* Range inputs and checkboxes use the brand green. */
+.atlas input[type="checkbox"], .atlas input[type="radio"], .atlas input[type="range"] { accent-color: var(--atlas-emerald); }
+
+@media print {
+  .box, .atlas-table th, .ws-note, .ws-alert { background: #FFFFFF !important; }
+  .atlas-btn--primary { box-shadow: none; }
+}

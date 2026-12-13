@@ -1,0 +1,7 @@
+wco_code,pdf_id,name,address,barangay,type,class,latitude,longitude,prior_l_week,basis,confidence,osm_ref,source
+CS041,,OWWO,"National Highway, Brgy. Calicanto, Batangas City, Batangas",Calicanto,fried_food,CS,13.764801,121.056046,,A,High,,added by the researchers (coordinates supplied 2026-12-09; not in OpenStreetMap)
+CS042,,The Crunch,"National Highway 4, Brgy. Alangilan, Batangas City, Batangas",Alangilan,fried_food,CS,13.785832,121.068839,,A,High,,added by the researchers (coordinates supplied 2026-12-09; not in OpenStreetMap)
+CS043,,Kambal Inasal,"National Highway 4, Brgy. Alangilan, Batangas City, Batangas",Alangilan,fried_food,CS,13.786302,121.069049,,C,High,,added by the researchers (coordinates supplied 2026-12-09; not in OpenStreetMap)
+CR264,,Panatag Cafe - Coffee & Pastries,"Mercury Street, Golden Country Village, Brgy. Alangilan, Batangas City, Batangas",Alangilan,restaurant,CR,13.786614,121.069345,,P,Medium,,added by the researchers (coordinates supplied 2026-12-09; not in OpenStreetMap)
+CR265,,Forkies,"Magalang Street, Brgy. Balagtas, Batangas City, Batangas",Balagtas,restaurant,CR,13.792168,121.070126,,C,High,,added by the researchers (coordinates supplied 2026-12-09; not in OpenStreetMap)
+CR266,,"Always, Amore","Diversion Road, Brgy. Alangilan, Batangas City, Batangas",Alangilan,restaurant,CR,13.790537,121.061973,,P,Medium,,added by the researchers (coordinates supplied 2026-12-09; not in OpenStreetMap)

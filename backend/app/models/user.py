@@ -1,6 +1,7 @@
 """User accounts and role-based access control.
 
-Roles: 'admin' (full access), 'researcher' (data + analysis), 'viewer' (read-only).
+Roles: 'admin' (full access), 'researcher' (data + analysis), 'viewer' (read-only),
+'collector' (read-only + Collector Finder).
 """
 from datetime import datetime, timezone
 

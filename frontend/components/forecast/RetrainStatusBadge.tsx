@@ -22,12 +22,12 @@ interface Status {
 }
 
 const LOOK: Record<string, { bg: string; fg: string; text: (s: Status) => string }> = {
-  pending:   { bg: "#eff6ff", fg: "#1d4ed8", text: s => `Forecast model retraining scheduled (${s.pending_job?.change_count ?? 1} change${(s.pending_job?.change_count ?? 1) !== 1 ? "s" : ""} queued)…`
+  pending:   { bg: "#EAF1F8", fg: "#3D6690", text: s => `Forecast model retraining scheduled (${s.pending_job?.change_count ?? 1} change${(s.pending_job?.change_count ?? 1) !== 1 ? "s" : ""} queued)…`
                + (s.auto_retraining?.executor === "worker" && !s.auto_retraining?.worker?.online
                   ? " Waiting for the retraining worker to come online." : "") },
-  training:  { bg: "#fffbeb", fg: "#92400e", text: () => "Retraining the forecast model on the updated data…" },
-  completed: { bg: "#f0fdf4", fg: "#065f46", text: s => `Forecast model updated — ${s.model_version ?? "new version"} is active.` },
-  failed:    { bg: "#fef2f2", fg: "#dc2626", text: s => `Retraining failed; previous model ${s.model_version ?? ""} kept. ${s.error ?? ""}` },
+  training:  { bg: "#FBF3E4", fg: "#8A5A12", text: () => "Retraining the forecast model on the updated data…" },
+  completed: { bg: "#F2F8F4", fg: "#145F40", text: s => `Forecast model updated — ${s.model_version ?? "new version"} is active.` },
+  failed:    { bg: "#FCEEEB", fg: "#A8423A", text: s => `Retraining failed; previous model ${s.model_version ?? ""} kept. ${s.error ?? ""}` },
 };
 
 export default function RetrainStatusBadge({ refreshKey }: { refreshKey: number }) {

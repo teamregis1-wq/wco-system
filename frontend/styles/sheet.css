@@ -1,0 +1,241 @@
+/* ═══ Key figures and information sheets ════════════════════════════════════════
+   Light surfaces stay light: a module's key figures are soft grove-tinted cards with a full
+   hairline edge; the headline figure (`emph`) gets a stronger edge and a warm amber number. Dark is kept for the
+   frame only (nav dock, command bar), never for a box over the map or inside a panel.
+     .stat-grid       key-figure cards (StatTile), any module or dialog
+     .stat-tiles      the Explorer's small figure tiles
+     .isheet          floating sheet with a pull tab (components/ui/Sheet.tsx): light mint glass
+     .t-em            emphasis on light surfaces (amber ink)
+   Loaded after workspace.css and responsive.css; overrides earlier tile styles on purpose. */
+
+:root {
+  /* The floating sheet: white at the top deepening to pale grove, nearly opaque so text stays crisp
+     over any basemap; the tab uses the top tone so tab and sheet read as one piece. */
+  --sheet-top: rgba(248, 252, 249, 0.97);
+  --sheet-bottom: rgba(230, 243, 235, 0.97);
+  --sheet-line: rgba(24, 121, 78, 0.12);
+  --sheet-edge: rgba(24, 121, 78, 0.16);
+}
+
+/* Emphasis on light surfaces: the warm accent in its readable ink. */
+.t-em { color: var(--atlas-amber-ink); font-weight: 650; }
+/* Step numbers that tie a detail panel's sections to the sheet's figures (01 → 04). */
+.flow-step { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-weight: 650; letter-spacing: 0; margin-right: 8px; color: var(--atlas-amber-ink); }
+
+/* ── Key-figure cards (light) ─────────────────────────────────────────────── */
+.stat-grid { gap: 8px; padding: 0; }
+/* Rows: label · value (+ delta) · bar · meta, aligned across the cards; empty rows take no space. */
+.stat-grid > .stat {
+  display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; height: auto; align-content: start;
+  padding: 13px 15px 13px; border-radius: 12px; color: var(--atlas-ink);
+  background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-50) 100%);
+  border: 1px solid rgba(24, 121, 78, 0.16);
+  box-shadow: 0 1px 2px rgba(18, 61, 50, 0.05), 0 10px 22px -16px rgba(18, 61, 50, 0.4);
+}
+.stat-grid > .stat > .stat__label { align-self: start; color: var(--atlas-ink-soft); }
+.stat-grid > .stat > .stat__value { align-self: end; margin-top: 8px; color: var(--atlas-forest); flex-wrap: wrap; row-gap: 4px; white-space: normal; }
+.stat-grid > .stat .stat__value > .atlas-mono { font-size: 24px; font-weight: 650; color: inherit; letter-spacing: -0.01em; }
+.stat-grid--3 > .stat .stat__value > .atlas-mono, .stat-grid--4 > .stat .stat__value > .atlas-mono { font-size: 21px; }
+.stat-grid > .stat .t-unit { color: var(--atlas-ink-soft); }
+.stat-grid > .stat > .stat__bar { align-self: start; margin-top: 10px; }
+.stat-grid > .stat > .stat__meta { align-self: start; margin-top: 8px; }
+/* The headline figure: a deeper green card (a full stronger edge and a deeper wash) with the warm amber
+   number in solid ink: emphasis by weight and colour, never gradient text. */
+.stat-grid > .stat--emph {
+  background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-50) 45%, var(--atlas-grove-100) 100%);
+  border-color: var(--atlas-grove-300);
+  box-shadow: 0 1px 2px rgba(18, 61, 50, 0.06), 0 12px 24px -16px rgba(18, 61, 50, 0.45);
+}
+.stat-grid > .stat--emph .stat__value > .atlas-mono { color: var(--atlas-amber-ink); font-weight: 700; }
+
+.stat__step { font-family: var(--atlas-font-mono), ui-monospace, monospace; font-weight: 650; letter-spacing: 0; margin-right: 8px; color: var(--atlas-amber-ink); }
+.stat__meta { font-size: 12px; line-height: 1.4; color: var(--atlas-ink-soft); min-width: 0; }
+.stat__meta b { color: var(--atlas-amber-ink); font-weight: 650; }
+.stat__value .stat__delta { align-self: center; margin-left: 8px; }
+.stat-grid .stat__delta { font-weight: 650; border: 1px solid transparent; }
+.stat-grid .stat__delta[data-tone="up"] { color: var(--atlas-grove-800); background: var(--atlas-grove-100); border-color: var(--atlas-grove-200); }
+.stat-grid .stat__delta[data-tone="down"] { color: var(--atlas-amber-ink); background: var(--atlas-amber-100); border-color: var(--atlas-amber-200); }
+
+/* Clickable figures (filters, links). The card stays still under the pointer (no self-lift that could slide
+   out from under it); the edge and the shadow answer. Pressed = a full emerald edge, never a one-sided bar. */
+.stat-grid > .stat--link { transition: box-shadow var(--atlas-dur) var(--atlas-ease), border-color var(--atlas-dur) var(--atlas-ease), background-color var(--atlas-dur) var(--atlas-ease); }
+.stat-grid > .stat--link:hover { border-color: var(--atlas-grove-400);
+  box-shadow: 0 1px 2px rgba(18, 61, 50, 0.06), 0 16px 28px -16px rgba(18, 61, 50, 0.5); }
+.stat-grid > .stat--link[data-pressed="true"] { background: linear-gradient(165deg, var(--atlas-grove-50) 0%, var(--atlas-grove-100) 100%);
+  border-color: var(--atlas-emerald); box-shadow: inset 0 0 0 1px var(--atlas-emerald), 0 10px 22px -16px rgba(18, 61, 50, 0.45); }
+.stat-grid .stat__hit:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 2px; }
+
+/* Reading order: a rail with one dot per figure (Overview: now → who → where → next). */
+.stat-grid--flow > .stat { padding-top: 24px; }
+.stat-grid--flow > .stat::after { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(57, 169, 107, 0.45), rgba(57, 169, 107, 0.12)); }
+.stat-grid--flow > .stat::before { content: ""; position: absolute; top: 6px; left: 16px; width: 8px; height: 8px; border-radius: 50%; z-index: 1;
+  background: var(--atlas-grove-500); box-shadow: 0 0 0 3px rgba(57, 169, 107, 0.18); pointer-events: none; }
+.stat-grid--flow > .stat--emph::before { background: var(--atlas-grove-600); box-shadow: 0 0 0 3px rgba(31, 138, 90, 0.22); }
+.stat-grid--flow > .stat .stat__info { top: 18px; }
+
+/* ── Small visuals inside a figure ────────────────────────────────────────── */
+.sv-meter, .sv-seg { display: flex; width: 100%; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(18, 61, 50, 0.08); gap: 1px; }
+.sv-meter > span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--atlas-grove-400), var(--atlas-grove-600)); }
+.sv-meter[data-tone="sun"] > span { background: linear-gradient(90deg, var(--atlas-amber-300), var(--atlas-amber-500)); }
+.sv-seg > span { display: block; height: 100%; }
+/* Columns show forecast weeks: amber, the forecast colour on every chart. */
+.sv-cols { display: flex; align-items: flex-end; gap: 2px; height: 22px; width: 100%; }
+.sv-cols > span { flex: 1 1 0; min-width: 2px; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, var(--atlas-amber-300), var(--atlas-amber-500)); opacity: 0.85; }
+.sv-cols > span[data-accent="true"] { opacity: 1; }
+
+/* ── Explorer figure tiles: the same light cards ─────────────────────────── */
+.stat-tiles { gap: 6px; }
+.stat-tile {
+  border-radius: 10px; border: 1px solid rgba(24, 121, 78, 0.16);
+  background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-50) 100%);
+  box-shadow: 0 8px 18px -14px rgba(18, 61, 50, 0.4);
+}
+.stat-tile .t-stat { color: var(--atlas-forest); }
+.stat-tile:first-child { background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-grove-50) 45%, var(--atlas-grove-100) 100%);
+  border-color: var(--atlas-grove-300); box-shadow: 0 8px 18px -14px rgba(18, 61, 50, 0.45); }
+.stat-tile:first-child .t-stat { color: var(--atlas-amber-ink); }
+
+/* ── Floating information sheet: light mint glass ─────────────────────────── */
+.isheet { display: flex; flex-direction: column; align-items: stretch; color: var(--atlas-ink); }
+.isheet__tabrow { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; min-width: 0; }
+.isheet__tab {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 2px; padding: 11px 6px 3px 4px; min-width: 0;
+  margin-bottom: -1px;   /* covers the sheet's top edge line under the tab */
+  background: var(--sheet-top); border-radius: 14px 14px 0 0; color: var(--atlas-forest);
+  box-shadow: 0 -1px 0 0 var(--sheet-edge), -1px 0 0 0 var(--sheet-edge), 1px 0 0 0 var(--sheet-edge), 0 -8px 18px -12px rgba(18, 61, 50, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+}
+.isheet__tab::after {   /* the concave corner where the tab meets the sheet */
+  content: ""; position: absolute; right: -14px; bottom: 0; width: 14px; height: 15px; pointer-events: none;
+  background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--sheet-top) 14px);
+}
+.isheet__toggle {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; min-width: 0;
+  border: 0; border-radius: 9px; background: none; color: inherit; cursor: pointer;
+  font: 650 11.5px/1 var(--atlas-font-sans), system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+.isheet__toggle:hover { background: rgba(57, 169, 107, 0.1); }
+.isheet__toggle:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 1px; }
+.isheet__toggle > svg:first-of-type:not(.isheet__chev) { color: var(--atlas-emerald); }
+.isheet__title { overflow: hidden; text-overflow: ellipsis; }
+.isheet__grip { position: absolute; top: -7px; left: 50%; width: 26px; height: 3px; margin-left: -13px; border-radius: 2px; background: rgba(24, 121, 78, 0.28); }
+.isheet__chev { color: var(--atlas-ink-soft); transition: transform var(--atlas-dur, 160ms) var(--atlas-ease, ease); }
+.isheet[data-folded] .isheet__chev { transform: rotate(180deg); }
+.isheet__aside { display: inline-flex; align-items: center; gap: 6px; padding-bottom: 6px; min-width: 0; }
+.isheet__body {
+  min-width: 0; padding: 10px; border-radius: 0 18px 18px 18px; color: var(--atlas-ink);
+  background: linear-gradient(180deg, var(--sheet-top) 0%, var(--sheet-bottom) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 0 0 1px var(--sheet-edge), 0 18px 40px -18px rgba(18, 61, 50, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.isheet[data-folded] > .isheet__body { display: none; }
+.isheet[data-folded] .isheet__tab { border-radius: 14px; padding-bottom: 6px; margin-bottom: 0;
+  box-shadow: 0 0 0 1px var(--sheet-edge), 0 10px 24px -12px rgba(18, 61, 50, 0.45); }
+.isheet[data-folded] .isheet__tab::after { display: none; }
+.isheet__lead { font-weight: 600; color: var(--atlas-forest); margin: 2px 2px 10px; overflow-wrap: anywhere; }
+
+/* Figures on the sheet: ONE pale gradient runs under the whole band, rising from below: a faint
+   hint of green along the bottom fading to white at the top. The tiles are clear and hairlines
+   (drawn in the 1 px gaps) divide them. */
+.isheet .stat-grid {
+  gap: 1px; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--sheet-line), 0 1px 2px rgba(18, 61, 50, 0.05);
+  background: linear-gradient(0deg, #EAF5EE 0%, #F4FAF6 45%, #FFFFFF 100%);
+}
+.isheet .stat-grid > .stat, .isheet .stat-grid > .stat--emph {
+  border: 0; border-radius: 0; background: transparent;
+  box-shadow: -1px 0 0 0 var(--sheet-line), 0 -1px 0 0 var(--sheet-line);   /* the left and top dividers */
+}
+.isheet .stat-grid > .stat--link:hover { transform: none; border: 0; background: rgba(255, 255, 255, 0.55);
+  box-shadow: -1px 0 0 0 var(--sheet-line), 0 -1px 0 0 var(--sheet-line); }
+.isheet .stat-grid > .stat--link[data-pressed="true"] { box-shadow: inset 0 0 0 2px var(--atlas-emerald);
+  background: linear-gradient(170deg, var(--atlas-grove-50) 0%, var(--atlas-grove-100) 100%); }
+.isheet .stat-grid .stat__hit:focus-visible { outline-offset: -4px; }
+.isheet .stat-grid--flow > .stat[data-pressed="true"]::before { background: var(--atlas-emerald); box-shadow: 0 0 0 3px rgba(24, 121, 78, 0.22); }
+
+/* Route details on the sheet (stops, notes, actions) keep their normal light styling. */
+.isheet__body .box { background: rgba(255, 255, 255, 0.7); }
+.isheet__body .mv-tl__stop { box-shadow: 0 0 0 2px #FFFFFF; }
+
+/* Light pill on the tab row (outside the sheet): the active map filter, with its clear action. */
+.isheet__filter {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 12px; max-width: 100%;
+  border: 1px solid rgba(204, 139, 38, 0.35); border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: linear-gradient(165deg, #FFFFFF 0%, var(--atlas-amber-50) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: var(--atlas-shadow-float); color: var(--atlas-ink-soft); font: 500 12px/1 var(--atlas-font-sans), system-ui, sans-serif;
+}
+.isheet__filter b { color: var(--atlas-amber-ink); font-weight: 650; }
+.isheet__filter:hover { border-color: var(--atlas-amber); color: var(--atlas-ink); }
+.isheet__filter:focus-visible { outline: 2px solid var(--atlas-emerald); outline-offset: 2px; }
+.isheet__aside .atlas-btn--icon { background: var(--atlas-s-float, rgba(255, 255, 255, 0.92)); box-shadow: var(--atlas-shadow-float); border-radius: 999px; }
+/* A text action on the tab row ("Plan route 63") sits on the map, so it carries the same float surface as the pill;
+   the row wraps rather than widening the sheet past the screen. */
+.isheet__aside { flex-wrap: wrap; justify-content: flex-end; }
+.isheet__aside .atlas-btn:not(.atlas-btn--icon) {
+  height: 30px; border-radius: 999px; white-space: nowrap;
+  background: var(--atlas-s-float, rgba(255, 255, 255, 0.92)); box-shadow: var(--atlas-shadow-float); border: 1px solid var(--sheet-edge, rgba(18, 61, 50, 0.12));
+}
+@media (max-width: 767px) {
+  .isheet__aside { flex-wrap: nowrap; }
+  .isheet__aside .atlas-btn:not(.atlas-btn--icon) { height: auto; min-height: 44px; padding: 0 12px; }
+  .isheet__act-txt { display: none; }   /* phones: icon + count; the aria-label names the action */
+  .isheet__filter-pre { display: none; }
+  .isheet__aside { flex: 1 1 auto; }
+  .isheet__filter { min-width: 0; flex: 0 1 auto; }
+  .isheet__filter b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ── Placement: the sheet replaces the surface styling of the Overview strip and the route card ── */
+.ws-strip.isheet, .ws-summary.isheet {
+  background: none; border: 0; box-shadow: none; padding: 0; overflow: visible; max-height: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.ws-strip.isheet { display: flex; flex-direction: column; gap: 0; }
+.ws-strip.isheet > div.isheet__tabrow:first-child { background: none; padding: 0; border-radius: 0; }
+.ws-summary.isheet > .isheet__body { max-height: calc(60vh - 40px); overflow: auto; padding: 14px; }
+.ws-summary.isheet .stat-grid { margin-top: 0 !important; }
+
+/* The tab row is ~44 px (54 px with 44 px touch targets): the body's cap leaves room for it, so the
+   whole sheet stays within the height the map dock and document panels are placed against. */
+@media (max-width: 767px) {
+  .ws-strip.isheet { max-height: none; overflow: visible; }
+  .ws-strip.isheet > .isheet__body { max-height: calc(42vh - 56px); overflow: auto; }
+  .ws-summary.isheet > .isheet__body { max-height: calc(40vh - 56px); }
+  .isheet__toggle { min-height: 44px; }
+  .isheet__filter { min-height: 44px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ws-summary.isheet > .isheet__body { max-height: calc(40vh - 48px); }
+}
+@media (max-width: 767px) and (max-height: 500px) and (orientation: landscape) {
+  .ws-strip.isheet > .isheet__body {
+    max-height: calc(100vh - 72px - 48px - 26px - 58px - 16px - 56px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+}
+/* Short screens (landscape phones and small tablets): a compact band, one line per row;
+   the bars step aside and longer lines end in "…" (the (i) keeps the detail). */
+@media (max-height: 500px) {
+  .ws-strip .stat-grid > .stat { padding: 10px 12px; }
+  .ws-strip .stat-grid--flow > .stat::before, .ws-strip .stat-grid--flow > .stat::after { display: none; }
+  .ws-strip .stat-grid--flow > .stat .stat__info { top: 8px; }
+  .ws-strip .stat-grid > .stat > .stat__bar { display: none; }
+  .ws-strip .stat-grid > .stat > .stat__value { margin-top: 4px; }
+  .ws-strip .stat-grid > .stat .stat__value > .atlas-mono { font-size: 19px; }
+  .ws-strip .stat-grid > .stat > .stat__meta { margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ws-strip .stat-grid > .stat .stat__label-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .ws-strip .stat-grid > .stat .stat__label-main { display: flex; min-width: 0; }
+  .ws-strip .isheet__body { padding: 8px; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .isheet__tab, .isheet__body { background: #F6FAF7; }
+  .isheet__tab::after { background: radial-gradient(circle at 100% 0, transparent 13.5px, #F6FAF7 14px); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .isheet__tab, .isheet__body { background: #F6FAF7; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .isheet__tab::after { background: radial-gradient(circle at 100% 0, transparent 13.5px, #F6FAF7 14px); }
+}
+@media print {
+  .stat-grid > .stat, .stat-tile { background: #FFFFFF !important; box-shadow: none !important; border: 1px solid #DDE6E0; }
+  .stat-grid > .stat--emph .stat__value > .atlas-mono { -webkit-text-fill-color: currentColor; background: none; }
+}

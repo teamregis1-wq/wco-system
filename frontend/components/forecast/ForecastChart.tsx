@@ -5,6 +5,8 @@ import {
   CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine,
 } from "recharts";
 import type { ForecastPoint } from "@/lib/api";
+import { chart as C, color } from "@/lib/ui/tokens";
+import { useChartMotion } from "@/lib/ui/chart-motion";
 
 interface HistoricalRecord {
   week_date: string;
@@ -23,6 +25,7 @@ export default function ForecastChart({
   points: ForecastPoint[];
   historical?: HistoricalRecord[];
 }) {
+  const chartMotion = useChartMotion();
   // Last 12 actual records sorted ascending
   const actual = [...historical]
     .sort((a, b) => a.week_date.localeCompare(b.week_date))
@@ -45,76 +48,42 @@ export default function ForecastChart({
   const hasActual  = actual.length > 0;
   const bridgeWeek = lastActual?.week_date;
 
+  // Direct series labels at each series' last point (no legend box).
+  const lastActualIdx = data.reduce((k, d, i) => (d.actual != null ? i : k), -1);
+  const lastPredIdx = data.reduce((k, d, i) => (d.predicted != null ? i : k), -1);
+  // Recorded = deep green, forecast = amber (the same meaning on every chart); end labels use the readable ink tones.
+  const INK = C.recorded, SOFT = C.axis, FORECAST = C.forecast;
+  const endLabel = (idx: number, text: string, fill: string) =>
+    function EndLabel(p: { index?: number; x?: number; y?: number }) {
+      if (p.index !== idx || p.x == null || p.y == null) return <g />;
+      return <text x={p.x - 4} y={p.y - 8} textAnchor="end" fontSize={11} fontWeight={600} fill={fill}>{text}</text>;
+    };
+
   return (
-    <div style={{ fontFamily: "system-ui,-apple-system,sans-serif" }}>
-      {/* Legend */}
-      <div style={{ display: "flex", gap: 14, marginBottom: 8, fontSize: 11, color: "#6b7280", paddingLeft: 4 }}>
-        {hasActual && (
-          <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
-            <svg width="20" height="4"><line x1="0" y1="2" x2="20" y2="2" stroke="#1d4ed8" strokeWidth="2.5" /></svg>
-            Actual ({actual.length} wks)
-          </span>
-        )}
-        <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
-          <svg width="20" height="4"><line x1="0" y1="2" x2="20" y2="2" stroke="#0f6e56" strokeWidth="2.5" strokeDasharray={hasActual ? "5 3" : undefined} /></svg>
-          12-wk Forecast
-        </span>
-      </div>
-
-      <ResponsiveContainer width="100%" height={220}>
-        <LineChart data={data} margin={{ top: 6, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-          <XAxis
-            dataKey="week"
-            tick={{ fontSize: 9, fill: "#9ca3af" }}
-            tickFormatter={fmtWeek}
-            interval="preserveStartEnd"
-          />
-          <YAxis
-            tick={{ fontSize: 10, fill: "#9ca3af" }}
-            tickFormatter={v => `${v}L`}
-            width={38}
-          />
+    <div style={{ fontFamily: "var(--atlas-font-sans), system-ui, sans-serif" }}
+      role="img" aria-label={`Weekly WCO: ${actual.length} recorded weeks (solid) and ${points.length} forecast weeks (dashed)`}>
+      <ResponsiveContainer width="100%" height={200}>
+        <LineChart data={data} margin={{ top: 18, right: 12, left: 0, bottom: 0 }}>
+          <CartesianGrid stroke={C.grid} strokeDasharray="3 4" vertical={false} />
+          <XAxis dataKey="week" tick={{ fontSize: 11, fill: SOFT }} tickFormatter={fmtWeek} interval="preserveStartEnd"
+            tickLine={false} axisLine={{ stroke: C.grid }} />
+          <YAxis tick={{ fontSize: 11, fill: SOFT }} tickFormatter={v => `${v}L`} width={38} axisLine={false} tickLine={false} />
           <Tooltip
-            formatter={(v: unknown, name: string) =>
-              [`${Number(v).toFixed(1)} L`, name === "actual" ? "Actual WCO" : "Forecast"]
-            }
+            formatter={(v: unknown, name: string) => [`${Number(v).toFixed(1)} L`, name === "actual" ? "Recorded (MODELED)" : "Forecast (FORECAST)"]}
             labelFormatter={fmtWeek}
-            contentStyle={{ fontSize: 12, borderRadius: 8, border: "1px solid #e5e7eb" }}
+            contentStyle={{ fontSize: 12, borderRadius: 8, border: `1px solid ${C.tooltipBorder}`, boxShadow: "0 8px 24px -10px rgba(18,61,50,0.3)" }}
           />
-
           {hasActual && (
-            <Line
-              type="monotone"
-              dataKey="actual"
-              name="actual"
-              stroke="#1d4ed8"
-              strokeWidth={2.5}
-              dot={{ r: 3, fill: "#1d4ed8", strokeWidth: 0 }}
-              activeDot={{ r: 5 }}
-              connectNulls={false}
-            />
+            <Line type="monotone" dataKey="actual" name="actual" stroke={INK} strokeWidth={2.2}
+              dot={false} activeDot={{ r: 4, fill: INK, stroke: "#fff", strokeWidth: 2 }} connectNulls={false} {...chartMotion}
+              label={endLabel(lastActualIdx, "Recorded", INK)} />
           )}
-
-          <Line
-            type="monotone"
-            dataKey="predicted"
-            name="predicted"
-            stroke="#0f6e56"
-            strokeWidth={2}
-            strokeDasharray={hasActual ? "6 3" : undefined}
-            dot={{ r: 3, fill: "#0f6e56", strokeWidth: 0 }}
-            activeDot={{ r: 5 }}
-            connectNulls={false}
-          />
-
+          <Line type="monotone" dataKey="predicted" name="predicted" stroke={FORECAST} strokeWidth={2.5}
+            strokeDasharray={hasActual ? "6 3" : undefined} dot={false} activeDot={{ r: 4, fill: FORECAST, stroke: "#fff", strokeWidth: 2 }} connectNulls={false} {...chartMotion}
+            label={endLabel(lastPredIdx, "Forecast", color.amberInk)} />
           {bridgeWeek && (
-            <ReferenceLine
-              x={bridgeWeek}
-              stroke="#d1d5db"
-              strokeDasharray="4 2"
-              label={{ value: "Now →", fontSize: 9, fill: "#9ca3af", position: "insideTopRight" }}
-            />
+            <ReferenceLine x={bridgeWeek} stroke={SOFT} strokeDasharray="2 3"
+              label={{ value: "Forecast", fontSize: 11, fill: color.amberInk, position: "insideTopLeft", dy: -14 }} />
           )}
         </LineChart>
       </ResponsiveContainer>

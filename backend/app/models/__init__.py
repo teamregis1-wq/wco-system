@@ -19,8 +19,10 @@ from app.models.analysis import (
     OptimizationResult,
     SavedRoute,
 )
+from app.models.tracking import CollectorLocation
 
 __all__ = [
+    "CollectorLocation",
     "AuditLog",
     "User",
     "Establishment",

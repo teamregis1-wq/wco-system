@@ -1,5 +1,5 @@
 import type { ReactNode, CSSProperties } from "react";
-import { glass, greenGradient } from "@/lib/theme";
+import { glass, greenGradient } from "@/lib/ui/theme";
 
 interface Props {
   title:      string;
@@ -30,34 +30,35 @@ export default function PageShell({ title, subtitle, action, children, maxWidth 
   );
 }
 
+// Shared inline styles for pages/dialogs that predate components/ui; values follow the design system
+// (styles/design-system.css): 8 px control radius, 34 / 30 px control heights, green-tinted borders.
 export const card: CSSProperties = {
-  ...glass, borderRadius: 18, padding: 20,
+  ...glass, borderRadius: 12, padding: 16,
 };
 
 export const primaryBtn: CSSProperties = {
-  padding: "8px 18px", borderRadius: 10, border: "none",
-  background: greenGradient, color: "white",
-  fontWeight: 700, fontSize: 13, cursor: "pointer",
-  boxShadow: "0 4px 14px rgba(15,110,86,0.28), inset 0 1px 0 rgba(255,255,255,0.25)",
+  padding: "0 16px", minHeight: 34, borderRadius: 8, border: "1px solid #146B44",
+  background: greenGradient, color: "white", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
+  fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 14px -10px rgba(24,121,78,0.8)",
 };
 
 export const ghostBtn: CSSProperties = {
-  padding: "7px 14px", borderRadius: 10,
-  border: "1px solid rgba(15,110,86,0.18)", background: "rgba(255,255,255,0.6)",
-  backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)",
-  color: "#2f5d50", fontWeight: 600, fontSize: 12, cursor: "pointer",
+  padding: "0 12px", minHeight: 30, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
+  border: "1px solid rgba(18,61,50,0.22)", background: "#FFFFFF",
+  color: "#123D32", fontWeight: 600, fontSize: 12, cursor: "pointer", fontFamily: "inherit",
 };
 
 export const input: CSSProperties = {
-  width: "100%", padding: "9px 12px", borderRadius: 10,
-  border: "1.5px solid rgba(15,110,86,0.16)", background: "rgba(255,255,255,0.78)", fontSize: 13,
+  width: "100%", minHeight: 34, padding: "6px 10px", borderRadius: 8,
+  border: "1px solid rgba(18,61,50,0.22)", background: "#FFFFFF", fontSize: 13,
   outline: "none", boxSizing: "border-box",
-  fontFamily: "inherit", color: "#1a202c",
+  fontFamily: "inherit", color: "#202A25",
 };
 
 export const label: CSSProperties = {
-  display: "block", fontSize: 12, fontWeight: 700,
-  color: "#374151", marginBottom: 5, letterSpacing: "0.02em",
+  display: "block", fontSize: 12, fontWeight: 650, textTransform: "uppercase",
+  color: "#4F5D55", marginBottom: 6, letterSpacing: "0.06em",
 };
 
 const H: Record<string, CSSProperties> = {
@@ -66,8 +67,8 @@ const H: Record<string, CSSProperties> = {
     justifyContent: "space-between", marginBottom: 24, gap: 16,
   },
   title: {
-    fontSize: 24, fontWeight: 900, color: "#0b3d30",
-    margin: "0 0 4px", letterSpacing: "-0.02em",
+    fontSize: 28, fontWeight: 600, color: "#202A25",
+    margin: "0 0 4px", letterSpacing: "-0.01em",
   },
-  subtitle: { fontSize: 13, color: "#6b7280", margin: 0, lineHeight: 1.5 },
+  subtitle: { fontSize: 13, color: "#4F5D55", margin: 0, lineHeight: 1.5 },
 };

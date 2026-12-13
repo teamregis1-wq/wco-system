@@ -7,7 +7,8 @@
 What it does
 ------------
 * Establishments come from data/demo_establishment_catalog.csv (120 rows:
-  60 restaurants RS###, 40 fast food FF###, 20 food manufacturers FM###).
+  60 restaurants RS###, 40 fast food FF###, 20 fried food establishments FM###;
+  the FM prefix predates the rename of the type from food_manufacturer to fried_food).
   A catalog row is inserted only if no establishment with that wco_code
   exists. Existing establishments are never modified.
 * Weekly WCO records are generated only for weeks that do not already exist:
@@ -27,7 +28,7 @@ Generating model (documented assumptions; all quantities in liters per week)
     type               base ~ Uniform      amp   trend (L/week per week)
     restaurant         [20, 55]              8   0.10
     fast_food          [40, 80]             14   0.18
-    food_manufacturer  [70, 120]             6   0.25
+    fried_food         [70, 120]             6   0.25
 
 The 13-week sine is an assumed quarterly cycle; trend, amplitude and ranges
 are illustrative assumptions, NOT measurements from Batangas City
@@ -67,10 +68,12 @@ CATALOG = Path(__file__).resolve().parents[1] / "data" / "demo_establishment_cat
 PROFILE = {
     "restaurant":        {"lo": 20, "hi": 55,  "amp": 8,  "trend": 0.10},
     "fast_food":         {"lo": 40, "hi": 80,  "amp": 14, "trend": 0.18},
-    "food_manufacturer": {"lo": 70, "hi": 120, "amp": 6,  "trend": 0.25},
+    "fried_food":        {"lo": 70, "hi": 120, "amp": 6,  "trend": 0.25},
 }
 GENERIC = {"restaurant": "Restaurant", "fast_food": "Fast-food outlet",
-           "food_manufacturer": "Food manufacturer"}
+           "fried_food": "Fried food establishment"}
+# Catalog files written before the rename may still say "food_manufacturer".
+LEGACY_TYPES = {"food_manufacturer": "fried_food"}
 
 
 def last_completed_week_start(today: date | None = None) -> date:
@@ -148,7 +151,7 @@ def main(argv=None) -> int:
         existing = {e.wco_code.lower(): e for e in db.scalars(select(Establishment)).all()}
         new_estabs = new_records = extended = untouched = 0
         for row in catalog:
-            code, etype = row["wco_code"], row["type"]
+            code, etype = row["wco_code"], LEGACY_TYPES.get(row["type"], row["type"])
             estab = existing.get(code.lower())
             if estab is None:
                 name = (row["catalog_name"] if args.catalog_names

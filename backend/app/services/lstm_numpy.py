@@ -4,7 +4,8 @@ The API only needs a forward pass, so it runs the trained weights with NumPy.
 That keeps PyTorch (> 500 MB on Linux) out of the deployed API bundle, while
 training — which needs autograd — still uses PyTorch in the worker.
 
-This reproduces ``torch.nn.LSTM(input_size=1, hidden, num_layers, batch_first=True)``
+This reproduces ``torch.nn.LSTM(input_size, hidden, num_layers, batch_first=True)``
+(input_size 1 = weekly volume only; 3 = volume + week-of-year sin/cos)
 followed by ``nn.Linear(hidden, 1)`` on the last time step, using PyTorch's
 gate order (input, forget, cell, output):
 
@@ -52,10 +53,15 @@ class NumpyLSTM:
         self.fc_w = np.asarray(arrays["fc.weight"], dtype=np.float64)   # (1, H)
         self.fc_b = np.asarray(arrays["fc.bias"], dtype=np.float64)     # (1,)
         self.hidden_size = self.layers[0][1].shape[1]
+        self.input_size = self.layers[0][0].shape[1]                    # inputs per week
 
     def predict_next(self, windows: np.ndarray) -> np.ndarray:
-        """windows: (n, seq_len) scaled values → (n,) next scaled value."""
-        x = np.asarray(windows, dtype=np.float64)[:, :, None]          # (n, T, 1)
+        """windows: (n, seq_len) scaled values, or (n, seq_len, input_size) → (n,) next scaled value."""
+        x = np.asarray(windows, dtype=np.float64)
+        if x.ndim == 2:
+            x = x[:, :, None]                                            # (n, T, 1)
+        if x.shape[2] != self.input_size:
+            raise ValueError(f"model expects {self.input_size} input(s) per week, got {x.shape[2]}")
         n, T, _ = x.shape
         seq = x
         for w_ih, w_hh, b_ih, b_hh in self.layers:

@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { ArrowLeft, Loader2, Lock } from "lucide-react";
 import { useAuth, type Action } from "@/lib/auth-context";
 
 // ── ProtectedRoute ────────────────────────────────────────────────────────────
@@ -51,67 +52,33 @@ export function RoleGuard({ action, children, fallback }: GuardProps) {
   return fallback ? <>{fallback}</> : null;
 }
 
-// ── Loading screen ────────────────────────────────────────────────────────────
+// ── Loading and access-denied screens ─────────────────────────────────────────
+
+const screen: React.CSSProperties = {
+  display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+  height: "100vh", gap: 12, background: "var(--atlas-bg)", textAlign: "center", padding: 24,
+};
 
 function LoadingScreen() {
   return (
-    <div style={{
-      display: "flex", flexDirection: "column",
-      alignItems: "center", justifyContent: "center",
-      height: "100vh", gap: 16, background: "#f8fafc",
-      fontFamily: "system-ui, sans-serif",
-    }}>
-      <div style={{
-        width: 40, height: 40,
-        border: "3px solid #0f6e56",
-        borderTopColor: "transparent",
-        borderRadius: "50%",
-        animation: "spin 0.75s linear infinite",
-      }} />
-      <span style={{ fontSize: 13, color: "#718096" }}>Loading…</span>
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    <div className="atlas" style={screen} role="status">
+      <Loader2 size={28} strokeWidth={1.75} className="atlas-spin" aria-hidden style={{ color: "var(--atlas-emerald)" }} />
+      <span className="atlas-soft">Checking your sign-in</span>
     </div>
   );
 }
 
-// ── Access denied screen ──────────────────────────────────────────────────────
-
 function AccessDenied({ role, required }: { role: string; required: Action }) {
   const router = useRouter();
   return (
-    <div style={{
-      display: "flex", flexDirection: "column",
-      alignItems: "center", justifyContent: "center",
-      height: "100vh", gap: 16, background: "#f8fafc",
-      fontFamily: "system-ui, sans-serif", textAlign: "center",
-      padding: 24,
-    }}>
-      <div style={{
-        width: 56, height: 56, borderRadius: "50%",
-        background: "#fef2f2", display: "flex",
-        alignItems: "center", justifyContent: "center",
-        fontSize: 26,
-      }}>
-        🔒
-      </div>
-      <div>
-        <h2 style={{ fontSize: 20, fontWeight: 800, color: "#1a202c", margin: "0 0 6px" }}>
-          Access Restricted
-        </h2>
-        <p style={{ fontSize: 13, color: "#718096", margin: 0 }}>
-          This page requires <strong>{required}</strong> permission.
-          Your current role is <strong>{role}</strong>.
-        </p>
-      </div>
-      <button
-        onClick={() => router.back()}
-        style={{
-          padding: "9px 20px", borderRadius: 10, border: "1px solid #e2e8f0",
-          background: "white", fontSize: 13, fontWeight: 600,
-          color: "#374151", cursor: "pointer",
-        }}
-      >
-        ← Go back
+    <div className="atlas" style={screen}>
+      <Lock size={28} strokeWidth={1.75} aria-hidden style={{ color: "var(--atlas-ink-soft)" }} />
+      <h2 className="atlas-h2">Access restricted</h2>
+      <p className="atlas-soft" style={{ margin: 0 }}>
+        This page needs the <strong>{required}</strong> permission. Your role is <strong>{role}</strong>.
+      </p>
+      <button type="button" className="atlas-btn" onClick={() => router.back()}>
+        <ArrowLeft size={16} aria-hidden /> Go back
       </button>
     </div>
   );

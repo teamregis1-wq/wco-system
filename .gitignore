@@ -14,6 +14,7 @@ venv/
 # Node / Next.js
 node_modules/
 .next/
+.next-*/
 *.tsbuildinfo
 
 # Environment files — never commit credentials
@@ -26,8 +27,16 @@ node_modules/
 # Vercel CLI local state
 .vercel/
 
+# OSRM: downloaded OpenStreetMap extracts and processed graphs (large, reproducible)
+osrm/data/*.pbf
+osrm/data/*.part
+osrm/data/*.osrm*
+
 # Generated CSV exports (python -m scripts.export_csv)
 backend/data/exports/
 
 # Security audit notes are kept local (the repository is public).
 docs/SYSTEM_AUDIT.md
+
+# Thesis manuscripts (kept local, not published)
+docs/thesis/
