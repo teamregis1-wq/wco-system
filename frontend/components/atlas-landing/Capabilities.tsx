@@ -2,7 +2,7 @@
 
 /**
  * System capabilities: a vertical tab list and one stage. Each capability's stage is a working miniature built
- * from the public catalog (record anatomy, establishment density with a live bandwidth, the recursive forecast
+ * from the public registry of 368 OpenStreetMap establishments (record anatomy, establishment density with a live bandwidth, the recursive forecast
  * loop, a nearest-neighbour tour) or, for biodiesel, the molecule with the thesis's CHEMCAD results by
  * establishment type (lib/forecast/biodiesel-reference.ts, the same values the Forecasting estimator uses). Every stage
  * states what it is and how the workspace does it for real.
@@ -10,8 +10,8 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ClipboardList, FlaskConical, MapPinned, Route, TrendingUp, type LucideIcon } from "lucide-react";
-import { BARANGAY_COUNTS, SITE_BOUNDS, SITE_LIST, densityGrid, nearestNeighbourTour } from "./geo";
-import { SITES, TYPES, TYPE_LABEL } from "@/lib/landing-catalog";
+import { BARANGAY_COUNTS, BLOCK_KM, SITE_BOUNDS, SITE_LIST, densityGrid, nearestNeighbourTour } from "./geo";
+import { NOT_STATED, SITES, SITE_TOTAL, TYPES, TYPE_LABEL } from "@/lib/landing-catalog";
 import { TYPE_TO_CATEGORY, categoryReference, type Range } from "@/lib/forecast/biodiesel-reference";
 import { TYPE_COLOR } from "./palette";
 import PlateMap2D, { S } from "./PlateMap2D";
@@ -104,17 +104,17 @@ function ProfileView({ moduleLink }: ML) {
     <>
       <Head title="Establishment profiling" tag="CATALOG">
         Every module reads the same registry. A profile holds what is needed to find a source, group it and
-        collect from it, and says where its numbers come from. Below is one of the 120 catalog rows as the public
-        page may show it: no name, no code, no volumes.
+        collect from it, and says where its numbers come from. Below is one of the {SITE_TOTAL} registry rows as the
+        public page may show it: no name, no code, no volumes.
       </Head>
       <div className="al-record">
         <div className="al-record__card" aria-live="polite">
           <dl>
             <div><dt>type</dt><dd><i style={{ background: TYPE_COLOR[s.t] }} aria-hidden="true" />{TYPE_LABEL[s.type]}</dd></div>
-            <div><dt>barangay</dt><dd>{s.barangay}</dd></div>
+            <div><dt>barangay</dt><dd>{s.barangay === NOT_STATED ? "Not stated in the address" : s.barangay}</dd></div>
             <div><dt>latitude</dt><dd className="al-num">{lat.toFixed(4)}</dd></div>
             <div><dt>longitude</dt><dd className="al-num">{lng.toFixed(4)}</dd></div>
-            <div><dt>location</dt><dd>Approximate, placed near a public landmark</dd></div>
+            <div><dt>location</dt><dd>OpenStreetMap point, not field-surveyed</dd></div>
           </dl>
           <button type="button" className="al-btn al-btn--quiet" onClick={() => setI(v => v + 1)}>Show another establishment</button>
         </div>
@@ -142,8 +142,8 @@ function DensityView({ moduleLink }: ML) {
       const el = canvas.current;
       const ctx = el?.getContext("2d");
       if (!el || !ctx) return;
-      // bandwidth in metres → unit space (1 unit ≈ 7128 m at this latitude)
-      const { grid, max } = densityGrid(GW, GH, bw / 7128, ALL);
+      // bandwidth in metres → unit space (1 unit = the imagery block's width on the ground)
+      const { grid, max } = densityGrid(GW, GH, bw / (BLOCK_KM * 1000), ALL);
       const img = ctx.createImageData(GW, GH);
       for (let i = 0; i < grid.length; i++) {
         const x = Math.pow(grid[i] / max, 0.7);
@@ -161,12 +161,12 @@ function DensityView({ moduleLink }: ML) {
     <>
       <Head title="Geospatial intelligence" tag="CATALOG">
         In the workspace, Getis-Ord Gi* with FDR correction tests where weekly generation clusters, and KDE shows
-        where it concentrates. Here, the same kernel runs on the catalog&apos;s locations, so it shows where
+        where it concentrates. Here, the same kernel runs on the registry&apos;s locations, so it shows where
         establishments are dense, not where oil is. Move the bandwidth to see how smoothing changes the picture.
       </Head>
       <div className="al-geo">
         <div className="al-geo__map">
-          <PlateMap2D on={ALL} title="Establishment density of the 120 catalog locations" />
+          <PlateMap2D on={ALL} title={`Establishment density of the ${SITE_TOTAL} registry locations`} />
           <canvas ref={canvas} width={GW} height={GH} className="al-geo__kde" aria-hidden="true" />
         </div>
         <div className="al-geo__ctl">
@@ -228,8 +228,23 @@ function LstmView({ reduce, moduleLink }: ML & { reduce: boolean }) {
 }
 
 /* ── Routes: nearest-neighbour tour on straight lines ───────────────────────── */
-const ROUTE_BRGY = BARANGAY_COUNTS.slice().sort((a, b) => b.total - a.total).slice(0, 4);
-const KM_PER_UNIT = 7.128;
+/** Four barangays small enough for a readable straight-line tour (at most 35 establishments each). */
+const ROUTE_MAX_STOPS = 35;
+const ROUTE_BRGY = BARANGAY_COUNTS.filter(b => b.stated && b.total <= ROUTE_MAX_STOPS)
+  .sort((a, b) => b.total - a.total).slice(0, 4);
+const KM_PER_UNIT = BLOCK_KM;
+/** The route map's aspect (width / height), from .al-route__map. */
+const ROUTE_MAP_ASPECT = 0.52;
+/** Frames a barangay's sites with a margin, at the map's aspect, never narrower than ~1.2 km. */
+function frameFor(ids: number[]) {
+  const us = ids.map(i => SITE_LIST[i].u), vs = ids.map(i => SITE_LIST[i].v);
+  const u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
+  const cu = (u0 + u1) / 2, cv = (v0 + v1) / 2;
+  let w = Math.max((u1 - u0) * 1.35, 1.2 / KM_PER_UNIT);
+  let h = (v1 - v0) * 1.2;
+  if (w / h < ROUTE_MAP_ASPECT) w = h * ROUTE_MAP_ASPECT; else h = w / ROUTE_MAP_ASPECT;
+  return { u0: cu - w / 2, u1: cu + w / 2, v0: cv - h / 2, v1: cv + h / 2 };
+}
 function RouteView({ reduce, moduleLink }: ML & { reduce: boolean }) {
   const [b, setB] = useState(ROUTE_BRGY[0].b);
   const ids = useMemo(() => SITE_LIST.filter(s => s.b === b).map(s => s.i), [b]);
@@ -242,19 +257,20 @@ function RouteView({ reduce, moduleLink }: ML & { reduce: boolean }) {
   }, 0);
   const on = [true, true, true];
   const path = tour.map(i => `${SITE_LIST[i].u * S},${SITE_LIST[i].v * S}`).join(" ");
+  const frame = useMemo(() => frameFor(ids), [ids]);
   return (
     <>
       <Head title="Route optimization" tag="ROAD">
-        The planner orders pick-ups nearest-neighbour: from the start, always to the closest unvisited stop. The
-        workspace measures &ldquo;closest&rdquo; on OSRM road distances and states the tour is not guaranteed
-        optimal. This miniature uses straight lines between catalog locations. Choose a barangay, or click a site
+        The workspace first prioritizes establishments by estimated WCO and road distance, then orders the chosen
+        pick-ups nearest-neighbour: from the start, always to the closest unvisited stop. It measures
+        &ldquo;closest&rdquo; on OSRM road distances and states the tour is not guaranteed optimal. This miniature uses straight lines between registry locations. Choose a barangay, or click a site
         to start there.
       </Head>
       <div className="al-route">
         <div className="al-route__map">
-          <PlateMap2D on={on} focus={b} title={`Nearest-neighbour tour through the ${ids.length} catalog sites in ${SITE_LIST[ids[0]].barangay}`} onDot={i => { if (SITE_LIST[i].b === b) setStart(i); }}>
-            <polyline key={`${b}-${start}`} points={path} className={`al-route__line${reduce ? "" : " is-draw"}`} pathLength={1} />
-            {start != null && <circle cx={SITE_LIST[start].u * S} cy={SITE_LIST[start].v * S} r={11} className="al-route__start" />}
+          <PlateMap2D on={on} focus={b} bounds={frame} title={`Nearest-neighbour tour through the ${ids.length} registry sites in ${SITE_LIST[ids[0]].barangay}`} onDot={i => { if (SITE_LIST[i].b === b) setStart(i); }}>
+            <polyline key={`${b}-${start}`} points={path} className={`al-route__line${reduce ? "" : " is-draw"}`} pathLength={1} strokeWidth={(frame.u1 - frame.u0) * S * 0.0105} />
+            {start != null && <circle cx={SITE_LIST[start].u * S} cy={SITE_LIST[start].v * S} r={(frame.u1 - frame.u0) * S * 0.04} className="al-route__start" />}
           </PlateMap2D>
         </div>
         <div className="al-route__ctl">

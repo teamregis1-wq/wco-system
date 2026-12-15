@@ -1,15 +1,15 @@
 "use client";
 
 /**
- * Hero scene: Batangas City as a tilted night plate. Esri World Imagery (36 tiles at z15) duotoned forest to
- * lime in a shader, hex columns counting catalog establishments per ~300 m cell, and one glowing point per
- * establishment in its type colour. Pointer tilts the camera, scrolling pulls it down over the city, the type
+ * Hero scene: Batangas City as a tilted night plate. Esri World Imagery (49 tiles at z14, the whole city) duotoned
+ * forest to lime in a shader, hex columns counting registry establishments per ~400 m cell (height scaled to the
+ * busiest cell), and one glowing point for each of the 368 establishments in its type colour. Pointer tilts the camera, scrolling pulls it down over the city, the type
  * filters dim the other types and re-count the columns. Catalog locations only; no WCO quantities.
  */
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { HEX_CELLS, HEX_R, PLATE, SITE_LIST, TILES, TILE_URL, type Site } from "./geo";
+import { HEX_CELLS, HEX_MAX, HEX_R, PLATE, SITE_LIST, TILES, TILE_URL, type Site } from "./geo";
 import { AL, TYPE_COLOR } from "./palette";
 
 export interface Pick { site: Site; x: number; y: number }
@@ -88,7 +88,8 @@ void main() {
 
 const COL_LOW = new THREE.Color("#174F3E");
 const COL_HIGH = new THREE.Color("#3FBF7F");
-const UNIT = 0.075;
+/** Column height per establishment: the busiest cell stands 1.5 units tall. */
+const UNIT = 1.5 / HEX_MAX;
 
 function Scene({ reduce, on, onPick, onReady }: Props) {
   const { camera, gl, size, invalidate } = useThree();
@@ -269,7 +270,7 @@ function Scene({ reduce, on, onPick, onReady }: Props) {
         tmp.p.set(c.x, 0, c.z); tmp.s.set(1, y, 1);
         tmp.m.compose(tmp.p, tmp.q, tmp.s);
         mesh.setMatrixAt(i, tmp.m);
-        tmp.c.copy(COL_LOW).lerp(COL_HIGH, Math.min(1, y / (UNIT * 10)));
+        tmp.c.copy(COL_LOW).lerp(COL_HIGH, Math.min(1, y / (UNIT * HEX_MAX * 0.6)));
         mesh.setColorAt(i, tmp.c);
       });
       mesh.instanceMatrix.needsUpdate = true;

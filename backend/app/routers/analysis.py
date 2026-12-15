@@ -40,11 +40,13 @@ from app.schemas.schemas import (
     CollectionRouteRequest, CollectionRouteResponse, RouteStop,
     CollectionRouteResponseV2,
     CollectorOrigin, CollectorRankingRequest, CollectorRankingResponse, CollectorRankingResult,
+    DemandCandidate, DemandExcluded, DemandRouteRequest, DemandRouteResponse, DemandStop,
     GeoJSONLineString, PointToPointRoutesResponse, RouteConnectors, RouteModeLiteral,
     RouteOptionOut, RouteStepOut, SnappedPoint,
     SavedRouteCreate, SavedRouteOut, UnassignedStop, _check_study_area,
 )
 from app.services import collector_ranking as cr
+from app.services import demand_route as dr
 from app.services import route_options as ro
 from app.services.forecasting import next_week_forecasts
 from app.services.model_store import ModelIntegrityError
@@ -677,7 +679,8 @@ _COLLECTOR_UNITS = {
 
 
 def _prefilter_candidates(
-    db: Session, req: CollectorRankingRequest, lat: float, lng: float,
+    db: Session, req: CollectorRankingRequest | DemandRouteRequest, lat: float, lng: float,
+    limit: int | None = None,
 ) -> tuple[list[tuple[Establishment, float]], bool]:
     """Active establishments within the radius, nearest first, filters applied in SQL.
 
@@ -687,13 +690,15 @@ def _prefilter_candidates(
     the spheroid). Other databases (the SQLite test suite) apply the same
     filters in SQL and the radius with haversine in Python.
     """
-    limit = settings.collector_max_candidates
+    limit = limit or settings.collector_max_candidates
     radius_m = req.search_radius_km * 1000.0
     q = select(Establishment).where(Establishment.is_active.is_(True))
-    if req.establishment_types:
-        q = q.where(Establishment.type.in_(req.establishment_types))
-    if req.barangays:
-        q = q.where(func.lower(Establishment.barangay).in_([b.lower() for b in req.barangays]))
+    types = getattr(req, "establishment_types", None)
+    barangays = getattr(req, "barangays", None)
+    if types:
+        q = q.where(Establishment.type.in_(types))
+    if barangays:
+        q = q.where(func.lower(Establishment.barangay).in_([b.lower() for b in barangays]))
 
     if db.get_bind().dialect.name == "postgresql":
         geog = Geography(geometry_type="POINT", srid=4326)
@@ -876,6 +881,256 @@ def collector_ranking(
     except SQLAlchemyError:
         db.rollback()
         logger.warning("Could not write the collector-ranking audit entry", exc_info=True)
+    return result
+
+
+# ── Demand-based collection plan ──────────────────────────────────────────────
+#
+# Pipeline: spatial pre-filter (as the Collector Finder) → estimated available
+# WCO (weekly basis × accumulation weeks) → ONE full OSRM distance/duration
+# matrix over start + candidates → app.services.demand_route chooses the stops
+# and their order → OSRM road geometry for the chosen order.
+# Road distances are required: if OSRM is unavailable the request fails (503)
+# instead of planning on straight-line distances.
+
+# Start point + candidates must fit one OSRM table request.
+DEMAND_MAX_CANDIDATES = OSRM_MAX_TABLE_POINTS - 1
+
+
+def _osrm_matrix(points: list[tuple[float, float]], base: str, timeout: float,
+                 ) -> tuple[tuple[list[list[float | None]], list[list[float | None]]] | None, str | None]:
+    """Full N×N road distance (m) and duration (s) matrices, or (None, reason)."""
+    url = f"{base}/table/v1/driving/{_osrm_coords(points)}?annotations=distance,duration"
+    data, err = _osrm_fetch(url, timeout)
+    if data is None:
+        return None, err
+    try:
+        dist, dur = data["distances"], data["durations"]
+        n = len(points)
+        if len(dist) != n or len(dur) != n or any(len(r) != n for r in dist) or any(len(r) != n for r in dur):
+            return None, "malformed table response"
+    except (KeyError, TypeError):
+        return None, "malformed table response"
+    return (dist, dur), None
+
+
+def _osrm_route_geometry(points: list[tuple[float, float]], base: str, timeout: float,
+                         ) -> list[list[float]] | None:
+    """Road geometry [[lat, lng], ...] through ordered waypoints, or None."""
+    data, _ = _osrm_fetch(f"{base}/route/v1/driving/{_osrm_coords(points)}"
+                          "?overview=full&geometries=geojson&steps=false", timeout)
+    try:
+        return [[lat, lng] for lng, lat in data["routes"][0]["geometry"]["coordinates"]]  # type: ignore[index]
+    except (KeyError, IndexError, TypeError, ValueError):
+        return None
+
+
+def _valid_point(lat: float | None, lng: float | None) -> bool:
+    if lat is None or lng is None or not (math.isfinite(lat) and math.isfinite(lng)):
+        return False
+    return (settings.study_area_lat_min <= lat <= settings.study_area_lat_max
+            and settings.study_area_lng_min <= lng <= settings.study_area_lng_max)
+
+
+def _compute_demand_plan(db: Session, req: DemandRouteRequest, today: date) -> DemandRouteResponse:
+    t0 = time.perf_counter()
+    lat, lng = req.origin_lat, req.origin_lng
+    warnings: list[str] = []
+    excluded: list[DemandExcluded] = []
+    model_version: str | None = None
+    target = req.target_liters
+    weeks = req.accumulation_weeks
+
+    def response(status: str, message: str, **kw) -> DemandRouteResponse:
+        return DemandRouteResponse(
+            status=status, message=message, origin=CollectorOrigin(lat=lat, lng=lng), parameters=req,
+            target_liters=target, excluded=excluded, model_version=model_version, warnings=warnings,
+            computation_time_ms=round((time.perf_counter() - t0) * 1000, 1),
+            generated_at=datetime.now(timezone.utc), **kw)
+
+    # 1. Candidates near the start (nearest first, straight-line pre-filter only).
+    pre, truncated = _prefilter_candidates(db, req, lat, lng, limit=DEMAND_MAX_CANDIDATES)
+    if truncated:
+        warnings.append(f"More establishments lie within {req.search_radius_km:g} km; only the "
+                        f"{DEMAND_MAX_CANDIDATES} nearest (straight-line) were considered.")
+    usable: list[Establishment] = []
+    for e, _km in pre:
+        if _valid_point(e.latitude, e.longitude):
+            usable.append(e)
+        else:
+            excluded.append(DemandExcluded(establishment_id=e.id, name=e.name, reason="invalid_coordinates"))
+
+    # 2. Estimated available WCO = weekly value on the basis × accumulation weeks.
+    wco: dict[int, cr.WcoValue] = {}
+    if usable:
+        wco, model_version, basis_warnings = _wco_values(db, [e.id for e in usable], req.wco_basis, today)
+        warnings.extend(basis_warnings)
+    with_wco = []
+    for e in usable:
+        if wco[e.id].liters > 0:
+            with_wco.append(e)
+        else:
+            excluded.append(DemandExcluded(establishment_id=e.id, name=e.name, reason="no_wco_estimate"))
+    if not with_wco:
+        return response("no_candidates",
+                        f"No establishments with a WCO estimate were found within {req.search_radius_km:g} km "
+                        "of the start point. Move the start point or widen the search radius.",
+                        planned_total_liters=0.0, max_available_liters=0.0, candidates_considered=len(pre))
+
+    # 3. One full road matrix over start + candidates (distance-weighted server if configured).
+    timeout = settings.osrm_timeout_seconds
+    points = [(lat, lng)] + [(e.latitude, e.longitude) for e in with_wco]
+    profile, base = ("shortest", settings.osrm_shortest_base) if settings.osrm_shortest_base else ("fastest", OSRM_BASE)
+    table, err = _osrm_matrix(points, base, timeout)
+    if table is None and profile == "shortest":
+        logger.info("Demand plan: shortest-profile OSRM failed (%s); trying the fastest server", err)
+        profile, base = "fastest", OSRM_BASE
+        table, err = _osrm_matrix(points, base, timeout)
+    if table is None:
+        logger.info("Demand plan: OSRM unavailable (%s)", err)
+        raise HTTPException(status_code=503, detail=(
+            f"Road routing (OSRM) is unavailable right now ({err}). The collection plan needs road "
+            "distances, so nothing was planned. Try again shortly."))
+    dist, dur = table
+    if profile == "fastest":
+        warnings.append("Distances are road distances along the fastest OSRM path between each pair of "
+                        "points; a distance-weighted (shortest) OSRM server is not configured.")
+
+    # 4. Unreachable candidates (no road from the start, or none back when returning).
+    keep: list[int] = []                      # indices into with_wco
+    for i, e in enumerate(with_wco, start=1):
+        if dist[0][i] is None or (req.return_to_start and dist[i][0] is None):
+            excluded.append(DemandExcluded(establishment_id=e.id, name=e.name, reason="unreachable"))
+        else:
+            keep.append(i - 1)
+    if any(x.reason == "unreachable" for x in excluded):
+        n_un = sum(x.reason == "unreachable" for x in excluded)
+        warnings.append(f"{n_un} establishment(s) have no road route from the start point and were left out.")
+    if any(x.reason == "invalid_coordinates" for x in excluded):
+        n_bad = sum(x.reason == "invalid_coordinates" for x in excluded)
+        warnings.append(f"{n_bad} establishment(s) have coordinates outside the study area and were left out.")
+
+    cands = [with_wco[i] for i in keep]
+    avail = [round(wco[e.id].liters * weeks, 4) for e in cands]
+    max_available = round(sum(avail), 2)
+    rows = [0] + [i + 1 for i in keep]
+    sub_d = [[dist[a][b] for b in rows] for a in rows]
+    sub_t = [[dur[a][b] for b in rows] for a in rows]
+
+    def cand_list(selected: set[int]) -> list[DemandCandidate]:
+        return [DemandCandidate(establishment_id=e.id, name=e.name, lat=e.latitude, lng=e.longitude,
+                                available_liters=round(a, 2), selected=e.id in selected)
+                for e, a in zip(cands, avail)]
+
+    common = dict(max_available_liters=max_available, candidates_considered=len(pre), distance_profile=profile)
+    if not cands:
+        return response("no_candidates",
+                        f"None of the establishments within {req.search_radius_km:g} km can be reached by road "
+                        "from the start point.", planned_total_liters=0.0, **common)
+
+    # 5. Choose stops and order.
+    try:
+        plan = dr.plan_collection(sub_d, avail, target, return_to_start=req.return_to_start)
+    except dr.InsufficientSupply:
+        return response("insufficient",
+                        f"The {len(cands)} reachable establishments within {req.search_radius_km:g} km hold an "
+                        f"estimated {max_available:,.1f} L, less than the {target:,.1f} L required. Lower the "
+                        "target, widen the search radius, or assume more weeks of accumulation.",
+                        planned_total_liters=0.0, candidates=cand_list(set()), **common)
+    except dr.NoFeasibleRoute as exc:
+        return response("no_route", f"No road-connected collection route reaches the target ({exc}).",
+                        planned_total_liters=0.0, candidates=cand_list(set()), **common)
+
+    # 6. Stops with legs, pickups and running totals.
+    stops: list[DemandStop] = []
+    cum_km = cum_min = cum_l = 0.0
+    prev = 0
+    for seq, (node, take) in enumerate(zip(plan.order, plan.pickups), start=1):
+        e = cands[node - 1]
+        v = wco[e.id]
+        leg_km = sub_d[prev][node] / 1000.0
+        leg_min = (sub_t[prev][node] or 0.0) / 60.0
+        cum_km += leg_km
+        cum_min += leg_min
+        cum_l += take
+        stops.append(DemandStop(
+            sequence=seq, establishment_id=e.id, wco_code=e.wco_code, name=e.name, type=e.type,
+            barangay=e.barangay, lat=e.latitude, lng=e.longitude, data_source=e.data_source,
+            available_liters=round(avail[node - 1], 2), weekly_liters=round(v.liters, 2),
+            wco_basis_used=v.basis_used, planned_liters=round(take, 2),
+            partial=take < avail[node - 1] - 1e-6, cumulative_liters=round(cum_l, 2),
+            remaining_after_liters=round(max(0.0, target - cum_l), 2),
+            leg_distance_km=round(leg_km, 3), cumulative_distance_km=round(cum_km, 3),
+            leg_duration_min=round(leg_min, 1), flags=list(v.flags)))
+        prev = node
+    return_km = None
+    if req.return_to_start:
+        return_km = sub_d[prev][0] / 1000.0
+        cum_min += (sub_t[prev][0] or 0.0) / 60.0
+
+    # 7. Road geometry for the chosen order (never a straight line).
+    road_pts = [(lat, lng)] + [(s.lat, s.lng) for s in stops] + ([(lat, lng)] if req.return_to_start else [])
+    geometry = _osrm_route_geometry(road_pts, base, timeout)
+    if geometry is None:
+        warnings.append("The road path could not be drawn (OSRM route service failed); the stops, order "
+                        "and distances above are still valid.")
+
+    if any(s.data_source == "synthetic" for s in stops):
+        warnings.append("WCO volumes for these establishments are SYNTHETIC (generated), not measured.")
+    n_stale = sum(cr.FLAG_STALE_DATA in s.flags for s in stops)
+    if n_stale:
+        warnings.append(f"{n_stale} stop(s) have no record in the last {settings.collector_stale_days} days "
+                        "(flag stale_data).")
+    warnings.append(
+        f"Available WCO is an estimate ({req.wco_basis.replace('_', ' ')} × {weeks} week"
+        f"{'s' if weeks != 1 else ''} of accumulation), not confirmed oil ready for pickup.")
+
+    total_km = plan.distance_m / 1000.0
+    algorithm = ("Exact subset dynamic programming (optimal for these candidates) · OSRM road distances"
+                 if plan.method == "exact" else
+                 "Insertion + local search heuristic (not guaranteed optimal) · OSRM road distances")
+    planned = round(sum(plan.pickups), 2)
+    return response(
+        "ok",
+        f"Visit {len(stops)} establishment{'s' if len(stops) != 1 else ''} to collect {planned:,.1f} L "
+        f"over {total_km:,.2f} km of road.",
+        planned_total_liters=planned, stops=stops, total_distance_km=round(total_km, 3),
+        return_leg_km=round(return_km, 3) if return_km is not None else None,
+        estimated_duration_min=round(cum_min, 1), method=plan.method,
+        optimal_for_candidates=plan.optimal, algorithm=algorithm,
+        candidates=cand_list({s.establishment_id for s in stops}),
+        geometry=geometry, geometry_geojson=_geojson_line(geometry, "road") if geometry else None,
+        **common)
+
+
+@router.post("/routes/demand-plan", response_model=DemandRouteResponse)
+def demand_collection_plan(
+    payload: DemandRouteRequest,
+    db: Session = Depends(get_db),
+    current_user=Depends(require_permission("collector_ranking")),
+):
+    """Which establishments to visit, and in what order, to collect a target WCO volume.
+
+    Minimises the total road distance (OSRM) from the start point through the
+    chosen stops (optionally back), subject to Σ available ≥ target; the last
+    stop gives only what is still needed. Exact (subset dynamic programming)
+    for up to 15 reachable candidates, otherwise a heuristic that is not
+    guaranteed optimal (see app.services.demand_route). Available volumes are
+    estimates (weekly basis × accumulation weeks), not tracked stock.
+    Returns 503 when OSRM is unavailable: the plan is never made on straight lines.
+    """
+    result = _compute_demand_plan(db, payload, date.today())
+    try:
+        log_action(db, current_user.email, current_user.id, "query", "demand_route",
+                   details=(f"origin=({payload.origin_lat:.3f},{payload.origin_lng:.3f}) "
+                            f"target={payload.target_liters:g}L basis={payload.wco_basis} "
+                            f"weeks={payload.accumulation_weeks} radius={payload.search_radius_km:g}km "
+                            f"return={payload.return_to_start} status={result.status} "
+                            f"stops={len(result.stops)} method={result.method}"))
+        db.commit()
+    except SQLAlchemyError:
+        db.rollback()
+        logger.warning("Could not write the demand-plan audit entry", exc_info=True)
     return result
 
 

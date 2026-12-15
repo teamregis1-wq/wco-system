@@ -131,7 +131,7 @@ Scope: this system governs the public landing at `/` (`frontend/app/page.tsx`, `
 
 **Creative North Star: "The Night Plate"**
 
-The page is Batangas City seen from above at night: one dark, living ground with the registry's 120 establishments glowing where they stand, and every section is that same ground lit a different way. A 3D city plate (react-three-fiber) fills the hero; quieter 2D echoes of the map drift behind later sections, sit in the close, and fill the data and module previews. Over that ground float glass instruments: forest-tinted, blurred, edged with a lime hairline.
+The page is Batangas City seen from above at night: one dark, living ground with the registry's 368 establishments glowing where they stand, and every section is that same ground lit a different way. A 3D city plate (react-three-fiber) fills the hero; quieter 2D echoes of the map drift behind later sections, sit in the close, and fill the data and module previews. Over that ground float glass instruments: forest-tinted, blurred, edged with a lime hairline.
 
 Density is unhurried: tall sections, one idea per section, a balanced display headline and one lead paragraph. Interaction is real rather than decorative: legends filter markers, tabs swap capabilities, a slider resizes a density band, a step list drives the cycle, each with a 2D SVG fallback when WebGL is unavailable. Honesty is part of the look: every figure and picture carries a monospace provenance tag, simulated results say they are simulations, and no number is invented.
 

@@ -611,6 +611,113 @@ class CollectorOrigin(BaseModel):
     lng: float
 
 
+# --- Demand-based collection plan (target volume, least road distance) ---------
+
+class DemandRouteRequest(BaseModel):
+    """Collect at least ``target_liters`` starting from a point, with the least road distance.
+
+    Available WCO per establishment is a PLANNING ESTIMATE: the weekly value on
+    ``wco_basis`` × ``accumulation_weeks`` (the assumed weeks since the last
+    pickup). The system does not track collections or real-time stock.
+    """
+    model_config = ConfigDict(extra="forbid")
+
+    origin_lat: float = Field(ge=-90.0, le=90.0, allow_inf_nan=False)
+    origin_lng: float = Field(ge=-180.0, le=180.0, allow_inf_nan=False)
+    target_liters: float = Field(gt=0.0, le=100_000.0, allow_inf_nan=False)
+    wco_basis: WcoBasisLiteral = "avg_4_weeks"
+    accumulation_weeks: int = Field(default=1, ge=1, le=12)
+    search_radius_km: float = Field(
+        default_factory=lambda: _collector_settings().collector_default_radius_km,
+        gt=0.0, allow_inf_nan=False)
+    return_to_start: bool = False
+
+    @model_validator(mode="after")
+    def _check_origin_and_radius(self):
+        _check_study_area(self.origin_lat, self.origin_lng)
+        max_r = _collector_settings().collector_max_radius_km
+        if self.search_radius_km > max_r:
+            raise ValueError(f"search_radius_km must be at most {max_r:g}")
+        return self
+
+
+class DemandStop(BaseModel):
+    sequence: int
+    establishment_id: int
+    wco_code: str
+    name: str
+    type: str
+    barangay: str | None
+    lat: float
+    lng: float
+    data_source: str
+    # Estimated available WCO (L) = weekly estimate × accumulation weeks.
+    available_liters: float
+    weekly_liters: float
+    wco_basis_used: WcoBasisLiteral
+    # Planned pickup (L): all of it, except at the stop that reaches the target.
+    planned_liters: float
+    partial: bool
+    cumulative_liters: float
+    remaining_after_liters: float
+    leg_distance_km: float
+    cumulative_distance_km: float
+    leg_duration_min: float
+    flags: list[str] = []
+
+
+class DemandCandidate(BaseModel):
+    """A reachable establishment the optimiser could choose from (for the map)."""
+    establishment_id: int
+    name: str
+    lat: float
+    lng: float
+    available_liters: float
+    selected: bool
+
+
+class DemandExcluded(BaseModel):
+    establishment_id: int
+    name: str
+    reason: Literal["invalid_coordinates", "no_wco_estimate", "unreachable"]
+
+
+class DemandRouteResponse(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+    # ok: plan found · insufficient: the reachable candidates hold less than the target ·
+    # no_candidates: nothing usable within the radius · no_route: enough WCO but no
+    # road-connected order reaches the target.
+    status: Literal["ok", "insufficient", "no_candidates", "no_route"]
+    message: str
+    origin: CollectorOrigin
+    parameters: DemandRouteRequest
+    target_liters: float
+    planned_total_liters: float
+    # Sum of the estimated available WCO of every reachable candidate.
+    max_available_liters: float
+    stops: list[DemandStop] = []
+    total_distance_km: float | None = None
+    return_leg_km: float | None = None
+    # Driving time from OSRM (no time at the stops).
+    estimated_duration_min: float | None = None
+    # exact: optimal for these candidates and road distances · heuristic: not guaranteed.
+    method: Literal["exact", "heuristic"] | None = None
+    optimal_for_candidates: bool = False
+    algorithm: str = ""
+    # Which OSRM profile the distances come from: "shortest" (distance-weighted
+    # server) or "fastest" (road distance of the fastest path).
+    distance_profile: Literal["shortest", "fastest"] = "fastest"
+    candidates_considered: int = 0
+    candidates: list[DemandCandidate] = []
+    excluded: list[DemandExcluded] = []
+    geometry: list[list[float]] | None = None          # [[lat, lng], ...]
+    geometry_geojson: dict | None = None
+    model_version: str | None = None
+    warnings: list[str] = []
+    computation_time_ms: float = 0.0
+    generated_at: datetime
+
+
 class CollectorRankingResult(BaseModel):
     rank: int
     establishment_id: int

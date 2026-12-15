@@ -304,7 +304,8 @@ html.al-smooth::-webkit-scrollbar-thumb:hover { background: #2F6552; }
 .al-lstm__ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .al-lstm__note { font-size: 13.5px; color: var(--ink-3); margin-left: 6px; }
 
-.al-route__line { fill: none; stroke: var(--lime); stroke-width: 2.5px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px rgba(197, 242, 74, 0.6)); }
+/* Width is set in map units by RouteView: a non-scaling stroke breaks the pathLength draw-on dash when the map is zoomed. */
+.al-route__line { fill: none; stroke: var(--lime); stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(197, 242, 74, 0.6)); }
 .al-route__start { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
 .al-route__stats { display: flex; gap: 28px; }
 .al-route__stats dt { font-size: 13px; color: var(--ink-3); }
@@ -409,7 +410,7 @@ html.al-smooth::-webkit-scrollbar-thumb:hover { background: #2F6552; }
 .al-ins__hint { font-size: 13.5px; color: var(--ink-3); }
 .al-split { display: flex; gap: 4px; }
 .al-split button {
-  flex-basis: 0; min-width: 0; min-height: 48px; padding: 0 14px; border-radius: 12px; cursor: pointer; text-align: left;
+  flex-basis: 0; min-width: max-content; min-height: 48px; padding: 0 14px; border-radius: 12px; cursor: pointer; text-align: left;
   border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 26%, transparent); color: var(--ink); font-size: 14px; font-weight: 500;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color 0.25s, opacity 0.25s;
 }
@@ -572,7 +573,8 @@ html.al-smooth::-webkit-scrollbar-thumb:hover { background: #2F6552; }
   .al-fig:nth-child(4) { border-left: 1px solid var(--line); }
   .al-roles { grid-template-columns: 1fr; }
   .al-record__uses li { grid-template-columns: 1fr; gap: 2px; }
-  .al-bars button { grid-template-columns: 118px minmax(0, 1fr) 24px; gap: 8px; padding: 4px 6px; }
+  .al-bars button { grid-template-columns: 136px minmax(0, 1fr) 24px; gap: 8px; padding: 4px 6px; }
+  .al-split { flex-wrap: wrap; }
   .al-split button { flex-grow: 1 !important; padding: 0 10px; font-size: 13px; }
   .al-lstm__track { height: 56px; gap: 2px; }
   .al-cycle__stage { height: 380px; }

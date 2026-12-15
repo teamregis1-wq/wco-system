@@ -19,6 +19,8 @@ interface Props {
   className?: string;
   /** Crop to the catalog (default) or show the whole imagery block. */
   crop?: boolean;
+  /** Frame a part of the plate instead (unit space); overrides crop. Dots keep their size relative to the frame. */
+  bounds?: { u0: number; u1: number; v0: number; v1: number };
   title: string;
   /** Drawn over the dots, in the same coordinates (unit space × S). */
   children?: ReactNode;
@@ -26,9 +28,9 @@ interface Props {
   onDot?: (i: number) => void;
 }
 
-export default function PlateMap2D({ on, focus = null, className = "", crop = true, title, children, onDot }: Props) {
+export default function PlateMap2D({ on, focus = null, className = "", crop = true, bounds, title, children, onDot }: Props) {
   const id = useId().replace(/:/g, "");
-  const b = crop ? SITE_BOUNDS : { u0: 0, u1: 1, v0: 0, v1: 1 };
+  const b = bounds ?? (crop ? SITE_BOUNDS : { u0: 0, u1: 1, v0: 0, v1: 1 });
   const vb = `${f(b.u0 * S)} ${f(b.v0 * S)} ${f((b.u1 - b.u0) * S)} ${f((b.v1 - b.v0) * S)}`;
   const tiles: { x: number; y: number; col: number; row: number }[] = [];
   for (let row = 0; row < TILES.n; row++) for (let col = 0; col < TILES.n; col++) {
@@ -37,7 +39,7 @@ export default function PlateMap2D({ on, focus = null, className = "", crop = tr
     tiles.push({ x: TILES.x0 + col, y: TILES.y0 + row, col, row });
   }
   const tile = S / TILES.n;
-  const r = f((b.u1 - b.u0) * S * (crop ? 0.011 : 0.0042));
+  const r = f((b.u1 - b.u0) * S * (bounds || crop ? 0.011 : 0.0042));
   return (
     <svg className={`al-map2d ${className}`} viewBox={vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label={title}>
       <defs>

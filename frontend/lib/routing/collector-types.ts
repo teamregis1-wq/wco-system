@@ -241,6 +241,80 @@ export interface CollectionRouteResponse {
   geometry_geojson: GeoJSONLineFeature | null;
 }
 
+// ── POST /routes/demand-plan (target volume → stops and order) ───────────────
+
+/** DemandRouteRequest */
+export interface DemandRouteRequest {
+  origin_lat: number;
+  origin_lng: number;
+  target_liters: number;
+  wco_basis?: WcoBasis;
+  /** Assumed weeks of accumulation since the last pickup (planning estimate). */
+  accumulation_weeks?: number;
+  search_radius_km?: number;
+  return_to_start?: boolean;
+}
+
+/** DemandStop */
+export interface DemandStop {
+  sequence: number;
+  establishment_id: number;
+  wco_code: string;
+  name: string;
+  type: string;
+  barangay: string | null;
+  lat: number;
+  lng: number;
+  data_source: string;
+  available_liters: number;
+  weekly_liters: number;
+  wco_basis_used: WcoBasis;
+  planned_liters: number;
+  partial: boolean;
+  cumulative_liters: number;
+  remaining_after_liters: number;
+  leg_distance_km: number;
+  cumulative_distance_km: number;
+  leg_duration_min: number;
+  flags: CollectorFlag[];
+}
+
+export interface DemandCandidate {
+  establishment_id: number; name: string; lat: number; lng: number; available_liters: number; selected: boolean;
+}
+
+export interface DemandExcluded {
+  establishment_id: number; name: string; reason: "invalid_coordinates" | "no_wco_estimate" | "unreachable";
+}
+
+/** DemandRouteResponse */
+export interface DemandRouteResponse {
+  status: "ok" | "insufficient" | "no_candidates" | "no_route";
+  message: string;
+  origin: { lat: number; lng: number };
+  parameters: Required<DemandRouteRequest>;
+  target_liters: number;
+  planned_total_liters: number;
+  max_available_liters: number;
+  stops: DemandStop[];
+  total_distance_km: number | null;
+  return_leg_km: number | null;
+  estimated_duration_min: number | null;
+  method: "exact" | "heuristic" | null;
+  optimal_for_candidates: boolean;
+  algorithm: string;
+  distance_profile: "shortest" | "fastest";
+  candidates_considered: number;
+  candidates: DemandCandidate[];
+  excluded: DemandExcluded[];
+  geometry: [number, number][] | null;
+  geometry_geojson: GeoJSONLineFeature | null;
+  model_version: string | null;
+  warnings: string[];
+  computation_time_ms: number;
+  generated_at: string;
+}
+
 // ── /routes/saved ────────────────────────────────────────────────────────────
 
 /** SavedRouteCreate */

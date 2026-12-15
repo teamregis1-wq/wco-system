@@ -5,6 +5,7 @@
  *  - PointPin: a draggable start / depot pin; optionally a map click moves it.
  *  - PlannedRoute: OSRM road geometry (only road geometry is drawn, never a
  *    straight line), the depot, and numbered stops in visiting order.
+ *  - CandidateDots: small muted dots for establishments a plan could have used but did not.
  */
 import { visibleMapPadding } from "@/components/workspace/EstablishmentMarkers";
 import { useEffect, useMemo, useRef, type MutableRefObject, type RefObject } from "react";
@@ -51,7 +52,11 @@ export function PointPin({ point, label, onMove, clickToSet }: {
   );
 }
 
-interface Stop { stop_number: number; name: string; barangay: string | null; lat: number; lng: number }
+interface Stop {
+  stop_number: number; name: string; barangay: string | null; lat: number; lng: number;
+  /** Extra tooltip line, e.g. the planned pickup (demand plan). */
+  detail?: string;
+}
 
 function Fit({ points, fitKey }: { points: [number, number][]; fitKey: string }) {
   const map = useMap();
@@ -232,11 +237,28 @@ export function PlannedRoute({ depot, depotName, stops, geometry, fitKey, showDe
       {stops.map((s, i) => (
         <Marker key={`${s.stop_number}-${s.lat}-${s.lng}`} ref={m => { pins.current[i] = m; }} position={[s.lat, s.lng]} icon={icons[i]}
           keyboard alt={`Stop ${s.stop_number}: ${s.name}`}>
-          <Tooltip direction="top" offset={[0, -12]}><strong>#{s.stop_number} {s.name}</strong><br />{s.barangay ?? "—"}</Tooltip>
+          <Tooltip direction="top" offset={[0, -12]}><strong>#{s.stop_number} {s.name}</strong><br />{s.barangay ?? "—"}
+            {s.detail && <><br />{s.detail}</>}</Tooltip>
         </Marker>
       ))}
       <Fit points={pts} fitKey={fitKey} />
       <RouteDraw line={line} flow={flow} pins={pins} road={road} stops={stops} fitKey={fitKey} />
+    </MapLayers>
+  );
+}
+
+/** Establishments the optimiser considered but did not choose: small, muted, unnumbered (no ranking). */
+export function CandidateDots({ points }: {
+  points: { id: number; name: string; lat: number; lng: number; detail: string }[];
+}) {
+  return (
+    <MapLayers>
+      {points.map(p => (
+        <CircleMarker key={p.id} center={[p.lat, p.lng]} radius={4}
+          pathOptions={{ color: "#fff", weight: 1, fillColor: color.muted, fillOpacity: 0.75 }}>
+          <Tooltip direction="top" offset={[0, -4]}>{p.name}<br />{p.detail}</Tooltip>
+        </CircleMarker>
+      ))}
     </MapLayers>
   );
 }

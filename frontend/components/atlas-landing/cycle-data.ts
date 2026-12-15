@@ -9,13 +9,13 @@ export interface CycleStage { id: string; title: string; href: string | null; mo
 export const STAGES: CycleStage[] = [
   {
     id: "generation", title: "WCO generation", href: "/generation", module: "WCO Generation", tag: "SYNTHETIC",
-    text: "Restaurants, fast-food outlets and fried-food stalls produce used cooking oil every week. ATLAS keeps it as litres per week for each establishment. In the demo, every quantity is synthetic.",
+    text: "Restaurants, fast-food outlets and fried-food establishments produce used cooking oil every week. ATLAS keeps it as litres per week for each establishment: 156 weeks each, every quantity synthetic, built from published generation rates.",
     io: ["Weekly records", "Generation by site, class and barangay"],
   },
   {
     id: "profiling", title: "Establishment profiling", href: "/establishments", module: "Establishments", tag: "CATALOG",
-    text: "Each source gets a profile: type, barangay, address, location, business hours, seating capacity, consent and data source. The demo catalog holds 120 of them.",
-    io: ["Site visits, imports", "One registry every module reads"],
+    text: "Each source gets a profile: type, barangay, address, location, business hours, seating capacity, consent and data source. The registry holds 368 food establishments of Batangas City, mapped from OpenStreetMap.",
+    io: ["OpenStreetMap list, imports", "One registry every module reads"],
   },
   {
     id: "gis", title: "GIS analysis", href: "/explorer", module: "GIS Explorer", tag: "MODELED",
@@ -29,7 +29,7 @@ export const STAGES: CycleStage[] = [
   },
   {
     id: "routes", title: "Route optimization", href: "/routes", module: "Route Optimization", tag: "ROAD",
-    text: "Pick-ups are ordered nearest-neighbour on OSRM road distances, optionally within a truck's capacity using next week's forecast. It is a heuristic, not guaranteed optimal.",
+    text: "Establishments are prioritized by estimated WCO and road distance, then the chosen pick-ups are ordered nearest-neighbour on OSRM road distances, optionally within a truck's capacity. It is a heuristic, not guaranteed optimal.",
     io: ["Chosen sites, start point, capacity", "Ordered stops, road route, navigation"],
   },
   {

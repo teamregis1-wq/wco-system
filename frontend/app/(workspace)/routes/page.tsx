@@ -6,6 +6,8 @@
  *
  *  - Collector Finder (collector_ranking permission): ranked nearest / most-WCO
  *    establishments, road routes, trips, live navigation.
+ *  - Volume target (collector_ranking permission): POST /routes/demand-plan — the stops AND
+ *    their order that collect a required volume with the least road distance.
  *  - Multi-stop: POST /routes/collection-route (nearest-neighbour order from the
  *    depot; OSRM road geometry). Auto-saved to history for editors.
  *  - Point-to-point: POST /routes/compute (road distance between two establishments).
@@ -41,6 +43,7 @@ import { ListCard } from "@/components/ui/ListCard";
 import { StopTimeline, WcoBar, potentialFromGi } from "@/components/ui/MiniViz";
 import { toast } from "@/components/layout/Toast";
 import CollectorFinderPanel from "@/components/routes/CollectorFinderPanel";
+import DemandPlanPanel from "@/components/routes/DemandPlanPanel";
 import { formatMinutes } from "@/components/routes/RankedEstablishmentList";
 import DocPanel from "@/components/workspace/DocPanel";
 import PlaceSearch from "@/components/workspace/PlaceSearch";
@@ -71,7 +74,7 @@ interface SavedRoute {
   total_distance_km: number; total_establishments: number; total_wco_liters: number; estimated_duration_min: number;
   algorithm: string; stops_json: RouteStop[] | null; geometry_json: [number, number][] | null; created_at: string;
 }
-type Mode = "finder" | "tsp" | "p2p" | "history";
+type Mode = "finder" | "volume" | "tsp" | "p2p" | "history";
 /** How long a deleted saved route can be restored: the toast's lifetime with an action (Toast.tsx, info 3.5 s + 3 s). */
 const UNDO_MS = 6500;
 type Pt = { lat: number; lng: number };
@@ -149,17 +152,20 @@ export default function RoutesModule() {
     } else if (m === "finder") {
       // Permissions may still be loading: apply the finder hand-off once they are known (effect below).
       pendingFinder.current = { origin: point(q.get("origin")) };
+    } else if (m === "volume") {
+      pendingFinder.current = { origin: null, mode: "volume" };
     } else if (m === "p2p" || m === "history") setMode(m);
     const load = Number(q.get("load"));
     if (Number.isInteger(load) && load > 0) pendingLoad.current = load;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // ?mode=finder hand-off, applied as soon as the user's permissions allow the Collector Finder.
-  const pendingFinder = useRef<{ origin: { lat: number; lng: number } | null } | null>(null);
+  const pendingFinder = useRef<{ origin: { lat: number; lng: number } | null; mode?: "volume" } | null>(null);
   useEffect(() => {
     const p = pendingFinder.current;
     if (!p || !canFind) return;
     pendingFinder.current = null;
+    if (p.mode === "volume") { setMode("volume"); return; }
     setMode("finder");
     if (p.origin) { setFinderOrigin(p.origin); setHandoffKey(k => k + 1); }
   }, [canFind]);
@@ -333,7 +339,7 @@ export default function RoutesModule() {
   const p2pHighlight = useMemo(() => new Set([p2pFrom, p2pTo].filter((x): x is number => x != null)), [p2pFrom, p2pTo]);
 
   const tabs = [
-    ...(canFind ? [{ id: "finder", label: "Collector Finder" }] : []),
+    ...(canFind ? [{ id: "finder", label: "Collector Finder" }, { id: "volume", label: "Volume target" }] : []),
     { id: "tsp", label: "Multi-stop" }, { id: "p2p", label: "Point-to-point" },
     { id: "history", label: "History", count: saved.data ? savedList.length : undefined },
   ];
@@ -372,16 +378,20 @@ export default function RoutesModule() {
       )}
 
       <DocPanel mode="wide" label="Route Optimization" collapsible yieldOnPhone={(showPlanner && !!result) || (mode === "p2p" && !!p2p)}
-        title={mode === "finder" ? "Collector Finder" : mode === "tsp" ? "Multi-stop route" : mode === "p2p" ? "Point-to-point" : "Route history"}>
+        title={mode === "finder" ? "Collector Finder" : mode === "volume" ? "Volume-target collection" : mode === "tsp" ? "Multi-stop route" : mode === "p2p" ? "Point-to-point" : "Route history"}>
         <div style={{ padding: "8px 16px 0" }}>
           <Tabs idPrefix="routes" label="Route tools" value={mode} items={tabs}
-            onChange={v => { setMode(v as Mode); setError(null); if (v === "p2p" || v === "finder") setResult(null); if (v !== "p2p") setP2p(null); }} />
+            onChange={v => { setMode(v as Mode); setError(null); if (v === "p2p" || v === "finder" || v === "volume") setResult(null); if (v !== "p2p") setP2p(null); }} />
         </div>
 
         <div style={{ padding: 16, display: "grid", gap: 14 }}>
           {mode === "finder" && canFind && (
             <CollectorFinderPanel key={handoffKey} barangays={barangays} initialOrigin={finderOrigin}
               onTripSaved={() => { invalidate("/routes/saved"); saved.reload(); }} onStartNavigation={setNavIntent} />
+          )}
+
+          {mode === "volume" && canFind && (
+            <DemandPlanPanel onStartNavigation={setNavIntent} onSaved={() => { invalidate("/routes/saved"); saved.reload(); }} />
           )}
 
           {mode === "tsp" && (

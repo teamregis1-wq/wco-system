@@ -76,6 +76,9 @@ carrying its provenance (modeled, forecast, road or straight-line, estimate).
   STRAIGHT / ESTIMATE label and must never read as a measurement.
 - Demo dataset: 120 establishments × 52 weeks (`backend/data/demo_establishment_catalog.csv`, loaded by
   `scripts/load_demo_data`); coordinates are approximate placements near public landmarks, not surveyed.
+- Thesis dataset: 368 food establishments (266 restaurant, 59 fast food, 43 fried food) mapped from
+  OpenStreetMap, with 156 weeks of synthetic WCO (Dec 2023 to Nov 2026), in `docs/official-dataset/v2-osm/`.
+  The landing page shows its counts and places only; 55 addresses name no barangay.
 - Method and results: `docs/ML_TRAINING_AND_EVALUATION.md`, `docs/collector_ranking.md`,
   `docs/routing_navigation.md`, `docs/forecasting.md`, `docs/guides/ATLAS_System_Guide.pdf`.
 - Absent and never to be fabricated: real measurements, users or partner organisations, testimonials,

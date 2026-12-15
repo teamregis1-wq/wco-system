@@ -3,15 +3,16 @@
  * Web-Mercator projection onto the 3D plate, hex binning (establishments per cell), a straight-line
  * nearest-neighbour tour and a kernel density grid of establishment locations. No WCO quantities.
  */
-import { BARANGAYS, SITES, TYPES, type EstType } from "@/lib/landing-catalog";
+import { BARANGAYS, NOT_STATED, SITES, TYPES, type EstType } from "@/lib/landing-catalog";
 
-/** Imagery block under the plate: 6 × 6 Esri World Imagery tiles at zoom 15 around the catalog. */
-export const TILES = { z: 15, x0: 27401, y0: 15116, n: 6 } as const;
+/** Imagery block under the plate: 7 × 7 Esri World Imagery tiles at zoom 14, the whole city (every one of the
+ *  368 establishments lies inside it). */
+export const TILES = { z: 14, x0: 13699, y0: 7556, n: 7 } as const;
 export const TILE_URL = (x: number, y: number) =>
   `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${TILES.z}/${y}/${x}`;
 export const IMAGERY_CREDIT = "Imagery © Esri — Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community";
 
-/** World units across the plate (≈ 7.1 km on the ground, so 1 unit ≈ 590 m). */
+/** World units across the plate. */
 export const PLATE = 12;
 const WORLD = 2 ** TILES.z;
 const mercX = (lng: number) => ((lng + 180) / 360) * WORLD;
@@ -19,6 +20,11 @@ const mercY = (lat: number) => {
   const r = (lat * Math.PI) / 180;
   return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * WORLD;
 };
+
+/** Ground width of the imagery block in km (Web-Mercator tile width at the city's latitude × tiles). */
+export const BLOCK_KM = (40075.016686 / 2 ** TILES.z) * Math.cos((13.756 * Math.PI) / 180) * TILES.n;
+/** Ground km per plate world unit. */
+export const KM_PER_PLATE_UNIT = BLOCK_KM / PLATE;
 
 /** Fraction of the imagery block (0..1, east and south). */
 export function toUnit(lat: number, lng: number): [number, number] {
@@ -46,12 +52,17 @@ export const SITE_BOUNDS = (() => {
 
 export const TYPE_COUNT = TYPES.map((_, t) => SITE_LIST.filter(s => s.t === t).length);
 export const BARANGAY_COUNTS = BARANGAYS.map((name, b) => ({
-  name, b, total: SITE_LIST.filter(s => s.b === b).length,
+  name, b, stated: name !== NOT_STATED, total: SITE_LIST.filter(s => s.b === b).length,
   byType: TYPES.map((_, t) => SITE_LIST.filter(s => s.b === b && s.t === t).length),
 }));
+/** Establishments whose address names no barangay. */
+export const UNSTATED_COUNT = SITE_LIST.filter(s => BARANGAYS[s.b] === NOT_STATED).length;
 
 /* ── Hex bins (pointy along z) ─────────────────────────────────────────────── */
-export const HEX_R = 0.3;
+/** Hex circumradius in plate units, chosen so a cell is about 400 m across its flats. */
+export const HEX_R = 0.4 / (Math.sqrt(3) * KM_PER_PLATE_UNIT);
+/** A cell's width across its flats, in metres, for captions. */
+export const HEX_CELL_M = Math.round(Math.sqrt(3) * HEX_R * KM_PER_PLATE_UNIT * 1000);
 export interface HexCell { q: number; r: number; x: number; z: number; sites: number[] }
 function hexRound(q: number, r: number): [number, number] {
   const s = -q - r;
@@ -78,6 +89,8 @@ export const HEX_CELLS: HexCell[] = (() => {
   }
   return Array.from(map.values());
 })();
+/** Most establishments in one cell (columns are scaled to it). */
+export const HEX_MAX = Math.max(...HEX_CELLS.map(c => c.sites.length));
 
 /* ── Straight-line nearest-neighbour tour (the workspace uses OSRM road distances) ── */
 export function nearestNeighbourTour(ids: number[], start: number): number[] {

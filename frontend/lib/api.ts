@@ -7,6 +7,7 @@
  */
 import type {
   CollectionRouteRequest, CollectionRouteResponse, CollectorRankingRequest, CollectorRankingResponse,
+  DemandRouteRequest, DemandRouteResponse,
   PointToPointResponse, PointToPointRoutesResponse, RouteMode, SavedRouteCreate, SavedRouteOut,
 } from "@/lib/routing/collector-types";
 import { reportRouting, type RoutingState } from "@/lib/routing/routing-health";
@@ -119,6 +120,14 @@ export const collectorApi = {
     return noteRouting(apiRequest<CollectionRouteResponse>("/routes/collection-route",
       { method: "POST", body: JSON.stringify(body) }),
       r => (r.geometry ? "road" : "unavailable"));
+  },
+  /** Stops and order to collect a target WCO volume with the least road distance. */
+  demandPlan(body: DemandRouteRequest, signal?: AbortSignal) {
+    // Only a 503 means routing is down; a 422 (bad input) says nothing about OSRM.
+    return apiRequest<DemandRouteResponse>("/routes/demand-plan",
+      { method: "POST", body: JSON.stringify(body), signal })
+      .then(r => { reportRouting("road"); return r; },
+            e => { if (e instanceof ApiError && e.status === 503) reportRouting("unavailable"); throw e; });
   },
   saveRoute(body: SavedRouteCreate) {
     return apiRequest<SavedRouteOut>("/routes/saved", { method: "POST", body: JSON.stringify(body) });
